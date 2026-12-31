@@ -1,6 +1,6 @@
 # Glossary
 
-This glossary explains the terms used across the Symbolon documentation, for readers who are not specialists in digital identity credentials and the protocols that present them. Each entry gives a short explanation and the source that defines or describes the term. Where the source and this explanation differ, the source prevails.
+This glossary explains the terms used across the Symbolon documentation, for readers who are not specialists in digital identity credentials and the protocols that present them. Each entry gives a short explanation and the source that defines or describes the term, or a note where no normative source exists. Where the source and this explanation differ, the source prevails.
 
 | Term | Explanation | Source |
 | --- | --- | --- |

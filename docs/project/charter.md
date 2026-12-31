@@ -55,7 +55,7 @@ Exclusions that may change, such as credential issuance with OpenID4VCI, are in 
 
 ## First user
 
-The project has no external user yet. Its first user is its own test application, a Holder and a Verifier that complete a standard mdoc presentation through the engine's public interfaces. It needs explicit interfaces, a definite result for every transaction, and errors that disclose nothing without authorisation.
+The project has no external user yet. Its first user will be its own test application, a Holder and a Verifier that complete a standard mdoc presentation through the engine's public interfaces. It will need explicit interfaces, a definite result for every transaction, and errors that disclose nothing without authorisation.
 
 The first reader of the project's assurance claims is a reviewer who checks them against the standards and the evidence. The requirements matrix, the trust model and the trusted base register are written for that reader.
 
