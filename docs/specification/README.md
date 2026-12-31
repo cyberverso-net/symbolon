@@ -101,9 +101,17 @@ A clause that needs a number above 99 needs a change of this format first.
 
 A row is confirmed when what it says of its clause has been checked against the published text of the source, and the field `confirmed` holds the date of that check. A row with the field empty is provisional.
 
-A change to the level, the role or the flow of a row, or to the meaning of its summary, needs a new check: the field takes the new date, or is emptied. A change to the identifiers that a summary names does not.
+A change to the status, the reason, the level, the role or the flow of a row, or to the meaning of its summary, needs a new check: the field takes the new date, or is emptied. A change to the identifiers that a summary names does not.
 
 Phase 0 does not close while a provisional row remains, because the [roadmap](../project/roadmap.md) requires every citation in the matrix to be checked against the published text.
+
+## Changes of applicability
+
+A row can keep the right form and lose its meaning, for example when a requirement moves from `applicable` to `excluded` for a reason that does not hold. No script can judge the reason. A reader does, and must know of the change.
+
+A change to the status, the reason, the level, the role or the flow of a row is a change of applicability. So are the removal of a row and the retirement of an identifier. A pull request that makes one names it in its description, with the reason. A row that stays also needs a new check, as [Confirmation](#confirmation) says.
+
+`scripts/matrix-changes.py` lists these changes between two commits: `python3 -I scripts/matrix-changes.py "$(git merge-base main HEAD)" HEAD`. On a pull request, the job `Requirements matrix` puts the list in its summary and in its log. The list also shows an identifier that is no longer retired, or whose reason or replacement changed. It does not show a change to the state of an entry in the coverage table.
 
 ## Coverage
 
@@ -122,7 +130,7 @@ The step `matrix` of the check command compares the two. It fails when a section
 
 An `excluded` or `not-concerned` entry has 0 rows and covers its subsections. Its note gives the reason, as the column `reason` does for a row. Every other numbered subsection has its own entry, and its rows are not counted in the section that contains it.
 
-At the gate of a phase, `python3 -I scripts/check-matrix.py --gate` also fails on every entry that is `partial` and on every row that is provisional. The ordinary run does not use the option. The check does not report a source that has no matrix file yet.
+At the gate of a phase, `python3 -I scripts/check-matrix.py --gate` also fails on every entry that is `partial`, on every row that is provisional, and on every source of the table of [files](#files) that has no matrix file. The ordinary run does not use the option.
 
 The table of retired identifiers, at the end of the file, has the columns Identifier, Date, Reason and Replaced by.
 

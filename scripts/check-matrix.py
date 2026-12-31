@@ -12,8 +12,9 @@ Each failure is printed as file:line: rule: reason. The number of rows
 not yet confirmed is printed for each file, and is not a failure. The
 exit status is 1 when there is a failure, 0 otherwise.
 
-With --gate, for the gate of a phase, an analysis that is not finished
-and a row not yet confirmed are failures too.
+With --gate, for the gate of a phase, an analysis that is not finished,
+a row not yet confirmed and a source with no matrix file are failures
+too.
 
 Run from the repository root:  python3 -I scripts/check-matrix.py [--gate]
 """
@@ -452,7 +453,8 @@ def check_coverage(path, tables, broken, matrix, whole, gate, report):
 def main():
     parser = argparse.ArgumentParser(description="Check the requirements matrix.")
     parser.add_argument("--gate", action="store_true",
-                        help="fail on an entry that is partial and on a row not confirmed")
+                        help="fail on an entry that is partial, on a row not confirmed and on "
+                             "a source with no matrix file")
     parser.add_argument("directory", nargs="?", default=DIRECTORY)
     arguments = parser.parse_args()
     directory = arguments.directory
@@ -464,6 +466,11 @@ def main():
                    and not (n == INDEXES and os.path.isdir(os.path.join(directory, n))))
     if not names:
         report.add(directory, 1, "file", "no matrix file")
+    if arguments.gate:
+        for name, (source, _, _) in SOURCES.items():
+            if name not in names:
+                report.add(os.path.normpath(os.path.join(directory, name)), 1, "gate",
+                           "no matrix file for " + source)
     matrix = {}
     whole = set()
     for name in names:
