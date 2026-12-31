@@ -28,6 +28,8 @@ The step lint holds these rules:
 
 The step matrix (`scripts/check-matrix.py`) reports each broken rule with its file and line, and prints the number of rows not yet confirmed in each file, which is not a failure. It also compares the coverage of each source with the index of its sections, and has an option for the gate of a phase, both described in [Coverage](../specification/README.md#coverage). It checks the form of a row. Whether the row says what its source says is checked by a reader.
 
+On a pull request, the job `Requirements matrix` also reports the [changes of applicability](../specification/README.md#changes-of-applicability) that the pull request makes (`scripts/matrix-changes.py`), in the summary of the job and in its log. GitHub drops a summary above 1 MiB, and the log then has the list. The report is not a gate, and an entry in it is not a failure: the reviewer reads the list, and compares it with what the pull request says. The list is made after the step matrix passes, and the job fails when there is no list.
+
 The step prove builds the library, cleans the proof session and runs GNATprove, which fails on a check that is not proved. GNATprove accepts what the threshold refuses, so `scripts/check-proof.py` then fails the step, with the file and line, for each of these:
 
 - a `pragma Assume`;

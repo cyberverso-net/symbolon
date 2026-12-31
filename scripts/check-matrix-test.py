@@ -8,6 +8,7 @@ that is let through. Run by the lint step of the check command; needs
 only Python 3.
 """
 
+import importlib.util
 import os
 import re
 import subprocess
@@ -379,8 +380,26 @@ def run(files, *options):
     return out.returncode, reported, out.stdout + out.stderr
 
 
+def sources_of_the_format():
+    """The table of files of docs/specification/README.md, as the checker
+    writes it."""
+    path = os.path.join(os.path.dirname(CHECKER), "..", "docs", "specification", "README.md")
+    with open(path, encoding="utf-8") as f:
+        section = f.read().partition("\n## Files\n")[2].partition("\n## ")[0]
+    rows = [[re.findall(r"`([^`]+)`", cell) for cell in line.split("|")[1:-1]]
+            for line in section.split("\n") if line.startswith("|")][2:]
+    return {file[0]: (source[0], prefix[0], flows) for source, file, prefix, flows in rows}
+
+
 def main():
     failed = 0
+    spec = importlib.util.spec_from_file_location("check_matrix", CHECKER)
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    if checker.SOURCES != sources_of_the_format():
+        print("check-matrix-test: SOURCES is not the table of files of the format",
+              file=sys.stderr)
+        failed = 1
     for name, files, expected in CASES:
         status, reported, text = run(files)
         if sorted(reported) != sorted(expected) or status != (1 if expected else 0):
@@ -395,15 +414,32 @@ def main():
               file=sys.stderr)
         failed = 1
     #  At the gate of a phase, an entry that is partial and a row that is
-    #  not confirmed are failures, and nothing else changes.
+    #  not confirmed are failures, and so is a source of the format with
+    #  no matrix file. Nothing else changes.
+    absent = ["haip.csv:1 gate", "iso-18013-5.csv:1 gate", "iso-18013-7.csv:1 gate"]
     done = [row.replace("applicable,,,", "applicable,,2026-12-31,", 1) for row in (TWO,)]
     done += [OUT.replace("issuer.,,", "issuer.,2026-12-31,"),
              ANNEX.replace("ADR-0002,,", "ADR-0002,2026-12-31,")]
     ready = coverage([VP_ENTRIES[0].replace("partial", "complete")] + VP_ENTRIES[1:])
-    gates = [("a matrix that is ready", vp(ONE, *done, coverage__md=ready), []),
-             ("an entry that is partial", vp(ONE, *done), ["coverage.md:7 gate"]),
+    date = "2026-12-31"
+    others = {"haip.csv": matrix(HAIP.replace("applicable,,", "applicable,," + date)),
+              "iso-18013-5.csv": matrix(ISO5.replace("applicable,,", "applicable,," + date)),
+              "iso-18013-7.csv": matrix(ISO7.replace("applicable,,", "applicable,," + date))}
+    tables = "".join("\n## %s\n\n%s| %s | 1 | complete | |\n" % (source, HEAD, section)
+                     for source, section in (("HAIP 1.0", "5"), ("ISO/IEC 18013-5:2021", "9.1"),
+                                             ("ISO/IEC TS 18013-7:2025", "C.1")))
+    gates = [("a matrix that is ready",
+              dict(vp(ONE, *done, coverage__md=ready.replace(
+                  "\n## Retired", tables + "\n## Retired")),
+                   **others), []),
+             ("a source with no matrix file",
+              dict(vp(ONE, *done, coverage__md=ready.replace(
+                  "\n## Retired", tables.partition("\n## ISO/IEC TS")[0] + "\n\n## Retired")),
+                   **{name: others[name] for name in ("haip.csv", "iso-18013-5.csv")}),
+              ["iso-18013-7.csv:1 gate"]),
+             ("an entry that is partial", vp(ONE, *done), ["coverage.md:7 gate"] + absent),
              ("rows not confirmed", vp(coverage__md=ready),
-              ["openid4vp.csv:%d gate" % line for line in (3, 4, 5)])]
+              ["openid4vp.csv:%d gate" % line for line in (3, 4, 5)] + absent)]
     for name, files, expected in gates:
         status, reported, text = run(files, "--gate")
         if sorted(reported) != sorted(expected) or status != (1 if expected else 0):
@@ -416,7 +452,7 @@ def main():
         failed = 1
     if failed:
         return 1
-    print("check-matrix-test: %d cases passed" % (len(CASES) + len(gates) + 2))
+    print("check-matrix-test: %d cases passed" % (len(CASES) + len(gates) + 3))
     return 0
 
 
