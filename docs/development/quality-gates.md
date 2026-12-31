@@ -8,7 +8,7 @@ Every change must pass the gates below before it is merged. Continuous integrati
 | --- | --- | --- |
 | Build | `scripts/check.sh build` (`alr build`, with the toolchain that `alire.toml` pins) | No error |
 | Tests | `scripts/check.sh test`: the harnesses under `tests/`, built with assertions on | All pass |
-| Proof | `scripts/check.sh prove` (`gnatprove -j0 --checks-as-errors=on`, with the settings of package `Prove` of `symbolon.gpr`) | Every check proved; no justification, no `pragma Assume` |
+| Proof | `scripts/check.sh prove` (`gnatprove -j0 --checks-as-errors=on`, with the settings of package `Prove` of `symbolon.gpr`, then `scripts/check-proof.py`) | Every check proved, in every unit of the library; no justification, no `pragma Assume` |
 | Lint | `scripts/check.sh lint` | No long dash in a tracked file, or in an untracked file that `.gitignore` does not exclude; every relative link resolves; the tests of the scripts pass, as described below |
 | Requirements matrix | `scripts/check.sh matrix` | Every file of the matrix, and its coverage table, follows the [format](../specification/README.md) |
 | Sign-off | DCO check | Every commit of the pull request signed off |
@@ -26,6 +26,22 @@ The step lint holds these rules:
 - every script that a gate depends on, that is every script run by a required check or by the check command, is run by at least one test script, and a new script gets a test file of its own name. The step runs each test script of `scripts/`.
 
 The step matrix (`scripts/check-matrix.py`) reports each broken rule with its file and line, and prints the number of rows not yet confirmed in each file, which is not a failure. It checks the form of a row. Whether the row says what its source says is checked by a reader.
+
+The step prove builds the library, cleans the proof session and runs GNATprove, which fails on a check that is not proved. GNATprove accepts what the threshold refuses, so `scripts/check-proof.py` then fails the step, with the file and line, for each of these:
+
+- a `pragma Assume`;
+- a justified check, or a proof skipped by an annotation;
+- a unit of the library, or a part of one, outside the proof: with `SPARK_Mode` off or absent, with no complete result of GNATprove, or generic and not in the list described below;
+- what hides a contract from GNATprove: an assertion policy `Disable` or a `pragma Ignore_Pragma`;
+- in `symbolon.gpr`, `alire.toml` or the variable `ADAFLAGS`: a file of configuration pragmas, a switch of the preprocessor, or a limit on what is proved (`--limit-line` and the like, and a `--mode` other than `all`).
+
+These count as outside the proof too: an imported subprogram, an instance of `Ada.Unchecked_Conversion` or `Ada.Unchecked_Deallocation`, a library unit that renames another, and an instance of a generic of the SPARK library whose own code is justified or not in SPARK, such as its containers.
+
+A generic of the library is proved only through its instances, and the script does not work out which instance belongs to which generic. The file `scripts/proved-generics.txt` lists each generic of the library on one line, by its full name, with the full name of one instance that proves it. The script fails on a generic of the library that the file does not list, on a line whose generic or instance is not in the sources, and on an instance whose unit has no complete result of GNATprove. That the instance is an instance of that generic is for the maintainer to read, with every change to the file.
+
+The script reads the sources without compiling them, and refuses what it cannot follow: two source files with the same name, two generics or two instances with the same full name, declarations whose nesting it cannot follow, a string between percent signs, a source with a vertical tab, a form feed or a Unicode line terminator (next line, line separator or paragraph separator), a source that is not UTF-8, and a backslash in a string of `alire.toml`.
+
+The script reads text. It finds what the list above names when it is written in the ordinary way, and it fails on what it cannot follow. It does not replace the review of a pull request. A change to `alire.toml`, to a project file, to this script or to a workflow is the maintainer's to read before merging.
 
 ## Code scanning merge protection
 
