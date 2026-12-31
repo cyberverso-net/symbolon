@@ -9,6 +9,7 @@ only Python 3.
 """
 
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -30,6 +31,7 @@ ISO7 = "ISO7-C.1-01,ISO/IEC TS 18013-7:2025,C.1,must,holder,dc-api-iso,Six.,appl
 HEAD = "| Section | Rows | State | Note |\n| --- | --- | --- | --- |\n"
 VP_ENTRIES = ["| 8.3 | 2 | partial | |", "| 10 | 1 | complete | |", "| B.2 | 1 | complete | |",
               "| C | 0 | excluded | ADR-0002 |"]
+SECTIONS = "sections/openid4vp.txt"
 RETIRED = ("| Identifier | Date | Reason | Replaced by |\n| --- | --- | --- | --- |\n")
 
 
@@ -42,6 +44,24 @@ def coverage(entries=None, retired="None.\n", more=""):
     return ("# Coverage\n\n## OpenID4VP 1.0\n\n" + HEAD
             + "\n".join(VP_ENTRIES if entries is None else entries) + "\n" + more
             + "\n## Retired identifiers\n\n" + retired)
+
+
+def indexes(files):
+    """An index for each source: the sections that its coverage table
+    names, so that a case about another rule meets this one."""
+    made = {}
+    for name, source in (("openid4vp", "OpenID4VP 1.0"), ("haip", "HAIP 1.0"),
+                         ("iso-18013-5", "ISO/IEC 18013-5:2021"),
+                         ("iso-18013-7", "ISO/IEC TS 18013-7:2025")):
+        if name + ".csv" in files:
+            _, _, table = files.get("coverage.md", "").partition("\n## %s\n" % source)
+            found = re.findall(r"^[ |]*((?:[0-9]+|[A-Z])(?:\.[0-9]+)*) \|",
+                               table.partition("\n## ")[0], re.M)
+            made["sections/%s.txt" % name] = "".join(
+                section + "\n" for section in sorted(set(found or ["1"]), key=lambda section: [
+                    (part.isalpha(), int(part) if part.isdigit() else 0, part)
+                    for part in section.split(".")]))
+    return made
 
 
 def vp(*rows, **files):
@@ -294,7 +314,8 @@ CASES = [
      ["openid4vp.csv:4 form"]),
     ("a file of no source", dict(vp(), **{"other.csv": matrix(ONE)}), ["other.csv:1 file"]),
     ("a matrix file with no row", dict(vp(), **{
-        "haip.csv": matrix(), "coverage.md": coverage(more="\n## HAIP 1.0\n\n" + HEAD)}),
+        "haip.csv": matrix(),
+        "coverage.md": coverage(more="\n## HAIP 1.0\n\n" + HEAD + "| 1 | 0 | complete | None. |\n")}),
      ["haip.csv:1 file"]),
     ("a matrix file in another directory", dict(vp(), **{"more/haip.csv": matrix(HAIP)}),
      ["more:1 file"]),
@@ -303,17 +324,55 @@ CASES = [
     ("a very long summary, and a clause with a very long number",
      vp(ONE.replace("One.", "x" * 200000), TWO, OUT.replace(",10,", ",%s," % ("1" * 5000)), ANNEX),
      ["openid4vp.csv:4 clause", "coverage.md:8 coverage"]),
+    ("an index that the coverage table follows, with sections that an entry covers",
+     vp(**{SECTIONS: "8.3\n10\nB.2\nC\nC.1\nC.1.2\nC.2\n"}), []),
+    ("a section of the index with no coverage entry",
+     vp(**{SECTIONS: "8\n8.3\n8.3.1\n10\nB\nB.2\nC\n"}),
+     [SECTIONS + ":1 index", SECTIONS + ":3 index", SECTIONS + ":5 index"]),
+    ("a section of the index whose number starts as that of an excluded entry",
+     vp(coverage__md=coverage(["| 1 | 0 | excluded | ADR-0002 |"] + VP_ENTRIES),
+        **{SECTIONS: "1\n1.1\n8.3\n10\n11\nB.2\nC\n"}), [SECTIONS + ":5 index"]),
+    ("a coverage entry that the index lacks", vp(**{SECTIONS: "8.3\nB.2\nC\n"}),
+     ["coverage.md:8 index"]),
+    ("a source with no index", vp(**{"sections/.DS_Store": "x"}), [SECTIONS + ":1 index"]),
+    ("a line of the index that is not a number, one that is empty, and one with a title",
+     vp(**{SECTIONS: "8.3\n\n10 Title\nB.2\nAnnex C\n"}),
+     [SECTIONS + ":2 index", SECTIONS + ":3 index", SECTIONS + ":5 index"]),
+    ("an index out of order", vp(**{SECTIONS: "10\n8.3\nB.2\nC\n"}), [SECTIONS + ":2 index"]),
+    ("a section that the index has twice", vp(**{SECTIONS: "8.3\n8.3\n10\nB.2\nC\n"}),
+     [SECTIONS + ":2 index"]),
+    ("an index with carriage returns", vp(**{SECTIONS: "8.3\r\n10\nB.2\nC\n"}),
+     [SECTIONS + ":1 form"]),
+    ("an index of a source with no matrix file",
+     vp(**{SECTIONS: "8.3\n10\nB.2\nC\n", "sections/haip.txt": "1\n"}),
+     ["sections/haip.txt:1 index"]),
+    ("a file beside the index with its name and no extension",
+     vp(**{SECTIONS: "8.3\n10\nB.2\nC\n", "sections/openid4vp": "8.3\n"}),
+     ["sections/openid4vp:1 index"]),
+    ("the note of an analysis that has not started, on other entries",
+     vp(coverage__md=coverage(VP_ENTRIES + ["| D | 0 | complete | Not analysed yet |",
+                                            "| E | 0 | partial | Not analysed yet |"])),
+     ["coverage.md:11 coverage"]),
+    ("that note on an entry that has rows",
+     vp(coverage__md=coverage(["| 8.3 | 2 | partial | Not analysed yet |"] + VP_ENTRIES[1:])),
+     ["coverage.md:7 coverage"]),
+    ("a directory in place of an index", vp(**{SECTIONS + "/a": "8.3\n"}),
+     [SECTIONS + ":1 index"]),
+    ("a file in place of the directory of the indexes", vp(sections="8.3\n"),
+     ["sections:1 file"]),
     ("no matrix file", {"coverage.md": "# Coverage\n"}, [".:1 file", "coverage.md:1 coverage"]),
 ]
 
 
-def run(files):
+def run(files, *options):
+    if not any(name.startswith("sections") for name in files):
+        files = dict(files, **indexes(files))
     with tempfile.TemporaryDirectory() as root:
         for name, body in files.items():
             os.makedirs(os.path.dirname(os.path.join(root, name)), exist_ok=True)
             with open(os.path.join(root, name), "wb") as f:
                 f.write(body if isinstance(body, bytes) else body.encode("utf-8"))
-        out = subprocess.run([sys.executable, "-I", CHECKER, "."], cwd=root,
+        out = subprocess.run([sys.executable, "-I", CHECKER, *options, "."], cwd=root,
                              capture_output=True, text=True)
     reported = [" ".join(line.split(": ")[:2]) for line in out.stdout.splitlines()
                 if not line.startswith("matrix:")]
@@ -335,9 +394,29 @@ def main():
         print("check-matrix-test: rows not confirmed: exit %d, %s" % (status, text),
               file=sys.stderr)
         failed = 1
+    #  At the gate of a phase, an entry that is partial and a row that is
+    #  not confirmed are failures, and nothing else changes.
+    done = [row.replace("applicable,,,", "applicable,,2026-12-31,", 1) for row in (TWO,)]
+    done += [OUT.replace("issuer.,,", "issuer.,2026-12-31,"),
+             ANNEX.replace("ADR-0002,,", "ADR-0002,2026-12-31,")]
+    ready = coverage([VP_ENTRIES[0].replace("partial", "complete")] + VP_ENTRIES[1:])
+    gates = [("a matrix that is ready", vp(ONE, *done, coverage__md=ready), []),
+             ("an entry that is partial", vp(ONE, *done), ["coverage.md:7 gate"]),
+             ("rows not confirmed", vp(coverage__md=ready),
+              ["openid4vp.csv:%d gate" % line for line in (3, 4, 5)])]
+    for name, files, expected in gates:
+        status, reported, text = run(files, "--gate")
+        if sorted(reported) != sorted(expected) or status != (1 if expected else 0):
+            print("check-matrix-test: gate: %s: expected %s, exit %d and:\n%s"
+                  % (name, expected, status, text), file=sys.stderr)
+            failed = 1
+    #  An option that does not exist is not taken for a directory.
+    if run(vp(), "--gates")[0] != 2:
+        print("check-matrix-test: an unknown option is accepted", file=sys.stderr)
+        failed = 1
     if failed:
         return 1
-    print("check-matrix-test: %d cases passed" % (len(CASES) + 1))
+    print("check-matrix-test: %d cases passed" % (len(CASES) + len(gates) + 2))
     return 0
 
 

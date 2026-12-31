@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check the requirements matrix (the step matrix of scripts/check.sh).
 
-Reads every CSV file and coverage.md in the directory given on the
-command line, or in docs/specification/requirements, and checks them
-against the format that docs/specification/README.md sets. It cannot
+Reads every CSV file, coverage.md and the indexes of sections/ in the
+directory given on the command line, or in
+docs/specification/requirements, and checks them against the format that
+docs/specification/README.md sets. It cannot
 tell whether a row says what its source says: a reader checks that, and
 the field confirmed records it.
 
@@ -11,9 +12,13 @@ Each failure is printed as file:line: rule: reason. The number of rows
 not yet confirmed is printed for each file, and is not a failure. The
 exit status is 1 when there is a failure, 0 otherwise.
 
-Run from the repository root:  python3 -I scripts/check-matrix.py
+With --gate, for the gate of a phase, an analysis that is not finished
+and a row not yet confirmed are failures too.
+
+Run from the repository root:  python3 -I scripts/check-matrix.py [--gate]
 """
 
+import argparse
 import csv
 import datetime
 import os
@@ -21,6 +26,9 @@ import re
 import sys
 
 DIRECTORY = "docs/specification/requirements"
+
+#  The directory of the indexes, in that of the matrix.
+INDEXES = "sections"
 
 COLUMNS = ["id", "source", "clause", "level", "role", "flow", "summary", "status", "reason",
            "confirmed", "implemented_by", "verified_by", "class"]
@@ -41,6 +49,8 @@ CLASSES = ["proved", "tested", "trusted", "out-of-scope"]
 #  A state of COVERING stands for a whole subsection, which has no rows.
 COVERING = ["excluded", "not-concerned"]
 STATES = ["complete", "partial"] + COVERING
+#  The note of a section whose analysis has not started.
+NOT_STARTED = "Not analysed yet"
 
 COVERAGE = ["Section", "Rows", "State", "Note"]
 RETIRED = ["Identifier", "Date", "Reason", "Replaced by"]
@@ -65,6 +75,12 @@ class Report:
 
     def add(self, path, line, rule, reason):
         self.failures.append((path, line, rule, reason))
+
+
+def index_path(matrix_path):
+    """The index of the source of a matrix file."""
+    directory, name = os.path.split(matrix_path)
+    return os.path.join(directory, INDEXES, name.removesuffix(".csv") + ".txt")
 
 
 def is_date(text):
@@ -333,8 +349,51 @@ def check_numbers(coverage, retired, used, report):
             report.add(path, number, "identifier", before + " is neither a row nor retired")
 
 
-def check_coverage(path, tables, broken, matrix, whole, report):
-    """One entry for each clause that has rows, and true counts."""
+def read_index(path, source, report):
+    """The sections of a source, each with its line, or None when the
+    index cannot be compared with the coverage table."""
+    if not os.path.isfile(path):
+        report.add(path, 1, "index", "no index of the sections of " + source)
+        return None
+    lines = read_lines(path, report)
+    if lines is None:
+        return None
+    index = {}
+    previous = None
+    whole = True
+    for number, section in enumerate(lines, 1):
+        reason = None
+        if not re.fullmatch(CLAUSE, section):
+            reason = "%s is not the number of a clause" % (section or "empty")
+        elif previous and clause_key(section) <= clause_key(previous):
+            reason = "%s does not come after %s" % (section, previous)
+        else:
+            previous = section
+            index[section] = number
+        if reason:
+            report.add(path, number, "index", reason)
+            whole = False
+    return index if whole else None
+
+
+def check_index(path, source, coverage, entries, covering, report):
+    """Every section of the index has an entry, or one that covers it,
+    and every entry is a section of the index."""
+    index = read_index(path, source, report)
+    if index is None:
+        return
+    for section, number in index.items():
+        if section not in entries and not any(within(section, parent) for parent in covering):
+            report.add(path, number, "index", "%s has no entry in %s, and none covers it"
+                       % (section, os.path.basename(coverage)))
+    for section, (number, _) in entries.items():
+        if section not in index:
+            report.add(coverage, number, "index", "%s is not in %s" % (section, path))
+
+
+def check_coverage(path, tables, broken, matrix, whole, gate, report):
+    """One entry for each clause that has rows and for each section of the
+    index, and true counts."""
     by_source = {SOURCES[os.path.basename(p)][0]: (p, rows) for p, rows in matrix.items()}
     for heading, (number, _) in tables.items():
         if heading != RETIRED_HEADING and heading not in by_source:
@@ -356,6 +415,8 @@ def check_coverage(path, tables, broken, matrix, whole, report):
                 fail("%s is there twice" % section)
                 continue
             entries[section] = (number, state)
+            if gate and state == "partial":
+                report.add(path, number, "gate", "the analysis of %s is not finished" % section)
             if state not in STATES:
                 fail("the state %s is not one of: %s" % (state or "empty", ", ".join(STATES)))
             found = sum(1 for _, row in rows if row["clause"] == section)
@@ -365,7 +426,11 @@ def check_coverage(path, tables, broken, matrix, whole, report):
                 fail("%s has %d rows, not %s" % (section, found, count or "empty"))
             elif count == "0" and not note:
                 fail("%s has no rows and no reason" % section)
+            if note == NOT_STARTED and (state, count) != ("partial", "0"):
+                fail("%s has the note of an analysis that has not started" % section)
         covering = [s for s, (_, state) in entries.items() if state in COVERING]
+        if source not in broken:
+            check_index(index_path(matrix_path), source, path, entries, covering, report)
         for section, (number, _) in entries.items():
             for parent in covering:
                 if within(section, parent):
@@ -384,13 +449,19 @@ def check_coverage(path, tables, broken, matrix, whole, report):
                            % (clause, os.path.basename(path)))
 
 
-def main(argv):
+def main():
+    parser = argparse.ArgumentParser(description="Check the requirements matrix.")
+    parser.add_argument("--gate", action="store_true",
+                        help="fail on an entry that is partial and on a row not confirmed")
+    parser.add_argument("directory", nargs="?", default=DIRECTORY)
+    arguments = parser.parse_args()
+    directory = arguments.directory
     csv.field_size_limit(10 ** 9)
-    directory = argv[1] if len(argv) > 1 else DIRECTORY
     report = Report()
     #  A name that starts with a dot is a file of the system, not ours.
     names = sorted(n for n in (os.listdir(directory) if os.path.isdir(directory) else [])
-                   if not n.startswith(".") and n != "coverage.md")
+                   if not n.startswith(".") and n != "coverage.md"
+                   and not (n == INDEXES and os.path.isdir(os.path.join(directory, n))))
     if not names:
         report.add(directory, 1, "file", "no matrix file")
     matrix = {}
@@ -405,7 +476,16 @@ def main(argv):
             continue
         for number, row in rows:
             check_row(path, number, row, report)
+            if arguments.gate and not row["confirmed"]:
+                report.add(path, number, "gate", "%s is not confirmed" % row["id"])
         matrix[path] = rows
+
+    indexes = os.path.normpath(os.path.join(directory, INDEXES))
+    expected = [name.removesuffix(".csv") + ".txt" for name in names]
+    for name in sorted(os.listdir(indexes) if os.path.isdir(indexes) else []):
+        if not name.startswith(".") and name not in expected:
+            report.add(os.path.join(indexes, name), 1, "index",
+                       "not the index of a source that has a matrix file")
 
     #  The first row that has each identifier in the right form.
     used = {}
@@ -432,7 +512,7 @@ def main(argv):
     if tables is not None and len(matrix) == len(names):
         if every and not broken:
             check_numbers(coverage, retired, used, report)
-        check_coverage(coverage, tables, broken, matrix, whole, report)
+        check_coverage(coverage, tables, broken, matrix, whole, arguments.gate, report)
 
     for path, line, rule, reason in sorted(report.failures):
         print("%s:%d: %s: %s" % (path, line, rule, reason))
@@ -443,4 +523,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())
