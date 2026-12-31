@@ -1,6 +1,6 @@
 # ADR-0011: Write the engines in SPARK, prove them with GNATprove, and try integration at the end of phase 1
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-31
 - **Issue:** #36
 
@@ -18,7 +18,9 @@ The engines are written in SPARK and proved with GNATprove, at the thresholds of
 
 The requirements matrix, the formal model, the security properties and the test vectors name no programming language, so that an implementation in another language can use them. The columns of the matrix that link a requirement to the units, to their proofs and tests and to the class of each claim are the exception: they record this implementation.
 
-A trial of integration in small closes phase 1: one proved unit of the library, exported through a C interface, is built for ARM64 on Android and on iOS with freely available tools, and called from a wrapper in another language. It succeeds when, on both platforms, the build for a device completes, and the wrapper calls the unit and receives the expected result, on a device or on an ARM64 simulator or emulator with a build for it. The result says which was used. Any other outcome is a failure. If the trial fails, a decision record says whether the implementation language stands, before phase 2 writes the engines.
+A trial of integration in small closes phase 1: one proved unit of the library, exported through a C interface, is built for ARM64 on Android and on iOS with freely available tools, and called from a wrapper in another language. The unit is of the kind that the engines will have: it receives a buffer of bytes with its length and returns a typed status. If the library has no such unit at the end of phase 1, one is written for the trial.
+
+The trial succeeds when, on both platforms, the build for a device completes, and the wrapper makes at least two calls, one with an input that the unit accepts and one with an input that it rejects, and receives the expected status for each. The calls run on a device, or on an ARM64 simulator or emulator with a build for it. The result says which was used, and which run-time the build for each platform used. Any other outcome is a failure. If the trial fails, a decision record says whether the implementation language stands, before phase 2 writes the engines.
 
 No second implementation is planned.
 
@@ -36,6 +38,8 @@ No second implementation is planned.
 Integration stays the weak point of the choice until the trial has a result. The wrapper of the trial is the first form of what an application would call.
 
 At the gate of phase 1, a review checks that the matrix, the formal model, the properties and the test vectors name no programming language, with the exception above.
+
+The formal model of phase 1 is not written as SPARK contracts. The decision record of phase 1 on the tools that verify the state machines takes this into account.
 
 The cryptographic functions that the engines need must exist for SPARK, or be reached through a C interface. The record on the implementation behind the cryptographic interfaces, before phase 2, decides it.
 
