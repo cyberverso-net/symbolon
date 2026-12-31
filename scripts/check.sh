@@ -37,7 +37,7 @@ step_matrix() { python3 -I scripts/check-matrix.py; }
 #  The steps of the stack, and STACK_STEPS, their names in order.
 #  The steps of the Ada/SPARK stack, with the toolchain that alire.toml
 #  pins, provisioned by Alire.
-STACK_STEPS="build test prove"
+STACK_STEPS="build test prove prover"
 step_build() { alr -n build; }
 step_test() {
    alr -n exec -- gprbuild -P tests/symbolon_tests.gpr -p || return 1
@@ -57,6 +57,9 @@ step_prove() {
    alr -n exec -- gnatprove -P symbolon.gpr -j0 --checks-as-errors=on || return 1
    python3 -I scripts/check-proof.py
 }
+#  The step prover: the step prove on small units, with the prover itself.
+#  The tests of the step prove with a stub run in the step lint.
+step_prover() { tests/prover/run.sh; }
 
 STEPS="lint matrix $STACK_STEPS"
 

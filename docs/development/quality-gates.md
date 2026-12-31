@@ -9,6 +9,7 @@ Every change must pass the gates below before it is merged. Continuous integrati
 | Build | `scripts/check.sh build` (`alr build`, with the toolchain that `alire.toml` pins) | No error |
 | Tests | `scripts/check.sh test`: the harnesses under `tests/`, built with assertions on | All pass |
 | Proof | `scripts/check.sh prove` (`gnatprove -j0 --checks-as-errors=on`, with the settings of package `Prove` of `symbolon.gpr`, then `scripts/check-proof.py`) | Every check proved, in every unit of the library; no justification, no `pragma Assume` |
+| Proof step | `scripts/check.sh prover`: the units under `tests/prover/`, as described below | The step prove refuses what it must, with the prover of the pinned toolchain |
 | Lint | `scripts/check.sh lint` | No long dash in a tracked file, or in an untracked file that `.gitignore` does not exclude; every relative link resolves; the tests of the scripts pass, as described below |
 | Requirements matrix | `scripts/check.sh matrix` | Every file of the matrix, and its coverage table, follows the [format](../specification/README.md) |
 | Sign-off | DCO check | Every commit of the pull request signed off |
@@ -17,7 +18,7 @@ Every change must pass the gates below before it is merged. Continuous integrati
 
 ## The check command
 
-`scripts/check.sh` runs every check, with the same steps on the developer's machine and in continuous integration. `scripts/check.sh <step>` runs one step; each job of continuous integration runs one or more steps. Its steps are `lint`, `matrix`, `build`, `test` and `prove`; the last three run with the toolchain that `alire.toml` pins, provisioned by Alire.
+`scripts/check.sh` runs every check, with the same steps on the developer's machine and in continuous integration. `scripts/check.sh <step>` runs one step; each job of continuous integration runs one or more steps. Its steps are `lint`, `matrix`, `build`, `test`, `prove` and `prover`; the last four run with the toolchain that `alire.toml` pins, provisioned by Alire.
 
 The step lint holds these rules:
 
@@ -42,6 +43,8 @@ A generic of the library is proved only through its instances, and the script do
 The script reads the sources without compiling them, and refuses what it cannot follow: two source files with the same name, two generics or two instances with the same full name, declarations whose nesting it cannot follow, a string between percent signs, a source with a vertical tab, a form feed or a Unicode line terminator (next line, line separator or paragraph separator), a source that is not UTF-8, and a backslash in a string of `alire.toml`.
 
 The script reads text. It finds what the list above names when it is written in the ordinary way, and it fails on what it cannot follow. It does not replace the review of a pull request. A change to `alire.toml`, to a project file, to this script or to a workflow is the maintainer's to read before merging.
+
+The step prover tests the step prove with the prover of the pinned toolchain (`tests/prover/run.sh`). The tests of the step lint replace GNATprove with a stub, or with results written by hand, and do not show what GNATprove does. Each directory under `tests/prover/` holds small units, and the step prove runs in a temporary directory, with these units in the place of the sources of the library. GNATprove accepts each of them. The step prove must then pass on the units of `clean`, and fail on a `pragma Assume`, on a justified check and on a unit left out of the proof, with exactly the failures expected. For the first two, a second run of `scripts/check-proof.py`, with its search of the source text for these constructs turned off, must find them in the results of GNATprove. The units are outside the library, and the proof of the library does not read them. The hosted workflow runs the step in the job `prove`.
 
 ## Code scanning merge protection
 

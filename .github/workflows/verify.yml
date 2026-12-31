@@ -3,7 +3,7 @@
 #  is visible, with the same Alire-provisioned toolchain as the local
 #  development environment.
 #  prove: the proof, in a job of its own beside verify, with the same
-#  toolchain.
+#  toolchain, and the tests of the step prove that need the prover.
 
 name: verify
 
@@ -72,3 +72,6 @@ jobs:
 
       - name: Prove
         run: scripts/check.sh prove
+
+      - name: Test the step with the prover
+        run: scripts/check.sh prover
