@@ -1,6 +1,6 @@
 # ADR-0009: Accept cryptographic algorithms by an explicit policy, with a strict policy at 384 bits
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-31
 - **Issue:** #34
 
@@ -14,7 +14,7 @@ The engines do not choose most of the keys. The issuer chooses the key that sign
 
 ## Decision
 
-Each engine takes an algorithm policy as an input. For each use of an asymmetric algorithm, the policy is the set of algorithms that the engine accepts and uses. The uses are the signature of the issuer, the signature of the device, or the key agreement that gives the key of its MAC, the signature of the request, and the key agreement that encrypts the response. An engine neither accepts nor produces a signature or a key agreement outside its policy, and a refusal on these grounds is a result of its own, distinct from a signature that is not valid.
+Each engine takes an algorithm policy as an input. For each use of an asymmetric algorithm, the policy is the set of algorithms that the engine accepts and uses. The uses are five: the signature of the issuer, the signature of the device, the key agreement that gives the key of the device MAC, the signature of the request, and the key agreement that encrypts the response. An engine neither accepts nor produces a signature or a key agreement outside its policy, and a refusal on these grounds is a result of its own, distinct from a signature that is not valid.
 
 The project defines two policies. The policy `baseline` holds, for each use, every algorithm that the sources require or allow and that the engines support. The policy `strict` holds only the algorithms on curves of at least 384 bits. Neither is a default: the application names the policy that it uses, or supplies its own.
 
@@ -28,7 +28,7 @@ Hash functions and symmetric algorithms are outside this record.
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| Require P-521 wherever ECDSA is used | The largest curve of the lists, everywhere | It leaves HAIP 1.0, which guarantees only that a peer validates ECDSA with P-256, and Annex C, which fixes P-256. It refuses every credential whose keys are on P-256, and it refuses P-384, which NIST has not yet deprecated and which meets the minimum that the Federal Office advises |
+| Require P-521 for every signature and key agreement | The largest curve of the lists, everywhere | It leaves HAIP 1.0, which guarantees only that a peer validates ECDSA with P-256, and Annex C, which fixes P-256. It refuses every credential whose keys are on P-256, and it refuses P-384, which NIST has not yet deprecated and which meets the minimum that the Federal Office advises |
 | Follow the baseline and add nothing | Nothing to build, and every peer of the profile is served | The engines accept, without notice, curves that NIST has deprecated, and an application cannot refuse them |
 | An explicit policy, with a strict policy at 384 bits and a preference for P-521 | The baseline stays whole. An application can refuse the smaller curves, and the refusal is a defined result | Two policies to test. Under `strict`, some flows and some credentials are refused |
 | Wait for the sources to change | No difference from the sources at any time | No date is known, and the engines would have nothing to offer meanwhile |

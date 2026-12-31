@@ -50,4 +50,4 @@ When the lead maintainer accepts an ADR directly, without a *Proposed* stage, th
 | [0005](0005-keep-two-presentation-modes.md) | Keep standard mdoc presentation and zero-knowledge presentation as two modes | Accepted |
 | [0006](0006-implement-annex-c-on-the-digital-credentials-api.md) | Implement the retrieval of ISO/IEC TS 18013-7 Annex C on the Digital Credentials API | Accepted |
 | [0007](0007-keep-the-matrix-as-one-csv-file-for-each-source.md) | Keep the requirements matrix as one CSV file for each source | Accepted |
-| [0009](0009-accept-algorithms-by-an-explicit-policy.md) | Accept cryptographic algorithms by an explicit policy, with a strict policy at 384 bits | Proposed |
+| [0009](0009-accept-algorithms-by-an-explicit-policy.md) | Accept cryptographic algorithms by an explicit policy, with a strict policy at 384 bits | Accepted |
