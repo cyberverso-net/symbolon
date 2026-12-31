@@ -1,0 +1,42 @@
+name: Bug
+description: A defect in merged or released behaviour. Report security vulnerabilities privately, as described in SECURITY.md.
+title: "Short description of the defect"
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the defect could cause the disclosure of an attribute without authorisation, or the acceptance of a request or a presentation that must be rejected, do not report it here. Use private vulnerability reporting as described in [SECURITY.md](https://github.com/cyberverso-net/symbolon/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: Cite the standard clause where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code or a test vector. Do not attach a real credential, a private key or personal data.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: "macOS 26.7.3 on arm64, gnat_native 16.1.0, gnatprove 16.1.0"
+    validations:
+      required: false

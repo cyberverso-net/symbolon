@@ -1,0 +1,74 @@
+#  verify: the gate on every push and pull request. Runs build and test
+#  from scripts/check.sh, one workflow step each so that the failing one
+#  is visible, with the same Alire-provisioned toolchain as the local
+#  development environment.
+#  prove: the proof, in a job of its own beside verify, with the same
+#  toolchain.
+
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      #  The toolchain versions, read from alire.toml: one source of truth.
+      - name: Toolchain pinned in alire.toml
+        id: pins
+        run: |
+          gnat=$(sed -n 's/^gnat_native = "=\(.*\)"$/\1/p' alire.toml)
+          gpr=$(sed -n 's/^gprbuild = "=\(.*\)"$/\1/p' alire.toml)
+          test -n "$gnat" && test -n "$gpr"
+          echo "toolchain=gnat_native=$gnat gprbuild=$gpr" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Alire and the pinned toolchain
+        uses: alire-project/setup-alire@7722fe52c9265b4b20b97e21872cf88cf697d249 # v6.1.0
+        with:
+          toolchain: ${{ steps.pins.outputs.toolchain }}
+
+      - name: Toolchain versions
+        run: alr -n toolchain
+
+      - name: Build
+        run: scripts/check.sh build
+
+      - name: Test
+        run: scripts/check.sh test
+
+  prove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      #  The toolchain versions, read from alire.toml: one source of truth.
+      - name: Toolchain pinned in alire.toml
+        id: pins
+        run: |
+          gnat=$(sed -n 's/^gnat_native = "=\(.*\)"$/\1/p' alire.toml)
+          gpr=$(sed -n 's/^gprbuild = "=\(.*\)"$/\1/p' alire.toml)
+          test -n "$gnat" && test -n "$gpr"
+          echo "toolchain=gnat_native=$gnat gprbuild=$gpr" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Alire and the pinned toolchain
+        uses: alire-project/setup-alire@7722fe52c9265b4b20b97e21872cf88cf697d249 # v6.1.0
+        with:
+          toolchain: ${{ steps.pins.outputs.toolchain }}
+
+      - name: Prove
+        run: scripts/check.sh prove

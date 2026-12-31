@@ -1,0 +1,70 @@
+# Quality gates
+
+Every change must pass the gates below before it is merged. Continuous integration enforces the automated gates; the remainder are checked by the author before review and confirmed by the reviewer.
+
+## Automated gates
+
+| Gate | Command or tool | Requirement |
+| --- | --- | --- |
+| Build | `scripts/check.sh build` (`alr build`, with the toolchain that `alire.toml` pins) | No error |
+| Tests | `scripts/check.sh test`: the harnesses under `tests/`, built with assertions on | All pass |
+| Proof | `scripts/check.sh prove` (`gnatprove -j0 --checks-as-errors=on`, with the settings of package `Prove` of `symbolon.gpr`) | Every check proved; no justification, no `pragma Assume` |
+| Lint | `scripts/check.sh lint` | No long dash in a tracked file, or in an untracked file that `.gitignore` does not exclude; every relative link resolves; the tests of the scripts pass, as described below |
+| Sign-off | DCO check | Every commit of the pull request signed off |
+| Commit signatures | Verified commit signatures check | Every commit in the pull request has a verified signature |
+| Code scanning | CodeQL default setup and the code scanning rule of the ruleset on `main`, as described below | No CodeQL security alert of high or critical severity whose lines are all in the pull request diff |
+
+## The check command
+
+`scripts/check.sh` runs every check, with the same steps on the developer's machine and in continuous integration. `scripts/check.sh <step>` runs one step; each job of continuous integration runs one or more steps. Its steps are `lint`, `build`, `test` and `prove`; they run with the toolchain that `alire.toml` pins, provisioned by Alire.
+
+The step lint holds these rules:
+
+- every relative link of the Markdown files in the link check's scope (`README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `changelog.d`, `docs`) resolves: the file exists, with the case as written, and an anchor names a heading of the target, as GitHub computes it (`scripts/check-links.py`). Its tests run first (`scripts/check-links-test.py`): broken links it must report, valid ones it must accept;
+- no em-dash in any tracked file, or in any untracked file that `.gitignore` does not exclude (`scripts/check-dashes.sh`, after its tests `scripts/check-dashes-test.sh`);
+- every script that a gate depends on, that is every script run by a required check or by the check command, is run by at least one test script, and a new script gets a test file of its own name. The step runs each test script of `scripts/`.
+
+## Code scanning merge protection
+
+CodeQL runs through the default setup of code scanning. The ruleset on `main` holds a code scanning rule: a pull request cannot be merged while CodeQL reports a security alert of high or critical severity, while its analysis is in progress, or if CodeQL is not configured. The rule is not a status check, and it has one limit, accepted:
+
+- **Lines in the diff.** The rule considers only an alert whose lines are all in the pull request diff, which means a new finding. An alert that already exists on `main` does not block a pull request. It goes through triage in the code scanning alerts of the repository instead.
+
+The rule also does not apply to Dependabot pull requests analysed by the default setup.
+
+GitHub documents these limits in [Code scanning merge protection](https://docs.github.com/en/code-security/concepts/code-scanning/merge-protection).
+
+## Proof rules
+
+Silver means that every possible run-time error (overflow, index out of range, division by zero, uninitialised read) is proved absent; Gold means that in addition the declared functional contracts are proved.
+
+- No `pragma Assume`, anywhere, ever.
+- A contract is not weakened, and the assurance level of a unit is not changed, without the maintainer's explicit agreement, recorded in the record that governs the unit.
+- The prover settings (`symbolon.gpr`, package `Prove`) change only with a recorded rationale.
+- An unproved check in existing code is reported with a diagnosis before it is touched. Unproved checks in the code a change adds are fixed by the change and listed, with their diagnosis and fix, in the pull request.
+- Package headers state the proof status honestly: proved, tested, trusted, and cite the records they implement.
+
+## Author gates
+
+The Ada/SPARK stack has no author gate of its own beyond the automated gates.
+
+Thresholds apply to the change under review. The proof rules admit no shortfall: every check is proved, with no justification and no `pragma Assume`. For any other threshold, a shortfall is acceptable only with a written justification in the pull request, for example code that is unreachable by construction.
+
+## Kinds of test
+
+Every test harness under `tests/` compiles the library with assertions on, so every executable contract and invariant runs; a contract violation is a test failure.
+
+- **Known-answer vectors** from the specification's own examples.
+- **Negative vectors**: every refusal status produced by at least one input.
+
+## Review checklist
+
+The reviewer, and the author before requesting review, checks that:
+
+1. Each acceptance criterion is met and has a test that would fail without the change.
+1. The implementation follows the cited clauses of the standards; deviations are recorded.
+1. Errors are typed and informative, and do not leak secret material.
+1. New dependencies are justified.
+1. Every new contract is either proved or stated as tested or trusted, in the package header and in the trust model; every new trusted item has its row in the trusted base register.
+1. The provenance rule in [CONTRIBUTING.md](../../CONTRIBUTING.md) is respected: no code or test data under incompatible licences.
+1. Documentation and comments follow the [style guide](style-guide.md): every statement the change adds is true of the code as changed, and nothing it adds could be removed without loss.

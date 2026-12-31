@@ -1,0 +1,42 @@
+# Upstream's main (HEAD) and tags at the last reading, as git ls-remote
+# gives them: commit, a tab, the name. Written by
+# scripts/upstream-watch.sh --update and changed only by a commit.
+13358166c81148aae2ff54d6cbef138ade97089b	HEAD
+dae28ac7f7df30650a39258fcce8be813c46d53b	refs/tags/0.100.0
+7c0988bee3384d13a0732e0c33336ae0faf3b863	refs/tags/0.100.0^{}
+cd28cf10fe5e976c49fec70a311e85f3ed668565	refs/tags/0.101.0
+5fed4566c48f8e1c55379d36a4c10f33179428c8	refs/tags/0.101.0^{}
+c1ceb0dfa1af52bd57c064efb4b9e9de53427274	refs/tags/0.102.0
+a015c9d93874fe6e09df1354006353ce6f94751d	refs/tags/0.102.0^{}
+621407f9b141c5d3b747a0a2a619c55d51acdf78	refs/tags/0.103.0
+29e880329cc6425db1a96d8f4b0cd4280a4654d7	refs/tags/0.103.0^{}
+797119d9041be7836a06876585c12b9a29593658	refs/tags/0.90
+5076b5001dee3814826a7cdf6e26cd192c88e641	refs/tags/0.90^{}
+d01d3e48720a13b47fdb24cd2cd25750001781d6	refs/tags/0.91.0
+adda92fb33341030a88fcfa094ad5756c6b775a9	refs/tags/0.91.0^{}
+9fdcf64c7875f33b874963a7c8db2ff0e42004fc	refs/tags/0.92.0
+2a9ea2eb1774da4f0b7fbcfdbed0fd9fcde631c4	refs/tags/0.92.0^{}
+29ccc5af2f256827077d382bfaa9bcff765ef4d0	refs/tags/0.92.1
+193663f335e96ffbf2f6dec39b97251d1b2e46ed	refs/tags/0.92.1^{}
+37c647821a2c80ce81d8d42d51f46cfa4bf7496d	refs/tags/0.93.0
+275602ac55d5b1a00dce0ada4dc49b65b91e1e34	refs/tags/0.93.0^{}
+f07f6c47e7871c5c590d359dec15db8d5b2c2f49	refs/tags/0.94.0
+d2561ef6352387ebb5cd849f95f007af73b2d9d0	refs/tags/0.94.0^{}
+9bf9269732fe1d9d71b6f0e161105e935b3254db	refs/tags/0.95.0
+430fdc144bbf12fa16d228ba1a36f081d74206c4	refs/tags/0.95.0^{}
+07ee4f3b6310396e6ab8f305dcba7f4ed0e48277	refs/tags/0.96.0
+4135cd942a932cd6eda15319bd281a2eb2292644	refs/tags/0.96.0^{}
+cbfa19dea9a47783773e3da0fe097991ed43bf39	refs/tags/0.97.0
+e9a2dd0d0215bf764d0cc89ede3bb9d43d7f75e7	refs/tags/0.97.0^{}
+37cbeaeaa0b985af129e0b3029e9085da18f14aa	refs/tags/0.98.0
+425e468591ad5cbfbe1ff2aab1c9255065d349e3	refs/tags/0.98.0^{}
+e8a55fb5f9083d433ed69ca45e4faa16edeccafb	refs/tags/0.99.0
+7486ddbca490038c3580513d8273b9bbf18c6b70	refs/tags/0.99.0^{}
+b5d8c06c7e93033a4d7d1b6a09c6afdf7957fb98	refs/tags/202408.1
+36f1103609162bd02c36c6771e40e1148bf6b3c7	refs/tags/202408.1^{}
+c8164b61bd14bc84907f5464bb19f4deb53b2ee2	refs/tags/202411.1
+b4ce259006c0a39235b47d4d26913eca5c12b0a3	refs/tags/202411.1^{}
+087eba7aede252b8f293b67e15ae470b1e686cfa	refs/tags/funke.20240826.1
+2ad6f03a2636fb3eaaffacc6dadf9e9852499991	refs/tags/funke.20240826.1^{}
+e2ba82abb01d1954b524b9d8ad6b0c0bc1f9ede5	refs/tags/v20230420
+f8b3596262801c4084c9cbcc030fa2316ed81697	refs/tags/v20231002

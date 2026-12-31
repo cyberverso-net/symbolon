@@ -1,0 +1,12 @@
+/obj/
+/lib/
+/alire/
+/config/
+
+# test harness build
+/tests/obj/
+/tests/bin/
+.DS_Store
+.idea/
+.vscode/
+__pycache__/

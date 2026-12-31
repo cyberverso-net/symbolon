@@ -1,0 +1,35 @@
+--  Test harness project for symbolon. Test code, outside the
+--  proof perimeter.
+--
+--  The library sources are compiled here directly (not through the
+--  library project) so that -gnata applies to them as well: every
+--  contract of the library then executes at run time, which is the
+--  point of the harness.
+--
+--  Build:  alr exec -- gprbuild -P tests/symbolon_tests.gpr -p
+--  Run:    tests/bin/symbolon_tests
+
+project Symbolon_Tests is
+
+   for Source_Dirs use ("src", "../src");
+   for Object_Dir use "obj";
+   for Exec_Dir use "bin";
+   for Create_Missing_Dirs use "True";
+   for Main use ("symbolon_tests.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        ("-gnat2022",
+         "-gnata",     --  Assertions on: Pre, Post, Loop_Invariant, ghost
+         "-g",
+         "-O0",
+         "-gnatwa",    --  All warnings
+         "-gnatVa",    --  All validity checks
+         "-gnatW8");
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es");  --  Symbolic traceback
+   end Binder;
+
+end Symbolon_Tests;

@@ -1,0 +1,63 @@
+name: Story
+description: A user-visible increment that can be implemented, tested and reviewed on its own.
+title: "Short imperative title"
+type: Story
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Stories follow the [development process](https://github.com/cyberverso-net/symbolon/blob/main/docs/development/process.md). A story is ready when every field below is complete.
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: As a … I want … so that …
+      placeholder: "As an integrator of the Verifier engine, I want a presentation with a nonce I did not issue to be rejected, so that a response cannot be replayed in another transaction."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Background, related issues and ADRs.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Numbered, each one testable.
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Normative references
+      description: Standards and clauses the implementation must follow.
+      placeholder: "OpenID4VP 1.0, Appendix B.2.6"
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof obligations
+      description: The units and contracts added or changed, with the assurance level of each (Gold, Silver, tested, trusted).
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests and vectors
+      description: Harness cases, known-answer vectors, negative cases.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What this story deliberately does not cover.
+    validations:
+      required: false
