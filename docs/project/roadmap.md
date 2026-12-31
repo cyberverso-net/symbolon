@@ -9,7 +9,7 @@ The goals named below, G1 to G6, are those of the [charter](charter.md).
 Deliverables:
 
 - A decision record that fixes the version of each specification and the edition of each ISO text.
-- The requirements matrix: every requirement of OpenID4VP 1.0, HAIP 1.0, ISO/IEC 18013-5 and Annex C of ISO/IEC TS 18013-7 that concerns the two roles and the flows in scope, with its clause, its role, its flow and its level of obligation.
+- The requirements matrix: every requirement of OpenID4VP 1.0, HAIP 1.0, ISO/IEC 18013-5 and Annex C of ISO/IEC TS 18013-7 that concerns the two roles and the flows in scope, with its clause, its role, its flow and its level of obligation. The matrix also holds the requirements of the IETF SD-JWT VC format, which the scope defers.
 - The list of supported options and the list of exclusions, each exclusion with its reason.
 - The applicable test plans of the OpenID Foundation conformance suite, for each role and flow, and the independent implementations available for each protocol.
 - The glossary, with the source of each term.
@@ -26,7 +26,7 @@ Deliverables:
 
 - The state machines of the Holder and of the Verifier, for every flow in scope, with the conditions of acceptance, error and cancellation.
 - The threat model.
-- The set of security properties, each with its source, its intended class and the object of its proof, as goal G3 requires.
+- The set of security properties, each with its source, its intended class and the object of its proof, as goal G3 requires. A property that does not depend on the credential format is stated without one, with what mdoc and SD-JWT VC each provide for it.
 - A decision record on the tools that verify the state machines.
 - The specification of the cryptographic interfaces and of the algorithm policy, with the uses that the policy covers, and the decision record on the implementation behind the interfaces.
 - The units of the library, in the [architecture](../design/architecture.md).
@@ -36,6 +36,7 @@ Exit criteria:
 - Every requirement of the matrix that concerns behaviour maps to a state, a transition or a condition, or is stated as outside the model.
 - Every property whose intended class is proved on the model is proved there, or restated by a decision record.
 - The maintainer has accepted the set of properties.
+- A decision record says whether the SD-JWT VC format is implemented, and in which phase.
 
 ## Phase 2: Standard implementation
 
