@@ -107,7 +107,11 @@ Phase 0 does not close while a provisional row remains, because the [roadmap](..
 
 ## Coverage
 
-[coverage.md](requirements/coverage.md) lets a reviewer check that no part of a source was passed over. It has one table for each source that has a matrix file, under a heading that is the source as the matrix writes it. A subsection that has no entry, and that no entry covers as described below, has not been analysed.
+[coverage.md](requirements/coverage.md) lets a reviewer check that no part of a source was passed over. It has one table for each source that has a matrix file, under a heading that is the source as the matrix writes it.
+
+For each of these sources, the directory `requirements/sections/` has an index: a file with the name of the matrix file and the extension `.txt`. It lists the numbers of the sections and subsections of the source, down to the deepest numbered level, one on each line, in the order of the source, and nothing else. It is written once, from the headings of the source, with the first row of that source. A new version of the source needs a new index.
+
+The step `matrix` of the check command compares the two. It fails when a section of the index has no entry and no entry covers it, as described below, and when an entry has a number that the index lacks. A section whose analysis has not started has an entry with 0 rows, the state `partial` and the note "Not analysed yet". No other entry has this note.
 
 | Column | Content |
 | --- | --- |
@@ -117,6 +121,8 @@ Phase 0 does not close while a provisional row remains, because the [roadmap](..
 | Note | The reason when there are no rows. Otherwise empty, or a remark |
 
 An `excluded` or `not-concerned` entry has 0 rows and covers its subsections. Its note gives the reason, as the column `reason` does for a row. Every other numbered subsection has its own entry, and its rows are not counted in the section that contains it.
+
+At the gate of a phase, `python3 -I scripts/check-matrix.py --gate` also fails on every entry that is `partial` and on every row that is provisional. The ordinary run does not use the option. The check does not report a source that has no matrix file yet.
 
 The table of retired identifiers, at the end of the file, has the columns Identifier, Date, Reason and Replaced by.
 

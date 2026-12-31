@@ -25,7 +25,7 @@ The step lint holds these rules:
 - no em-dash in any tracked file, or in any untracked file that `.gitignore` does not exclude (`scripts/check-dashes.sh`, after its tests `scripts/check-dashes-test.sh`);
 - every script that a gate depends on, that is every script run by a required check or by the check command, is run by at least one test script, and a new script gets a test file of its own name. The step runs each test script of `scripts/`.
 
-The step matrix (`scripts/check-matrix.py`) reports each broken rule with its file and line, and prints the number of rows not yet confirmed in each file, which is not a failure. It checks the form of a row. Whether the row says what its source says is checked by a reader.
+The step matrix (`scripts/check-matrix.py`) reports each broken rule with its file and line, and prints the number of rows not yet confirmed in each file, which is not a failure. It also compares the coverage of each source with the index of its sections, and has an option for the gate of a phase, both described in [Coverage](../specification/README.md#coverage). It checks the form of a row. Whether the row says what its source says is checked by a reader.
 
 The step prove builds the library, cleans the proof session and runs GNATprove, which fails on a check that is not proved. GNATprove accepts what the threshold refuses, so `scripts/check-proof.py` then fails the step, with the file and line, for each of these:
 

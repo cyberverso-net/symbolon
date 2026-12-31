@@ -15,7 +15,7 @@ The documentation is organised in four parts: what the project aims to do, what 
 | Document | Content |
 | --- | --- |
 | [Requirements matrix](specification/README.md) | Format of the matrix, rules for a row, identifiers |
-| [Coverage of the sources](specification/requirements/coverage.md) | The number of rows of each subsection analysed so far, or the reason it has none |
+| [Coverage of the sources](specification/requirements/coverage.md) | The number of rows of each subsection of a source, or the reason it has none |
 
 ## Design
 
