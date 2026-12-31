@@ -31,6 +31,6 @@ The documentation is organised in three parts: what the project aims to do, how 
 
 | Document | Content |
 | --- | --- |
-| [Glossary](glossary.md) | Terms used in the documentation, each with its normative source |
+| [Glossary](glossary.md) | Terms used in the documentation, each with its source, or a note where no normative source exists |
 
 Contribution rules, the code of conduct, the security policy and governance are in the repository root: [CONTRIBUTING.md](../CONTRIBUTING.md), [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), [SECURITY.md](../SECURITY.md) and [GOVERNANCE.md](../GOVERNANCE.md).
