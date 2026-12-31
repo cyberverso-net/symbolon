@@ -1,6 +1,6 @@
 # Symbolon documentation
 
-The documentation is organised in three parts: what the project aims to do, how it is designed, and how it is developed. A glossary explains the terms they use.
+The documentation is organised in four parts: what the project aims to do, what the specifications require of it, how it is designed, and how it is developed. A glossary explains the terms they use.
 
 ## Project
 
@@ -9,6 +9,13 @@ The documentation is organised in three parts: what the project aims to do, how 
 | [Charter](project/charter.md) | Mission, goals with acceptance criteria, guiding principles |
 | [Scope](project/scope.md) | What is in scope, deferred and excluded |
 | [Roadmap](project/roadmap.md) | Phases, deliverables and exit criteria |
+
+## Specification
+
+| Document | Content |
+| --- | --- |
+| [Requirements matrix](specification/README.md) | Format of the matrix, rules for a row, identifiers |
+| [Coverage of the sources](specification/requirements/coverage.md) | The number of rows of each subsection analysed so far, or the reason it has none |
 
 ## Design
 

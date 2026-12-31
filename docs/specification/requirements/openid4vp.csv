@@ -1,0 +1,4 @@
+id,source,clause,level,role,flow,summary,status,reason,confirmed,implemented_by,verified_by,class
+VP-8.3-01,OpenID4VP 1.0,8.3,must,holder,all,"When the Holder encrypts an Authorization Response, the result is a JWT that is encrypted and not signed.",applicable,,2026-12-31,,,
+VP-8.3-02,OpenID4VP 1.0,8.3,must,verifier,all,"Every key that the Verifier offers for the encryption of the response, as a JWK in its metadata, carries the parameter `alg`.",applicable,,2026-12-31,,,
+VP-8.3-03,OpenID4VP 1.0,8.3,must,holder,all,The JWE of the response uses the algorithm that the parameter `alg` of the key chosen by the Holder names (VP-8.3-02).,applicable,,2026-12-31,,,
