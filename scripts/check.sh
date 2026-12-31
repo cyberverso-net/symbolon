@@ -30,6 +30,10 @@ step_lint() {
    return "$failed"
 }
 
+#  The step matrix: the format of the requirements matrix. Its tests run
+#  in the step lint.
+step_matrix() { python3 -I scripts/check-matrix.py; }
+
 #  The steps of the stack, and STACK_STEPS, their names in order.
 #  The steps of the Ada/SPARK stack, with the toolchain that alire.toml
 #  pins, provisioned by Alire.
@@ -51,7 +55,7 @@ step_prove() {
    alr -n exec -- gnatprove -P symbolon.gpr -j0 --checks-as-errors=on
 }
 
-STEPS="lint $STACK_STEPS"
+STEPS="lint matrix $STACK_STEPS"
 
 if [ "${1:-}" = --list ]; then
    printf '%s\n' $STEPS

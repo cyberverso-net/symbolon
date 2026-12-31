@@ -10,19 +10,22 @@ Every change must pass the gates below before it is merged. Continuous integrati
 | Tests | `scripts/check.sh test`: the harnesses under `tests/`, built with assertions on | All pass |
 | Proof | `scripts/check.sh prove` (`gnatprove -j0 --checks-as-errors=on`, with the settings of package `Prove` of `symbolon.gpr`) | Every check proved; no justification, no `pragma Assume` |
 | Lint | `scripts/check.sh lint` | No long dash in a tracked file, or in an untracked file that `.gitignore` does not exclude; every relative link resolves; the tests of the scripts pass, as described below |
+| Requirements matrix | `scripts/check.sh matrix` | Every file of the matrix, and its coverage table, follows the [format](../specification/README.md) |
 | Sign-off | DCO check | Every commit of the pull request signed off |
 | Commit signatures | Verified commit signatures check | Every commit in the pull request has a verified signature |
 | Code scanning | CodeQL default setup and the code scanning rule of the ruleset on `main`, as described below | No CodeQL security alert of high or critical severity whose lines are all in the pull request diff |
 
 ## The check command
 
-`scripts/check.sh` runs every check, with the same steps on the developer's machine and in continuous integration. `scripts/check.sh <step>` runs one step; each job of continuous integration runs one or more steps. Its steps are `lint`, `build`, `test` and `prove`; they run with the toolchain that `alire.toml` pins, provisioned by Alire.
+`scripts/check.sh` runs every check, with the same steps on the developer's machine and in continuous integration. `scripts/check.sh <step>` runs one step; each job of continuous integration runs one or more steps. Its steps are `lint`, `matrix`, `build`, `test` and `prove`; the last three run with the toolchain that `alire.toml` pins, provisioned by Alire.
 
 The step lint holds these rules:
 
 - every relative link of the Markdown files in the link check's scope (`README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `changelog.d`, `docs`) resolves: the file exists, with the case as written, and an anchor names a heading of the target, as GitHub computes it (`scripts/check-links.py`). Its tests run first (`scripts/check-links-test.py`): broken links it must report, valid ones it must accept;
 - no em-dash in any tracked file, or in any untracked file that `.gitignore` does not exclude (`scripts/check-dashes.sh`, after its tests `scripts/check-dashes-test.sh`);
 - every script that a gate depends on, that is every script run by a required check or by the check command, is run by at least one test script, and a new script gets a test file of its own name. The step runs each test script of `scripts/`.
+
+The step matrix (`scripts/check-matrix.py`) reports each broken rule with its file and line, and prints the number of rows not yet confirmed in each file, which is not a failure. It checks the form of a row. Whether the row says what its source says is checked by a reader.
 
 ## Code scanning merge protection
 
