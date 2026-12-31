@@ -30,6 +30,7 @@ Deliverables:
 - A decision record on the tools that verify the state machines.
 - The specification of the cryptographic interfaces and of the algorithm policy, with the uses that the policy covers, and the decision record on the implementation behind the interfaces.
 - The units of the library, in the [architecture](../design/architecture.md).
+- A trial of integration in small: one proved unit of the library, exported through a C interface, built for ARM64 on Android and on iOS with freely available tools, and called from a wrapper in another language, as [ADR-0011](../design/adr/0011-write-the-engines-in-spark.md) sets out.
 
 Exit criteria:
 
@@ -37,6 +38,8 @@ Exit criteria:
 - Every property whose intended class is proved on the model is proved there, or restated by a decision record.
 - The maintainer has accepted the set of properties.
 - A decision record says whether the SD-JWT VC format is implemented, and in which phase.
+- The matrix, the formal model, the properties and the test vectors name no programming language, with the exception that ADR-0011 states.
+- The trial of integration has a recorded result. If it failed, a decision record says whether the implementation language stands.
 
 ## Phase 2: Standard implementation
 

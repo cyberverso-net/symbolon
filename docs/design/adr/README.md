@@ -52,3 +52,4 @@ When the lead maintainer accepts an ADR directly, without a *Proposed* stage, th
 | [0007](0007-keep-the-matrix-as-one-csv-file-for-each-source.md) | Keep the requirements matrix as one CSV file for each source | Accepted |
 | [0009](0009-accept-algorithms-by-an-explicit-policy.md) | Accept cryptographic algorithms by an explicit policy, with a strict policy at 384 bits | Accepted |
 | [0010](0010-defer-sd-jwt-vc-and-analyse-it-beside-mdoc.md) | Defer the SD-JWT VC format, and analyse it beside mdoc in phases 0 and 1 | Accepted |
+| [0011](0011-write-the-engines-in-spark.md) | Write the engines in SPARK, prove them with GNATprove, and try integration at the end of phase 1 | Proposed |

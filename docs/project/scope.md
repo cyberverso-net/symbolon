@@ -24,7 +24,7 @@ The reasons for the baseline and for the flows are in [ADR-0002](../design/adr/0
 | --- | --- |
 | Zero-knowledge presentation of properties of mdoc credentials, experimental | Phase 4, as [ADR-0005](../design/adr/0005-keep-two-presentation-modes.md) sets out |
 | The IETF SD-JWT VC credential format, in the two flows of OpenID4VP | Phase 0 analyses it, and phase 1 states what it provides for each security property. Its implementation needs a decision record at the gate of phase 1, as [ADR-0010](../design/adr/0010-defer-sd-jwt-vc-and-analyse-it-beside-mdoc.md) sets out |
-| Integration in mobile applications | Phase 5, as a direction to study |
+| Integration in mobile applications | Phase 5, as a direction to study. A trial in small closes phase 1, as [ADR-0011](../design/adr/0011-write-the-engines-in-spark.md) sets out |
 | The options of OpenID4VP 1.0 and HAIP 1.0 beyond those named above | Phase 0 lists the supported options and the exclusions, each with its reason |
 | The revocation of the mobile security object | HAIP 1.0 refers it to a second edition of ISO/IEC 18013-5, which it cites without a year. Deferred until that edition is published |
 | A later version of HAIP | To be evaluated. Adopting it needs a decision record |
