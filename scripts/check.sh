@@ -48,11 +48,14 @@ step_test() {
 #  and this check prove the same thing. Every proof starts from a clean
 #  session. The step builds first: the build writes the project file of
 #  config/ and creates the library directories of the dependencies, and
-#  GNATprove stops if either is missing.
+#  GNATprove stops if either is missing. GNATprove accepts a pragma
+#  Assume, a justified check and a unit outside the proof, so
+#  check-proof.py looks for them after it.
 step_prove() {
    alr -n build || return 1
    alr -n exec -- gnatprove -P symbolon.gpr --clean > /dev/null || return 1
-   alr -n exec -- gnatprove -P symbolon.gpr -j0 --checks-as-errors=on
+   alr -n exec -- gnatprove -P symbolon.gpr -j0 --checks-as-errors=on || return 1
+   python3 -I scripts/check-proof.py
 }
 
 STEPS="lint matrix $STACK_STEPS"
