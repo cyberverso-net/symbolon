@@ -28,7 +28,7 @@ Deliverables:
 - The threat model.
 - The set of security properties, each with its source, its intended class and the object of its proof, as goal G3 requires.
 - A decision record on the tools that verify the state machines.
-- The specification of the cryptographic interfaces, and the decision record on the implementation behind them.
+- The specification of the cryptographic interfaces and of the algorithm policy, with the uses that the policy covers, and the decision record on the implementation behind the interfaces.
 - The units of the library, in the [architecture](../design/architecture.md).
 
 Exit criteria:
@@ -48,7 +48,7 @@ Deliverables:
 
 Exit criteria:
 
-- The test application completes a standard mdoc presentation in each flow and with each protocol in scope.
+- The test application completes a standard mdoc presentation in each flow and with each protocol in scope, under the policy `baseline`, and under the policy `strict` wherever the sources allow it.
 - Goal G4 is met.
 - Every implemented requirement of the matrix links to the code and to its proof or test, as goal G1 requires.
 - Every assumed contract has its row in the [trusted base register](../design/trusted-base.md).
