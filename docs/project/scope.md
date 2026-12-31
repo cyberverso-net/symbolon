@@ -14,7 +14,7 @@ The reasons for the baseline and for the flows are in [ADR-0002](../design/adr/0
 | Credential format | mdoc, defined in ISO/IEC 18013-5 and presented as OpenID4VP 1.0 sets out in Appendix B.2 |
 | Requests | For OpenID4VP with the Digital Credentials API, the Holder accepts unsigned, signed and multi-signed requests. With redirects, requests are signed. For Annex C, the request is the device request of ISO/IEC 18013-5 |
 | Responses | Encrypted responses, in every flow |
-| Cryptography | Explicit interfaces through which the engines use cryptographic functions |
+| Cryptography | Explicit interfaces through which the engines use cryptographic functions, and an algorithm policy that each engine enforces, as [ADR-0009](../design/adr/0009-accept-algorithms-by-an-explicit-policy.md) sets out |
 | Test application | A Holder and a Verifier that complete a presentation through the public interfaces of the engines |
 | Evidence | The requirements matrix, the formal model of the two state machines, the proofs of the SPARK code and the tests |
 

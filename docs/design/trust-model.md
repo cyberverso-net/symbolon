@@ -33,6 +33,7 @@ A claim is trusted when it depends on an assumption that nothing in the project 
 - the code outside SPARK, and every contract that is assumed because its body is outside SPARK;
 - the inputs that the engines receive from outside, such as the origin that the platform gives in the flow with the Digital Credentials API, the trust anchors and the time;
 - the reading of the standards that the requirements matrix records;
+- the strength of the cryptographic algorithms;
 - the operating system and the hardware.
 
 ## Outside the proofs, and what covers it
@@ -43,3 +44,4 @@ A claim is trusted when it depends on an assumption that nothing in the project 
 | The binary | Nothing in this project. A proof about the source is not a proof about the binary that runs |
 | Transport, the user interface, the storage of credentials and the custody of keys | The application that embeds the engines. They are outside the [scope](../project/scope.md) |
 | The implementation behind the cryptographic interfaces | The decision record that chooses it, and its rows in the register |
+| The strength of the cryptographic algorithms | The algorithm policy of [ADR-0009](adr/0009-accept-algorithms-by-an-explicit-policy.md) limits what an engine accepts. Rows I6 and I7 of the register cover the strength of what it accepts |
