@@ -42,10 +42,11 @@ step_test() {
 #  The prover configuration (provers, step budget, safety timeout) lives
 #  in package Prove of symbolon.gpr, so that a plain gnatprove -P run
 #  and this check prove the same thing. Every proof starts from a clean
-#  session. Alire writes the project file of config/ when it builds, and a
-#  clean clone has none, so the step has it written first.
+#  session. The step builds first: the build writes the project file of
+#  config/ and creates the library directories of the dependencies, and
+#  GNATprove stops if either is missing.
 step_prove() {
-   alr -n build --stop-after=generation || return 1
+   alr -n build || return 1
    alr -n exec -- gnatprove -P symbolon.gpr --clean > /dev/null || return 1
    alr -n exec -- gnatprove -P symbolon.gpr -j0 --checks-as-errors=on
 }
