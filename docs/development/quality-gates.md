@@ -58,6 +58,28 @@ The rule also does not apply to Dependabot pull requests analysed by the default
 
 GitHub documents these limits in [Code scanning merge protection](https://docs.github.com/en/code-security/concepts/code-scanning/merge-protection).
 
+## Report of sensitive changes
+
+A change can be small in a diff and large in effect: a step taken out of a workflow, a looser check, a test removed, a setting of the prover. On a pull request, the job `Sensitive changes` lists each file of the classes below that is added, changed, removed or renamed (`scripts/sensitive-changes.py`). The list is in the summary of the job and in its log, and one line says when it is empty.
+
+| Class | Files |
+| --- | --- |
+| Workflows and configuration of the repository | Everything under `.github/` |
+| Checks | Everything under `scripts/` |
+| Build and proof | The manifest and the lock file of Alire, every project file, every file of configuration pragmas (`.adc`) or of configuration of gprbuild (`.cgpr`), `config/` and `alire/` |
+| Tests and vectors | Everything under `tests/` |
+| Decisions and governance | The decision records, `docs/project/`, the development process, this document, `GOVERNANCE.md`, `SECURITY.md`, `CONTRIBUTING.md` and the licence |
+
+The script reads the classes from `scripts/sensitive-files.txt`, in the version of the base and in that of the pull request. A file that a pull request changes is therefore in the list even when the same pull request takes it out of its class.
+
+The report is not a gate, and an entry in it is not a failure: the maintainer reads the diff of each file listed. The job fails when there is no list. The report has these limits:
+
+- it does not say what changed inside a file;
+- the job runs the workflow and the script of the pull request itself, so a change to either can change the list;
+- it does not list a change to the contract of a public operation, or a unit that leaves the proof. Both are planned for phase 2, with the engines.
+
+To make the list for a branch: `python3 -I scripts/sensitive-changes.py "$(git merge-base main HEAD)" HEAD`.
+
 ## Proof rules
 
 Silver means that every possible run-time error (overflow, index out of range, division by zero, uninitialised read) is proved absent; Gold means that in addition the declared functional contracts are proved.

@@ -1,0 +1,24 @@
+name: Sensitive changes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sensitive-changes:
+    name: Sensitive changes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          #  The merge commit of the pull request, and its two parents.
+          fetch-depth: 2
+      #  The first parent is the base, so the list holds what the pull
+      #  request changes and nothing else. It goes to the log too, because
+      #  GitHub drops a summary above 1 MiB and does not fail the step.
+      #  With this shell, a failure of the script fails the step.
+      - name: Sensitive files that change
+        shell: bash
+        run: python3 -I scripts/sensitive-changes.py HEAD^1 HEAD | tee -a "$GITHUB_STEP_SUMMARY"
