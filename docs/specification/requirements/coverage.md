@@ -6,7 +6,7 @@ This document gives the number of rows that the [requirements matrix](../README.
 
 | Section | Rows | State | Note |
 | --- | --- | --- | --- |
-| 8.3 | 3 | partial | The first three statements, as an example of the format |
+| 8.3 | 3 | partial | The first three statements that have a level, as an example of the format |
 
 ## Retired identifiers
 

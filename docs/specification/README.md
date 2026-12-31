@@ -25,15 +25,17 @@ Rows follow the order of the clauses in the source and, within a clause, the ord
 | `source` | The identifier and version of the source | As in the table above |
 | `clause` | The clause or section that holds the statement, at the deepest numbered level | For example `8.3` or `B.2.6.1` |
 | `level` | The level of obligation, as described in [Level](#level) | `must`, `must-not`, `should`, `should-not` or `may`. Empty when the source gives none |
-| `role` | The role that the statement addresses | `holder`, `verifier` or `both`. Empty when it addresses neither |
+| `role` | The role that the statement addresses. For a passage without a level, the role whose engine depends on it | `holder`, `verifier` or `both`. Empty when it addresses neither |
 | `flow` | The flows that the statement concerns | As described in [Flow](#flow). Empty when it concerns none of them |
 | `summary` | What the statement requires or sets, in the project's own words | Text |
 | `status` | Whether the requirement applies to the engines | `applicable`, `excluded` or `not-concerned` |
 | `reason` | Why the requirement does not apply. For `excluded`, with the decision record or the entry of the [scope](../project/scope.md) that sets it. For `not-concerned`, with the same where one exists | Text. Empty when the status is `applicable` |
 | `confirmed` | The date of the check against the published text, as described in [Confirmation](#confirmation) | A date in ISO 8601 form, such as 2026-12-31, or empty |
-| `implemented_by` | The unit that implements the requirement | Empty in phase 0 |
-| `verified_by` | The proof or the test that checks it. For a proof, also its object: a formal model or the code | Empty in phase 0 |
-| `class` | The class of the claim, from [ADR-0004](../design/adr/0004-classify-every-claim.md) | `proved`, `tested`, `trusted` or `out-of-scope`. Empty in phase 0 |
+| `implemented_by` | The units that implement the requirement | Empty in phase 0 |
+| `verified_by` | The proofs or the tests that check it. For a proof, also its object: a formal model or the code | Empty in phase 0 |
+| `class` | The class of the claim for each unit, in the order of `implemented_by`, from [ADR-0004](../design/adr/0004-classify-every-claim.md) | `proved`, `tested`, `trusted` or `out-of-scope`. Empty in phase 0 |
+
+Several values in one of the last three columns are separated by a semicolon with no space.
 
 The three values of `status` mean:
 
@@ -58,7 +60,7 @@ A statement that concerns two of the three flows of a source names both in the o
 
 The level comes from the words of the source.
 
-| Level | [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html), section 1.3, and [HAIP 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0-final.html), section 1.3 | ISO texts, by ISO/IEC Directives, Part 2:2021, 7.2 to 7.4 |
+| Level | [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html), section 1.3, and [HAIP 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0-final.html), section 1.3 | ISO texts, by [ISO/IEC Directives, Part 2:2021](https://www.iso.org/sites/directives/current/part2/index.xhtml), 7.2 to 7.4 |
 | --- | --- | --- |
 | `must` | MUST, SHALL, REQUIRED | shall |
 | `must-not` | MUST NOT, SHALL NOT | shall not |
@@ -66,7 +68,7 @@ The level comes from the words of the source.
 | `should-not` | SHOULD NOT, NOT RECOMMENDED | should not |
 | `may` | MAY, OPTIONAL | may |
 
-In the two OpenID specifications a keyword counts only in capitals. In an ISO text, "can" and "must" set no requirement of the document, by 7.5 and 7.6 of the same Directives, and an instruction in the imperative is a requirement, by 7.2. An equivalent phrase that those clauses list takes the level of its verbal form.
+In the two OpenID specifications a keyword counts only in capitals. In an ISO text, "can" and "must" set no requirement of the document, by 7.5 and 7.6 of the same Directives, and an instruction in the imperative is a requirement, by 7.2. An equivalent phrase that those clauses list takes the level of its verbal form. A statement that something is not required has no level.
 
 A passage that has no level by these rules may still set something that the engines depend on, such as a default value, a derivation or an input from the platform. It gives a row with the field `level` empty.
 
@@ -74,7 +76,7 @@ A passage that has no level by these rules may still set something that the engi
 
 1. A row holds one normative statement: one obligation, recommendation or permission, on one subject, or one passage without a level that the engines depend on. A sentence that sets two obligations gives two rows. Every statement that has a level gives a row, unless [coverage.md](requirements/coverage.md) gives its whole subsection the state `excluded` or `not-concerned`. Any other passage gives none.
 2. The summary says what the statement requires in the project's own words. No sentence is copied from a source. Names of parameters, algorithms and structures are written as the source writes them.
-3. The rule is stricter for an ISO text. A document of the project cites its identifier and its clause number, says in the project's own words what the clause requires, and holds no text of the document. The titles of its clauses are text too, the names of its structures and data elements are not.
+3. The rule is stricter for an ISO text. A document of the project cites its identifier and its clause number, says in the project's own words what the clause requires, and holds no text of the document. The titles of its clauses are text too, but the names of its structures and data elements are not.
 4. A statement that addresses the two roles in the same way is one row, with the role `both`. When it asks something different of each, it gives one row for each role.
 5. A row that narrows, changes or depends on a requirement in another row names that row at the end of its summary, in parentheses. Several identifiers are separated by a comma and a space. A row may also name the row that changes or fills it.
 6. A row says what its source sets, and nothing more. When a source does not say what the engines need to know, such as what a receiver does with an invalid input, the question is an [open point](#open-points).
@@ -97,7 +99,7 @@ A clause that needs a number above 99 needs a change of this format first.
 
 ## Confirmation
 
-A row is confirmed when what it says of its clause has been checked against the published text of the source, and the field `confirmed` holds the date of that check. A row may be written after the maintainer has checked its clause in the published text. It takes the date of that check only once the finished row has been compared with its result. A row with the field empty is provisional.
+A row is confirmed when what it says of its clause has been checked against the published text of the source, and the field `confirmed` holds the date of that check. A row with the field empty is provisional.
 
 A change to the level, the role or the flow of a row, or to the meaning of its summary, needs a new check: the field takes the new date, or is emptied. A change to the identifiers that a summary names does not.
 
@@ -120,4 +122,4 @@ The table of retired identifiers, at the end of the file, has the columns Identi
 
 ## Open points
 
-An ambiguity in a source, a conflict between two sources, or a question that a source leaves open is recorded in `docs/specification/open-points.md`, which is created with its first entry. Each point is one entry, with the clauses concerned and the question. The rows concerned stay as the sources state them. The reading that the project adopts is a decision record, as the [charter](../project/charter.md) requires.
+An ambiguity in a source, a conflict between two sources, or a question that a source leaves open is recorded in `docs/specification/open-points.md`, which is created with its first entry. Each point is one entry, with the clauses concerned and the question. The rows concerned stay as the sources state them. An entry is open until it names what settles it: for an ambiguity or a conflict, the decision record that the [charter](../project/charter.md) requires; for a question that a source leaves open, the document that answers it.

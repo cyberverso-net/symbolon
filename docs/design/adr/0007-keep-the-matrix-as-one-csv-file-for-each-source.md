@@ -1,6 +1,6 @@
 # ADR-0007: Keep the requirements matrix as one CSV file for each source
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-31
 - **Issue:** #5
 
