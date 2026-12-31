@@ -1,6 +1,6 @@
 # ADR-0010: Defer the SD-JWT VC format, and analyse it beside mdoc in phases 0 and 1
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-31
 - **Issue:** #35
 
@@ -30,7 +30,7 @@ ADR-0002 is unchanged: the engines implement the mdoc format. The retrieval of A
 | --- | --- | --- |
 | Implement both formats from phase 2 | The engines serve both formats of the profile at the first release | More code and more proofs before the first release, on a draft that is not yet published as an RFC, and that has advanced past the revision that HAIP 1.0 cites |
 | Keep the format excluded | Nothing to analyse | The properties and the structure of the engines form around one format, and adding the second later costs more |
-| Defer the format, and analyse and model it now | The properties are stated once for both formats, and the later decision has its data | Phase 0 grows by three stories, and phase 1 by a second format in the statement of the properties |
+| Defer the format, analyse it now, and state the properties for both formats | The properties are stated once for both formats, and the later decision has its data | Phase 0 grows by three stories, and phase 1 by a second format in the statement of the properties |
 
 ## Consequences
 
