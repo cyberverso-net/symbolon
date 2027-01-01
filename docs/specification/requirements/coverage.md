@@ -6,33 +6,33 @@ This document gives the number of rows that the [requirements matrix](../README.
 
 | Section | Rows | State | Note |
 | --- | --- | --- | --- |
-| 1 | 0 | partial | Not analysed yet |
-| 1.1 | 0 | partial | Not analysed yet |
-| 1.2 | 0 | partial | Not analysed yet |
-| 1.3 | 0 | partial | Not analysed yet |
-| 2 | 0 | partial | Not analysed yet |
-| 3 | 0 | partial | Not analysed yet |
-| 3.1 | 0 | partial | Not analysed yet |
-| 3.2 | 0 | partial | Not analysed yet |
-| 4 | 0 | partial | Not analysed yet |
-| 5 | 0 | partial | Not analysed yet |
-| 5.1 | 0 | partial | Not analysed yet |
-| 5.2 | 0 | partial | Not analysed yet |
-| 5.3 | 0 | partial | Not analysed yet |
-| 5.4 | 0 | partial | Not analysed yet |
-| 5.5 | 0 | partial | Not analysed yet |
-| 5.6 | 0 | partial | Not analysed yet |
-| 5.7 | 0 | partial | Not analysed yet |
-| 5.8 | 0 | partial | Not analysed yet |
+| 1 | 0 | complete | An introduction. It makes Appendix A self-contained for the Digital Credentials API, except where that appendix refers to other sections. Appendix A.2 refers to section 5, and the flow of the rows of section 5 rests on this |
+| 1.1 | 0 | complete | A list of authors |
+| 1.2 | 0 | complete | The addresses of the revisions of the text |
+| 1.3 | 0 | complete | How to read the keywords. The [matrix format](../README.md#level) applies it |
+| 2 | 2 | complete | The other terms set nothing that the engines depend on beyond what later sections require |
+| 3 | 0 | complete | An overview, with no requirement on the two roles |
+| 3.1 | 0 | complete | The description of a flow. Later sections hold its requirements |
+| 3.2 | 0 | complete | The description of a flow. Later sections hold its requirements |
+| 4 | 0 | complete | A list of what the specification adds to OAuth 2.0. Later sections hold the requirements |
+| 5 | 12 | complete | Only the text that comes before section 5.1 |
+| 5.1 | 40 | complete | Section 8.5 gives the errors for some values that are not valid. Its rows come with the analysis of that section |
+| 5.2 | 13 | complete | Section 8.5 gives the error for a `scope` that is not valid. Its row comes with the analysis of that section |
+| 5.3 | 5 | complete | |
+| 5.4 | 1 | complete | The examples of the three ways to send a request, and of a request to the Request URI, are candidate vectors for phase 2. The Request Object passed by value is signed with the prefix `redirect_uri`, which section 5.9.3 does not allow, and its `redirect_uri` is malformed, so it serves only as a negative vector or once corrected |
+| 5.5 | 4 | complete | |
+| 5.6 | 5 | complete | |
+| 5.7 | 1 | complete | |
+| 5.8 | 2 | complete | |
 | 5.9 | 0 | partial | Not analysed yet |
 | 5.9.1 | 0 | partial | Not analysed yet |
 | 5.9.2 | 0 | partial | Not analysed yet |
 | 5.9.3 | 0 | partial | Not analysed yet |
-| 5.10 | 0 | partial | Not analysed yet |
-| 5.10.1 | 0 | partial | Not analysed yet |
-| 5.10.2 | 0 | partial | Not analysed yet |
-| 5.11 | 0 | partial | Not analysed yet |
-| 5.11.1 | 0 | partial | Not analysed yet |
+| 5.10 | 14 | complete | |
+| 5.10.1 | 11 | complete | |
+| 5.10.2 | 1 | complete | |
+| 5.11 | 2 | complete | |
+| 5.11.1 | 2 | complete | |
 | 6 | 0 | partial | Not analysed yet |
 | 6.1 | 0 | partial | Not analysed yet |
 | 6.1.1 | 0 | partial | Not analysed yet |
