@@ -49,10 +49,13 @@ Deliverables:
 - The encoding and decoding of the messages and of the mdoc structures that the supported options need.
 - The test application.
 - Positive and negative tests, and test vectors that do not come from the project's own engines.
+- For each property proved on the model, the statement of how the code corresponds to the model, with its class.
 
 Exit criteria:
 
 - The test application completes a standard mdoc presentation in each flow and with each protocol in scope, under the policy `baseline`, and under the policy `strict` wherever the sources allow it.
+- Where a source fixes an algorithm that the policy `strict` refuses and allows no other, the test application shows the refusal by policy: the engine discloses nothing further, and the result is distinct from that of a signature that is not valid.
+- Goal G3 is met, or met in part as the trust model says. Each release names the properties that are not proved.
 - Goal G4 is met.
 - Every applicable requirement of the matrix links to the code and to its proof or test, as goal G1 requires.
 - Every assumed contract has its row in the [trusted base register](../design/trusted-base.md).
@@ -63,15 +66,15 @@ Deliverables:
 
 - The adapters outside the engines that the tests need: HTTP for the flow with redirects, and a harness for the Digital Credentials API.
 - The runs of the OpenID Foundation conformance suite, for both roles.
-- A presentation completed by each role with at least one independent implementation.
+- A presentation completed by each role, in each flow and with each protocol in scope, with at least one independent implementation, or the record that none exists for that role, flow and protocol.
 - The record of every divergence found, and of how it was resolved.
 - The [trust model](../design/trust-model.md), brought to the state of the code.
 
 Exit criteria:
 
-- Goal G5 is met.
+- Goal G5 is met, or met in part as the trust model says.
 - Goal G2 is met.
-- No divergence is open without a record.
+- No divergence is open without a record, and a divergence of substance that is open suspends the result of the role, the flow and the protocol it concerns. While it is open, the project states no result for that role, flow and protocol. A divergence of substance is one that makes a test fail or a presentation not complete, or that changes what an engine accepts or discloses.
 
 ## Phase 4: Zero-knowledge presentation
 
