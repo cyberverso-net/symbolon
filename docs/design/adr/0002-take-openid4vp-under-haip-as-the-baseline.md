@@ -30,7 +30,7 @@ Symbolon does not implement the issuance flow, and it does not implement the pro
 
 ## Consequences
 
-The requirements matrix covers both flows. The Holder accepts unsigned, signed and multi-signed requests in the flow with the Digital Credentials API, as HAIP 1.0, section 5.2, requires of a Wallet. Responses are encrypted in both flows, so encryption is part of the cryptographic interfaces from the first implementation.
+The requirements matrix covers both flows. The Holder accepts unsigned, signed and multi-signed requests in the flow with the Digital Credentials API, as HAIP 1.0, section 5.2, requires of a Wallet. A response that carries a presentation is encrypted in both flows, so encryption is part of the cryptographic interfaces from the first implementation.
 
 The engines stay independent of the platform. OpenID4VP 1.0, Appendix A, leaves the transport of the request and of the origin to the platform, so the engines receive both as inputs. The tests of that flow need a harness outside the engines.
 
