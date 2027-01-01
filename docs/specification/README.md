@@ -109,9 +109,9 @@ Phase 0 does not close while a provisional row remains, because the [roadmap](..
 
 A row can keep the right form and lose its meaning, for example when a requirement moves from `applicable` to `excluded` for a reason that does not hold. No script can judge the reason. A reader does, and must know of the change.
 
-A change to the status, the reason, the level, the role or the flow of a row is a change of applicability. So are the removal of a row and the retirement of an identifier. A pull request that makes one names it in its description, with the reason. A row that stays also needs a new check, as [Confirmation](#confirmation) says.
+A change to the status, the reason, the level, the role or the flow of a row is a change of applicability. So are the removal of a row and the retirement of an identifier. An entry of the [coverage table](#coverage) that is `excluded` or `not-concerned` takes a whole subsection out of the matrix. When the subsection has no rows yet, no row changes. A change of applicability is therefore also an entry that enters or leaves one of these states, another note for an entry in one of them, and the addition or the removal of such an entry. A pull request that makes one names it in its description, with the reason. A row that stays also needs a new check, as [Confirmation](#confirmation) says.
 
-`scripts/matrix-changes.py` lists these changes between two commits: `python3 -I scripts/matrix-changes.py "$(git merge-base main HEAD)" HEAD`. On a pull request, the job `Requirements matrix` puts the list in its summary and in its log. The list also shows an identifier that is no longer retired, or whose reason or replacement changed. It does not show a change to the state of an entry in the coverage table.
+`scripts/matrix-changes.py` lists these changes between two commits: `python3 -I scripts/matrix-changes.py "$(git merge-base main HEAD)" HEAD`. On a pull request, the job `Requirements matrix` puts the list in its summary and in its log. The list also shows an identifier that is no longer retired, or whose reason or replacement changed. The entries of the coverage table are in a table of their own, with the state and the note before and after. A change between `partial` and `complete` is not in the list, because it is the ordinary progress of an analysis.
 
 ## Coverage
 
