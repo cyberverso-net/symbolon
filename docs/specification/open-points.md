@@ -22,10 +22,10 @@ Section numbers without a source are of OpenID4VP 1.0.
 
 ## OP-03: `client_metadata` from a Verifier whose metadata the Holder knows
 
-- **Texts read:** sections 5.1, 5.9.3 and 8.5, and HAIP 1.0, section 5.
-- **Rows:** VP-5.1-14.
+- **Texts read:** sections 5.1, 5.9.2, 5.9.3 and 8.5, and HAIP 1.0, section 5.
+- **Rows:** VP-5.1-14, VP-5.9.2-02 and VP-5.9.3-37.
 - **Kind:** conflict.
-- **Question:** Section 5.1 lets authoritative data from another source prevail over `client_metadata`, so the request goes on. Section 8.5 gives the error `invalid_client` to a request that holds `client_metadata` when the Holder knows the metadata of that Client Identifier. Which of the two applies? By section 5.9.3, a Verifier with the prefix `x509_hash`, which HAIP 1.0 requires for signed requests, gives all its metadata except the public key in `client_metadata`. The texts read do not say which statement prevails.
+- **Question:** Section 5.1 lets authoritative data from another source prevail over `client_metadata`, so the request goes on. Section 8.5 gives the error `invalid_client` to a request that holds `client_metadata` when the Holder knows the metadata of that Client Identifier, those of a Verifier registered in advance included. With the prefix `x509_hash`, which HAIP 1.0 requires for signed requests, section 5.9.3 has the Holder take all the metadata except the public key from `client_metadata`, and names no other source. Which of the three statements prevails? The texts read do not say.
 - **State:** open.
 
 ## OP-04: how far the Holder validates the parameters of a request
@@ -82,8 +82,32 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 
 ## OP-08: the method `post` with a Client Identifier Prefix that rules signing out
 
-- **Texts read:** sections 5.9.3, 5.10 and 5.10.1, and HAIP 1.0, section 5.
-- **Rows:** VP-5.10-12 and VP-5.10.1-02.
+- **Texts read:** sections 5.9.3, 5.10 and 5.10.1, and HAIP 1.0, sections 5 and 5.1.
+- **Rows:** VP-5.9.3-05, VP-5.10-12 and VP-5.10.1-02.
 - **Kind:** conflict.
-- **Question:** Section 5.10 says what the Holder leaves out of its request to the Request URI when the prefix rules signed Request Objects out. Section 5.10.1 requires every answer to that request to be a signed Request Object. Section 5.9.3 says that a request with the prefix `redirect_uri` cannot be signed. Can a Verifier with such a prefix use `post` at all? The texts read do not answer. The case does not arise for the signed requests of HAIP 1.0, whose prefix is `x509_hash`.
+- **Question:** Section 5.10 says what the Holder leaves out of its request to the Request URI when the prefix rules signed Request Objects out. Section 5.10.1 requires every answer to that request to be a signed Request Object. Section 5.9.3 says that a request with the prefix `redirect_uri` cannot be signed. Can a Verifier with such a prefix use `post` at all? The texts read do not answer. The case does not arise for the engines. HAIP 1.0 requires signed requests with redirects, and the rows of the prefix `redirect_uri` are excluded, as VP-5.10-12 is.
+- **State:** open.
+
+## OP-09: whether the Holder can accept a signed request on the Digital Credentials API without validating it
+
+- **Texts read:** sections 5 and 5.9.3, and Appendices A.2 and A.3.2. HAIP 1.0, sections 5 and 5.2. RFC 9101, section 6.2.
+- **Rows:** VP-5.9.3-01, VP-5.9.3-32, VP-5.9.3-34, VP-5.9.3-35 and VP-5.9.3-37.
+- **Kind:** conflict.
+- **Question:** On the Digital Credentials API, section 5.9.3 lets the Holder decide whether it validates the signature by the rules of the prefix, and says that a profile can bear on the decision. RFC 9101, section 6.2, requires the validation of the signature of every signed Request Object. It reaches this API through Appendix A.2, which refers to section 5, which takes the Request Object from RFC 9101. Appendix A.2 also has the Holder use `client_id` to authenticate the Verifier through the signature, or to retrieve its metadata. HAIP 1.0, section 5, requires the Holder to accept the prefix `x509_hash` for signed requests. Its section 5.2 requires support for signed requests, and notes that the Holder can validate them. Is the validation required, or does the choice remain? If it remains, how does the Holder treat the `client_id` and the metadata of a request that it has not validated? The texts read do not answer.
+- **State:** open.
+
+## OP-10: whether the claim `sub` of a Verifier Attestation JWT holds the prefix
+
+- **Texts read:** sections 5.2, 5.9.1, 5.9.3 and 12.
+- **Rows:** VP-5.9.3-17 and VP-12-05.
+- **Kind:** conflict.
+- **Question:** Section 5.9.3 makes `sub` equal to the Client Identifier without the prefix `verifier_attestation`. Section 12 makes it equal to the `client_id`, which by section 5.9.1 includes the prefix. Which of the two applies? The texts read do not say. The case does not arise for the engines, because the rows of this prefix are excluded.
+- **State:** open.
+
+## OP-11: how the Holder learns that a certificate of the Verifier is revoked
+
+- **Texts read:** section 5.9.3, and HAIP 1.0, section 5. RFC 7515, section 4.1.6. RFC 5280, sections 6.1.3 and 6.3.3.
+- **Rows:** VP-5.9.3-35.
+- **Kind:** question that the source leaves open.
+- **Question:** The validation of RFC 5280 requires that no certificate of the chain is revoked at the time of the check. The status may come from a list of revoked certificates, from other status information or from outside the protocol, and the search in the lists can end with a status that is not determined. Which of these does the Holder use, and what does it do when the status is not determined? By RFC 7515, section 4.1.6, any failure of the validation makes the chain invalid, but the texts do not say that a status not determined is a failure. HAIP 1.0 leaves the profiles of the certificates outside its scope. The texts read do not answer.
 - **State:** open.

@@ -24,10 +24,10 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 5.6 | 5 | complete | |
 | 5.7 | 1 | complete | |
 | 5.8 | 2 | complete | |
-| 5.9 | 0 | partial | Not analysed yet |
-| 5.9.1 | 0 | partial | Not analysed yet |
-| 5.9.2 | 0 | partial | Not analysed yet |
-| 5.9.3 | 0 | partial | Not analysed yet |
+| 5.9 | 1 | complete | |
+| 5.9.1 | 7 | complete | |
+| 5.9.2 | 4 | complete | HAIP 1.0, section 5, requires the prefix `x509_hash` for signed requests. Support for Verifiers registered in advance is an option, and VP-5.9.2-02 stays `applicable` until the supported options are chosen |
+| 5.9.3 | 41 | complete | HAIP 1.0, section 5, adds conditions on the certificates of `x5c`. Section 8.5 gives the error for a prefix that is not supported, or whose requirements are not met. Their rows come with the analysis of those sections |
 | 5.10 | 14 | complete | |
 | 5.10.1 | 11 | complete | |
 | 5.10.2 | 1 | complete | |
@@ -65,9 +65,9 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 10 | 0 | partial | Not analysed yet |
 | 10.1 | 0 | partial | Not analysed yet |
 | 10.2 | 0 | partial | Not analysed yet |
-| 11 | 0 | partial | Not analysed yet |
-| 11.1 | 0 | partial | Not analysed yet |
-| 12 | 0 | partial | Not analysed yet |
+| 11 | 1 | complete | |
+| 11.1 | 3 | complete | |
+| 12 | 20 | complete | |
 | 13 | 0 | partial | Not analysed yet |
 | 13.1 | 0 | partial | Not analysed yet |
 | 13.1.1 | 0 | partial | Not analysed yet |
