@@ -54,7 +54,7 @@ Exit criteria:
 
 - The test application completes a standard mdoc presentation in each flow and with each protocol in scope, under the policy `baseline`, and under the policy `strict` wherever the sources allow it.
 - Goal G4 is met.
-- Every implemented requirement of the matrix links to the code and to its proof or test, as goal G1 requires.
+- Every applicable requirement of the matrix links to the code and to its proof or test, as goal G1 requires.
 - Every assumed contract has its row in the [trusted base register](../design/trusted-base.md).
 
 ## Phase 3: Interoperability

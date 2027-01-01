@@ -11,9 +11,9 @@ The reasons for the baseline and for the flows are in [ADR-0002](../design/adr/0
 | Roles | A Holder engine and a Verifier engine |
 | Protocols | OpenID for Verifiable Presentations 1.0 (OpenID4VP), as profiled by the OpenID4VC High Assurance Interoperability Profile 1.0 (HAIP). On the W3C Digital Credentials API, also the retrieval of ISO/IEC TS 18013-7, Annex C |
 | Flows | For OpenID4VP: presentation with redirects, HAIP 1.0 section 5.1, and presentation with the Digital Credentials API, HAIP 1.0 section 5.2. For Annex C: the Digital Credentials API |
-| Credential format | mdoc, defined in ISO/IEC 18013-5 and presented as OpenID4VP 1.0 sets out in Appendix B.2 |
+| Credential format | mdoc, defined in ISO/IEC 18013-5. With OpenID4VP it is presented as OpenID4VP 1.0 sets out in Appendix B.2, and with the retrieval of Annex C as that annex sets out |
 | Requests | For OpenID4VP with the Digital Credentials API, the Holder accepts unsigned, signed and multi-signed requests. With redirects, requests are signed. For Annex C, the request is the device request of ISO/IEC 18013-5 |
-| Responses | Encrypted responses, in every flow |
+| Responses | A response that carries a presentation is encrypted, in every flow. An error response follows the sources, which allow some to be sent without encryption. Phase 0 records each case in the requirements matrix |
 | Cryptography | Explicit interfaces through which the engines use cryptographic functions, and an algorithm policy that each engine enforces, as [ADR-0009](../design/adr/0009-accept-algorithms-by-an-explicit-policy.md) sets out |
 | Test application | A Holder and a Verifier that complete a presentation through the public interfaces of the engines |
 | Evidence | The requirements matrix, the formal model of the two state machines, the proofs of the SPARK code and the tests |
