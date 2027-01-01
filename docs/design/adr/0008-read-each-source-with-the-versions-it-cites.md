@@ -1,6 +1,6 @@
 # ADR-0008: Read each source with the versions it cites, and fix those versions
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2027-01-01
 - **Issue:** #27
 
@@ -8,15 +8,13 @@
 
 [ADR-0002](0002-take-openid4vp-under-haip-as-the-baseline.md) fixes OpenID4VP 1.0 and HAIP 1.0, and leaves the other versions and editions to this record. The sources cite texts that have since been replaced, republished or revised. A requirement of the matrix must refer to one known text.
 
-The open questions are these:
-
 - **The W3C Digital Credentials API.** OpenID4VP 1.0, section 16, cites the [draft of 1 July 2025](https://www.w3.org/TR/2025/WD-digital-credentials-20250701/) as a normative reference. HAIP 1.0, section 13, cites the [draft of 8 December 2025](https://www.w3.org/TR/2025/WD-digital-credentials-20251208/) as an informative one. The latest published is the [draft of 4 December 2026](https://www.w3.org/TR/2026/WD-digital-credentials-20261204/). All three are Working Drafts.
 - **COSE.** ISO/IEC 18013-5:2021, clause 2, cites [RFC 8152](https://www.rfc-editor.org/info/rfc8152). [RFC 9052](https://www.rfc-editor.org/info/rfc9052) and [RFC 9053](https://www.rfc-editor.org/info/rfc9053) obsolete it.
 - **CBOR.** The same clause cites [RFC 7049](https://www.rfc-editor.org/info/rfc7049). [RFC 8949](https://www.rfc-editor.org/info/rfc8949) obsoletes it, and OpenID4VP 1.0, section 17, cites RFC 8949.
 - **ISO editions.** HAIP 1.0, section 12, cites a second edition of ISO/IEC 18013-5 without a year. It is a [draft International Standard](https://www.iso.org/standard/91081.html). A third edition of ISO/IEC TS 18013-7 is in [committee draft](https://www.iso.org/standard/92626.html).
 - **ISO/IEC TS 23220-2 and ISO/IEC TS 23220-4.** OpenID4VP 1.0, section 17, cites both as informative references.
 
-OpenID4VP 1.0, section 13.4, answers the question for five drafts that it names, the SD-JWT VC draft among them. If a later version brings a breaking change, an implementation keeps to the version cited, unless a profile or a new version of the specification updates it. The draft of the Digital Credentials API is not one of the five.
+OpenID4VP 1.0, section 13.4, says which version to follow for five drafts that it names, the SD-JWT VC draft among them. If a later version brings a breaking change, an implementation keeps to the version cited, unless a profile or a new version of the specification updates it. The draft of the Digital Credentials API is not one of the five.
 
 ### What differs in COSE
 
@@ -49,7 +47,7 @@ RFC 8949, Appendix G, says that it keeps full compatibility with the format of R
 | --- | --- | --- | --- |
 | OpenID4VP | 1.0, Final, 9 July 2025, with no errata | HAIP 1.0, section 12 | [openid-4-verifiable-presentations-1_0-final](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html) |
 | HAIP | 1.0, Final, 24 December 2025, with no errata | The project, in ADR-0002 | [openid4vc-high-assurance-interoperability-profile-1_0-final](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0-final.html) |
-| ISO/IEC 18013-5 | First edition, 2021 | OpenID4VP 1.0, section 17, and HAIP 1.0, section 12 | [ISO 69084](https://www.iso.org/standard/69084.html) |
+| ISO/IEC 18013-5 | First edition, 2021 | OpenID4VP 1.0, section 17, HAIP 1.0, section 12, and ISO/IEC TS 18013-7:2025, without a year | [ISO 69084](https://www.iso.org/standard/69084.html) |
 | ISO/IEC TS 18013-7 | Second edition, 2025, for its Annex C | The project, in [ADR-0006](0006-implement-annex-c-on-the-digital-credentials-api.md) | [ISO 91154](https://www.iso.org/standard/91154.html) |
 
 The address of each OpenID text is the one that keeps the text as approved. Section 1.2 of each says so, and that errata would appear at the address without `-final`. Today the two addresses of HAIP 1.0 hold the same text. Those of OpenID4VP 1.0 differ in one reference, to a draft of OpenID4VCI, which the project does not use. Errata are adopted by a record. The second edition of ISO/IEC 18013-5 and the third edition of ISO/IEC TS 18013-7 are not in use until they are published and a record adopts them.
@@ -58,7 +56,7 @@ The address of each OpenID text is the one that keeps the text as approved. Sect
 
 An adapter outside the engines has to work with the browsers of its day, so it follows a version of its own. That version is today the draft of 4 December 2026. It lists the four identifiers in use. It also has the browser refuse an OpenID4VP request that does not ask for an encrypted response, and a response of the wrong form, in sections 6.5 and 6.6. The pull request that writes or updates an adapter names the version that it follows, and needs no new record.
 
-**COSE.** The engines follow RFC 8152 for the structures of ISO/IEC 18013-5:2021, and for those that Annex C of ISO/IEC TS 18013-7:2025 builds on them. In one point its text is not followed: a public key of type OKP is read as RFC 9053, section 7.2, says, because RFC 8152 names the wrong coordinate for Ed25519 and Ed448. The identifiers of algorithms are those that each source names. RFC 9864 deprecates `ES256`, `ES384`, `ES512` and `EdDSA` in COSE, and that changes no requirement of ISO/IEC 18013-5:2021. HAIP 1.0, section 7, also admits the identifier -9 beside -7.
+**COSE.** The engines follow RFC 8152 for the structures of ISO/IEC 18013-5:2021, and for those that Annex C of ISO/IEC TS 18013-7:2025 builds on them. ISO/IEC TS 18013-7:2025 lists RFC 8152 in its bibliography only, so for it the reference is informative. In one point the text of RFC 8152 is not followed: a public key of type OKP is read as RFC 9053, section 7.2, says, because RFC 8152 names the wrong coordinate for Ed25519 and Ed448. The identifiers of algorithms are those that each source names. RFC 9864 deprecates `ES256`, `ES384`, `ES512` and `EdDSA` in COSE, and that changes no requirement of ISO/IEC 18013-5:2021. HAIP 1.0, section 7, also admits the identifier -9 beside -7.
 
 **Identifiers that name their curve.** OpenID4VP 1.0, section 16, cites the draft on fully-specified algorithms in its [revision 13](https://datatracker.ietf.org/doc/html/draft-ietf-jose-fully-specified-algorithms-13), which has since been published as RFC 9864. The project follows RFC 9864 for the identifiers that it defines, and for the algorithm and the curve that each one names. For the engines, the two texts compare as follows:
 
@@ -71,7 +69,7 @@ An adapter outside the engines has to work with the browsers of its day, so it f
 
 The rules of matching are in OpenID4VP 1.0, Appendix B.2.2, and not in either text. One of them compares an algorithm and a curve with those that an identifier names, so it uses the pairs and the values above. The others use neither text. Nothing differs for the rules, except that the draft does not settle which values stand for the Brainpool curves. OpenID4VP 1.0, section 13.4, keeps to the draft if the final text brings a breaking change, and this one brings none.
 
-**CBOR.** The engines follow RFC 7049 for the structures of ISO/IEC 18013-5:2021 and of Annex C, and RFC 8949 for what OpenID4VP 1.0 defines. Annex C goes with the first because it carries the structures of ISO/IEC 18013-5:2021. The two describe one format, so the engines have one encoder and one decoder.
+**CBOR.** The engines follow RFC 7049 for the structures of ISO/IEC 18013-5:2021 and of Annex C, and RFC 8949 for what OpenID4VP 1.0 defines. ISO/IEC TS 18013-7:2025 cites no text of CBOR, so Annex C goes with the text of ISO/IEC 18013-5:2021, whose structures it carries. The two describe one format, so the engines have one encoder and one decoder.
 
 **ISO/IEC TS 23220-2 and ISO/IEC TS 23220-4.** They do not apply. OpenID4VP 1.0, Appendix B.2, says that the core structures of the mdoc are shared between them and ISO/IEC 18013-5:2021, and Appendix B.2.5 takes the device response from either. The engines take it from ISO/IEC 18013-5:2021. OpenID4VP 1.0 cites the edition of 2024 of the first and a committee draft of the second. In April 2026 ISO published [ISO/IEC TS 23220-2:2026](https://www.iso.org/standard/91155.html), a second edition, and [ISO/IEC TS 23220-4:2026](https://www.iso.org/standard/86785.html), a first.
 
@@ -88,7 +86,7 @@ The rules of matching are in OpenID4VP 1.0, Appendix B.2.2, and not in either te
 | URI | RFC 3986 | OpenID4VP 1.0 |
 | Certificates | RFC 5280 | OpenID4VP 1.0 and ISO/IEC 18013-5:2021 |
 | Certificates in COSE | [RFC 9360](https://www.rfc-editor.org/info/rfc9360), the published form of a text that the source cites without a number | ISO/IEC 18013-5:2021 |
-| COSE | RFC 8152 | ISO/IEC 18013-5:2021. Also used for Annex C |
+| COSE | RFC 8152 | ISO/IEC 18013-5:2021, and ISO/IEC TS 18013-7:2025 in its bibliography |
 | CBOR | RFC 7049 | ISO/IEC 18013-5:2021. Also used for Annex C |
 | CBOR | RFC 8949 | OpenID4VP 1.0 |
 | CDDL | RFC 8610 | OpenID4VP 1.0 and ISO/IEC 18013-5:2021 |
@@ -96,8 +94,8 @@ The rules of matching are in OpenID4VP 1.0, Appendix B.2.2, and not in either te
 | Key derivation for the device MAC | RFC 5869, and BSI TR-03111, version 2.10 | ISO/IEC 18013-5:2021 |
 | Hash functions of the mobile security object | [ISO/IEC 10118-3:2018](https://www.iso.org/standard/67116.html), the edition in force of a text that the source cites without a year | ISO/IEC 18013-5:2021, clause 9.1.2.5 |
 | Curves and signatures | FIPS 186-4, RFC 5639, RFC 7748 and RFC 8032 | ISO/IEC 18013-5:2021 |
-| Hybrid public key encryption | RFC 9180 | ISO/IEC TS 18013-7:2025, Annex C |
-| The serialised form of an origin | The HTML Standard, a living text, in its [snapshot](https://html.spec.whatwg.org/commit-snapshots/09c765153e099e156b66be085419cfd3e2afc6fa/) of 1 January 2027 | ISO/IEC TS 18013-7:2025, Annex C |
+| Hybrid public key encryption | RFC 9180 | ISO/IEC TS 18013-7:2025, clause 2, for its Annex C |
+| The serialised form of an origin | The HTML Standard, a living text, in its [snapshot](https://html.spec.whatwg.org/commit-snapshots/09c765153e099e156b66be085419cfd3e2afc6fa/) of 1 January 2027 | ISO/IEC TS 18013-7:2025, in the text of clause C.5 and not in its lists of references |
 | Digital Credentials API | The draft of 8 December 2025 | HAIP 1.0 |
 | Registries of IANA | As they stand on 1 January 2027. The status that a registry gives an identifier changes no requirement | OpenID4VP 1.0 and ISO/IEC 18013-5:2021 |
 
@@ -143,6 +141,8 @@ For the Digital Credentials API:
 Every row of the matrix refers to a text in this record. An analysis that finds a later text worth following records an open point, and a record decides it.
 
 A later edition or version enters by a new record: among them the second edition of ISO/IEC 18013-5, which brings the revocation that the scope defers, errata of the OpenID texts, and a later HAIP.
+
+ISO/IEC TS 18013-7:2025 cites ISO/IEC 18013-5 without a year, and its clause 2 gives such a reference the latest edition. The project reads the reference as the edition of 2021 until a record adopts another.
 
 Support for Ed25519 and Ed448 stays with the list of supported options, as [ADR-0009](0009-accept-algorithms-by-an-explicit-policy.md) says. This record does not decide it.
 

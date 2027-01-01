@@ -50,7 +50,7 @@ When the lead maintainer accepts an ADR directly, without a *Proposed* stage, th
 | [0005](0005-keep-two-presentation-modes.md) | Keep standard mdoc presentation and zero-knowledge presentation as two modes | Accepted |
 | [0006](0006-implement-annex-c-on-the-digital-credentials-api.md) | Implement the retrieval of ISO/IEC TS 18013-7 Annex C on the Digital Credentials API | Accepted |
 | [0007](0007-keep-the-matrix-as-one-csv-file-for-each-source.md) | Keep the requirements matrix as one CSV file for each source | Accepted |
-| [0008](0008-read-each-source-with-the-versions-it-cites.md) | Read each source with the versions it cites, and fix those versions | Proposed |
+| [0008](0008-read-each-source-with-the-versions-it-cites.md) | Read each source with the versions it cites, and fix those versions | Accepted |
 | [0009](0009-accept-algorithms-by-an-explicit-policy.md) | Accept cryptographic algorithms by an explicit policy, with a strict policy at 384 bits | Accepted |
 | [0010](0010-defer-sd-jwt-vc-and-analyse-it-beside-mdoc.md) | Defer the SD-JWT VC format, and analyse it beside mdoc in phases 0 and 1 | Accepted |
 | [0011](0011-write-the-engines-in-spark.md) | Write the engines in SPARK, prove them with GNATprove, and try integration at the end of phase 1 | Accepted |
