@@ -68,7 +68,7 @@ A change can be small in a diff and large in effect: a step taken out of a workf
 | Checks | Everything under `scripts/` |
 | Build and proof | The manifest and the lock file of Alire, every project file, every file of configuration pragmas (`.adc`) or of configuration of gprbuild (`.cgpr`), `config/` and `alire/` |
 | Tests and vectors | Everything under `tests/` |
-| Decisions and governance | The decision records, `docs/project/`, the development process, this document, `GOVERNANCE.md`, `SECURITY.md`, `CONTRIBUTING.md` and the licence |
+| Decisions and governance | Everything under `docs/design/`, such as the decision records, the trust model and the trusted base register, the [format](../specification/README.md) of the requirements matrix, the section indexes under `docs/specification/requirements/sections/`, `docs/project/`, the development process, this document, `GOVERNANCE.md`, `SECURITY.md`, `CONTRIBUTING.md` and the licence |
 
 The script reads the classes from `scripts/sensitive-files.txt`, in the version of the base and in that of the pull request. A file that a pull request changes is therefore in the list even when the same pull request takes it out of its class.
 
