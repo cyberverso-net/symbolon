@@ -1,169 +1,233 @@
 # Open points
 
-This document records what the texts read so far do not settle: an ambiguity in a source, a conflict between two statements, or a question that a source leaves open. It is for those who write the matrix and the decision records. The [matrix format](README.md#open-points) says when an entry is made and what closes it.
+This document records the questions that the analysis of the sources raises: an ambiguity in a source, a conflict between two statements, or a question on what the engines need to know. It is for those who write the matrix and the decision records. Until the epic of a source closes, an entry does not say that the source leaves its question open. "Answers" has what the texts found so far answer, in whole or in part. The [matrix format](README.md#open-points) says when an entry is made and what closes it.
 
 Section numbers without a source are of OpenID4VP 1.0.
 
 ## OP-01: whether a request can leave `response_mode` out
 
-- **Texts read:** sections 5.2, 5.4 and 5.6, and HAIP 1.0, sections 5.1 and 5.2.
+- **Texts:** sections 5.2, 5.4 and 5.6, and HAIP 1.0, sections 5.1 and 5.2.
 - **Rows:** VP-5.2-08, VP-5.6-04 and VP-5.6-05.
 - **Kind:** ambiguity.
-- **Question:** Section 5.2 requires `response_mode` in every request. Section 5.6 gives a default for a request that does not supply it, and two examples of section 5.4 leave it out. Does the Holder reject a request without `response_mode`, or does it apply the default `fragment`? HAIP 1.0, sections 5.1 and 5.2, requires `direct_post.jwt` with redirects and `dc_api.jwt` on the Digital Credentials API, so a request that relies on the default does not meet the baseline. VP-5.6-04 is excluded, so the engines do not return a response with `fragment`, and the part of VP-5.6-05 on the default does not arise for them. What the specification means still decides whether such a request is valid. The texts read do not answer.
+- **Question:** Section 5.2 requires `response_mode` in every request. Section 5.6 gives a default for a request that does not supply it, and two examples of section 5.4 leave it out. Does the Holder reject a request without `response_mode`, or does it apply the default `fragment`? HAIP 1.0, sections 5.1 and 5.2, requires `direct_post.jwt` with redirects and `dc_api.jwt` on the Digital Credentials API, so a request that relies on the default does not meet the baseline. VP-5.6-04 is excluded, so the engines do not return a response with `fragment`, and the part of VP-5.6-05 on the default does not arise for them. What the specification means still decides whether such a request is valid.
 - **State:** open.
 
 ## OP-02: whether HAIP 1.0 leaves `scope` available
 
-- **Texts read:** sections 5.1, 5.2 and 5.5, and HAIP 1.0, sections 3 and 5.
+- **Texts:** sections 5.1, 5.2 and 5.5, and HAIP 1.0, sections 3 and 5.
 - **Rows:** VP-5.1-01, VP-5.2-06, VP-5.2-07 and VP-5.5-01.
 - **Kind:** ambiguity.
-- **Question:** A Verifier can request presentations with `dcql_query` or with a `scope` that stands for a DCQL query. HAIP 1.0, section 5, requires the query and the response as section 6 defines them, and its section 3 keeps an option of the profiled specification optional unless it says otherwise. Does the requirement of section 5 rule `scope` out, or does a `scope` that stands for a DCQL query meet it? The texts read do not answer.
+- **Question:** A Verifier can request presentations with `dcql_query` or with a `scope` that stands for a DCQL query. HAIP 1.0, section 5, requires the query and the response as section 6 defines them, and its section 3 keeps an option of the profiled specification optional unless it says otherwise. Does the requirement of section 5 rule `scope` out, or does a `scope` that stands for a DCQL query meet it?
 - **State:** open.
 
 ## OP-03: `client_metadata` from a Verifier whose metadata the Holder knows
 
-- **Texts read:** sections 5.1, 5.9.2, 5.9.3 and 8.5, and HAIP 1.0, section 5.
-- **Rows:** VP-5.1-14, VP-5.9.2-02 and VP-5.9.3-37.
+- **Texts:** sections 5.1, 5.9.2, 5.9.3 and 8.5, and HAIP 1.0, section 5.
+- **Rows:** VP-5.1-14, VP-5.9.2-02, VP-5.9.3-37, VP-8.5-07 and VP-8.5-08.
 - **Kind:** conflict.
-- **Question:** Section 5.1 lets authoritative data from another source prevail over `client_metadata`, so the request goes on. Section 8.5 gives the error `invalid_client` to a request that holds `client_metadata` when the Holder knows the metadata of that Client Identifier, those of a Verifier registered in advance included. With the prefix `x509_hash`, which HAIP 1.0 requires for signed requests, section 5.9.3 has the Holder take all the metadata except the public key from `client_metadata`, and names no other source. Which of the three statements prevails? The texts read do not say.
+- **Question:** Section 5.1 lets authoritative data from another source prevail over `client_metadata`, so the request goes on. Section 8.5 gives the error `invalid_client` to a request that holds `client_metadata` when the Holder knows the metadata of that Client Identifier, those of a Verifier registered in advance included. With the prefix `x509_hash`, which HAIP 1.0 requires for signed requests, section 5.9.3 has the Holder take all the metadata except the public key from `client_metadata`, and names no other source. Which of the three statements prevails?
 - **State:** open.
 
 ## OP-04: how far the Holder validates the parameters of a request
 
-- **Texts read:** sections 5 to 5.3, 5.10.1, 6 to 7.2.1, 8.3 and 8.5, and Appendix A.2. RFC 6749, sections 4.1.1 and 4.1.2.1. RFC 9101, section 6.3.
+- **Texts:** sections 5 to 5.3, 5.10.1, 6 to 7.2.1, 8.3 and 8.5, and Appendix A.2. RFC 6749, sections 4.1.1 and 4.1.2.1. RFC 9101, section 6.3.
 - **Rows:** VP-5-01, VP-5.10.1-04, VP-5.10.1-11 and those in the table below.
-- **Kind:** question that the source leaves open.
-- **Settled:** The Holder checks that the required parameters are present and valid.
+- **Kind:** question.
+- **Answers:** The Holder checks that the required parameters are present and valid.
   - In the flow with redirects, RFC 6749, section 4.1.1, says so, and RFC 9101, section 6.3, says it for a Request Object.
   - On the Digital Credentials API, it follows from Appendix A.2, which refers to section 5, which follows RFC 6749. This holds for an unsigned request too. RFC 9101, section 6.3, concerns the signed ones. The analysis of Appendix A, in #14, is to confirm this reading.
   - For a `response_mode` that is absent, see [OP-01](#op-01-whether-a-request-can-leave-response_mode-out).
   - RFC 9101, section 6.3, requires an error when the validation fails. [OP-06](#op-06-whether-the-holder-answers-when-it-stops-a-request) asks whether the Holder sends one.
-- **Question:** Does this check extend to the optional parameters and to the values inside a parameter? The texts read do not answer in general.
+- **Question:** Does this check extend to the optional parameters and to the values inside a parameter?
 - **State:** open.
 
 The table lists cases to decide. The list is not complete, and a later analysis may answer some of them.
 
 | Parameter | Case to decide | Rows |
 | --- | --- | --- |
-| `dcql_query` | It is a JSON object, but a value inside it is not one that section 6 allows. Section 6 requires the Holder to ignore a property that it does not know, and recommends that it ignore a second Claims Query for the same claim. It does not say what the Holder does with an empty array, a repeated `id`, `claim_sets` without `claims`, or an identifier in `claim_sets` or `options` that names nothing. For a pointer that is not valid, see [OP-15](#op-15-what-an-error-in-a-claims-path-pointer-means-for-the-query) | VP-5.1-01, VP-5.1-40, VP-6-02, VP-6-04, VP-6.1-04, VP-6.1-18, VP-6.1-19, VP-6.2-03, VP-6.3-05, VP-6.4.1-07 |
+| `dcql_query` | It is a JSON object, but a value inside it is not one that section 6 allows. Examples are an empty array, a repeated `id`, `claim_sets` without `claims`, or an identifier in `claim_sets` or `options` that names nothing. Section 6 requires the Holder to ignore a property that it does not know, and recommends that it ignore a second Claims Query for the same claim. For a pointer that is not valid, see [OP-15](#op-15-what-an-error-in-a-claims-path-pointer-means-for-the-query) | VP-5.1-01, VP-5.1-40, VP-6-02, VP-6-04, VP-6.1-04, VP-6.1-18, VP-6.1-19, VP-6.2-03, VP-6.3-05, VP-6.4.1-07 |
 | `client_metadata` | It is not a JSON object in UTF-8 | VP-5.1-03, VP-5.1-04 |
 | `jwks` | It is not a JSON Web Key Set, it has no key, a key has no `kid`, or two keys have the same one. Section 8.3 provides for a chosen key with or without a `kid` | VP-5.1-06, VP-5.1-08 |
 | `encrypted_response_enc_values_supported` | It is an empty array, or has an element that is not a string | VP-5.1-09 |
 | `vp_formats_supported` | It is absent and the Holder has no other way to learn it, or it is malformed | VP-5.1-13 |
 | `request_uri_method` | It is present without `request_uri` | VP-5.1-21 |
-| `transaction_data` | It is an empty array, or an element is not the base64url encoding of a JSON object | VP-5.1-23 |
+| `transaction_data` | It is an empty array, or an element is not the base64url encoding of a JSON object. For an object that does not conform to its type, section 8.5 gives the error `invalid_transaction_data` | VP-5.1-23, VP-5.1-24, VP-8.5-14 to VP-8.5-20 |
 | `verifier_info` | It is an empty array, one of its objects lacks `format` or `data` or has one of the wrong type, or `credential_ids` is empty or names no Credential Query | VP-5.1-30, VP-5.1-32, VP-5.1-34, VP-5.1-37, VP-5.1-38 |
 | `state` | It is present where it is optional, and has a character outside the set allowed | VP-5.2-12, VP-5.2-13 |
 
 ## OP-05: which value of `aud` the Holder accepts
 
-- **Texts read:** sections 5 and 5.8, and Appendix A.3.2.1. RFC 9101, section 4. RFC 7519, section 4.1.3.
+- **Texts:** sections 5 and 5.8, and Appendix A.3.2.1. RFC 9101, section 4. RFC 7519, section 4.1.3.
 - **Rows:** VP-5-07, VP-5.8-01 and VP-5.8-02.
 - **Kind:** ambiguity.
-- **Question:** By RFC 7519, the Holder rejects a Request Object whose `aud` is present and does not identify it. Which value identifies it is not clear. With Dynamic Discovery, `aud` equals "the `iss` (issuer) claim value", and the texts read do not say whose claim it is. RFC 9101 recommends the issuer identifier of the authorization server, which here is the Holder. The claim `iss` of the Request Object names the Verifier instead, and section 5 tells the Holder to ignore it. They do not say two more things: what the Holder does when `aud` is absent, and which of the two values applies to a signed request on the Digital Credentials API, whose example in Appendix A.3.2.1 has no `aud`.
+- **Question:** By RFC 7519, the Holder rejects a Request Object whose `aud` is present and does not identify it. Which value identifies it? With Dynamic Discovery, `aud` equals "the `iss` (issuer) claim value". Whose claim is it? RFC 9101 recommends the issuer identifier of the authorization server, which here is the Holder. The claim `iss` of the Request Object names the Verifier instead, and section 5 tells the Holder to ignore it. What does the Holder do when `aud` is absent? Which of the two values applies to a signed request on the Digital Credentials API, whose example in Appendix A.3.2.1 has no `aud`?
 - **State:** open.
 
 ## OP-06: whether the Holder answers when it stops a request
 
-- **Texts read:** sections 5, 5.10.1, 5.10.2, 15.1, 15.4.1 and 15.9.2, and Appendix A.4. RFC 9101, sections 6.1 to 6.3 and 7. RFC 6749, section 4.1.2.1.
-- **Rows:** VP-5-05, VP-5.10.1-04, VP-5.10.1-06, VP-5.10.1-10, VP-5.10.2-01, VP-15.1-01, VP-15.4.1-03, VP-15.9.2-02, VP-15.9.2-03 and VP-15.9.2-04.
+- **Texts:** sections 5, 5.10.1, 5.10.2, 8.2, 8.5, 14.3.1, 15.1, 15.4.1, 15.8.2 and 15.9.2, and Appendix A.4. RFC 9101, sections 6.1 to 6.3 and 7. RFC 6749, section 4.1.2.1.
+- **Rows:** VP-5-05, VP-5.10.1-04, VP-5.10.1-06, VP-5.10.1-10, VP-5.10.2-01, VP-8.2-07, VP-8.5-05, VP-8.5-06, VP-8.5-13, VP-14.3.1-01, VP-14.3.1-03, VP-15.1-01, VP-15.4.1-03, VP-15.8.2-02, VP-15.9.2-02, VP-15.9.2-03 and VP-15.9.2-04.
 - **Kind:** ambiguity.
-- **Settled:** Section 15.1 recommends the consent of the user before the Holder returns any error, in every flow. Section 15.4.1 recommends an interaction of the user before any response to a request with `values`. On the Digital Credentials API, the Holder returns a response or the flow is cancelled, by Appendix A.4. By section 15.9.2, it can cancel the flow instead of returning an error, and it should not return one without an interaction of the user, or before the consent of the user when the request matches values or chooses issuers. The analysis of Appendix A, in #14, is to confirm how this fits with the statements that require a particular error, such as VP-5.1-24.
-- **Question:** With redirects, OpenID4VP 1.0 has the Holder stop when `typ` is wrong, when `wallet_nonce` or `client_id` does not match, or when the Request URI answers with an error. Section 5.10.1 also requires the processing of RFC 9101, which requires an error to the client when the decryption, the signature, the Client Identifier or the validation of the request fails. RFC 9101 defines `invalid_request_object` and, for a `request_uri` that returns an error, `invalid_request_uri`. Does the Holder end without an answer, or return an error? When an error is required and the user does not consent to it, which of the two prevails? To which address, when the request that holds the address has not been authenticated? By RFC 6749, for a redirection address or a `client_id` that is absent or not valid, the server should tell the user, and must not redirect automatically to the address that is not valid. The texts read do not answer the rest.
+- **Answers:** Section 15.1 recommends the consent of the user before the Holder returns any error, in every flow. Section 15.4.1 recommends an interaction of the user before any response to a request with `values`. With redirects, section 14.3.1 has the Holder ensure that the data of a response cannot leak through the Response URI. It lets the Holder trust that address on the ground of the prefix, the authentication of the Verifier and the integrity of the request. This speaks against an answer to the address of a request that is not authenticated. On the Digital Credentials API, the Holder returns a response or the flow is cancelled, by Appendix A.4. By section 15.9.2, it can cancel the flow instead of returning an error, and it should not return one without an interaction of the user, or before the consent of the user when the request matches values or chooses issuers. The analysis of Appendix A, in #14, is to confirm how this fits with the statements that require a particular error, such as VP-5.1-24.
+- **Question:** With redirects, OpenID4VP 1.0 has the Holder stop when `typ` is wrong, when `wallet_nonce` or `client_id` does not match, when the Request URI answers with an error, or, by section 15.8.2, when a trust framework ties Request URIs to Client Identifiers and the link cannot be established. Section 5.10.1 also requires the processing of RFC 9101, which requires an error to the client when the decryption, the signature, the Client Identifier or the validation of the request fails. RFC 9101 defines `invalid_request_object` and, for a `request_uri` that returns an error, `invalid_request_uri`. Does the Holder end without an answer, or return an error? When an error is required and the user does not consent to it, which of the two prevails? To which address, when the request that holds the address has not been authenticated? By RFC 6749, for a redirection address or a `client_id` that is absent or not valid, the server should tell the user, and must not redirect automatically to the address that is not valid. Section 8.5 gives an error to a request whose Client Identifier breaks the rules of its prefix, and one to a `request_uri_method` that is not valid. In the second case the Holder has not yet fetched the Request Object, and may have no address for the answer.
 - **State:** open.
 
 ## OP-07: an object of `verifier_info` that fails its validation
 
-- **Texts read:** sections 5.1, 5.11 and 5.11.1.
+- **Texts:** sections 5.1, 5.11 and 5.11.1.
 - **Rows:** VP-5.1-35, VP-5.1-36 and VP-5.11.1-02.
 - **Kind:** ambiguity.
-- **Question:** Section 5.11.1 lets the Holder ignore or reject an object whose proof of possession fails. The texts read do not say whether to reject the object is also to reject the request, or whether the same choice applies when the signature or the binding that section 5.1 requires fails.
+- **Question:** Section 5.11.1 lets the Holder ignore or reject an object whose proof of possession fails. Does the Holder that rejects the object also reject the request? Does the same choice apply when the signature or the binding that section 5.1 requires fails?
 - **State:** open.
 
 ## OP-08: the method `post` with a Client Identifier Prefix that rules signing out
 
-- **Texts read:** sections 5.9.3, 5.10 and 5.10.1, and HAIP 1.0, sections 5 and 5.1.
+- **Texts:** sections 5.9.3, 5.10 and 5.10.1, and HAIP 1.0, sections 5 and 5.1.
 - **Rows:** VP-5.9.3-05, VP-5.10-12 and VP-5.10.1-02.
 - **Kind:** conflict.
-- **Question:** Section 5.10 says what the Holder leaves out of its request to the Request URI when the prefix rules signed Request Objects out. Section 5.10.1 requires every answer to that request to be a signed Request Object. Section 5.9.3 says that a request with the prefix `redirect_uri` cannot be signed. Can a Verifier with such a prefix use `post` at all? The texts read do not answer. The case does not arise for the engines. HAIP 1.0 requires signed requests with redirects, and the rows of the prefix `redirect_uri` are excluded, as VP-5.10-12 is.
+- **Question:** Section 5.10 says what the Holder leaves out of its request to the Request URI when the prefix rules signed Request Objects out. Section 5.10.1 requires every answer to that request to be a signed Request Object. Section 5.9.3 says that a request with the prefix `redirect_uri` cannot be signed. Can a Verifier with such a prefix use `post` at all? The case does not arise for the engines. HAIP 1.0 requires signed requests with redirects, and the rows of the prefix `redirect_uri` are excluded, as VP-5.10-12 is.
 - **State:** open.
 
 ## OP-09: whether the Holder can accept a signed request on the Digital Credentials API without validating it
 
-- **Texts read:** sections 5 and 5.9.3, and Appendices A.2 and A.3.2. HAIP 1.0, sections 5 and 5.2. RFC 9101, section 6.2.
+- **Texts:** sections 5 and 5.9.3, and Appendices A.2 and A.3.2. HAIP 1.0, sections 5 and 5.2. RFC 9101, section 6.2.
 - **Rows:** VP-5.9.3-01, VP-5.9.3-32, VP-5.9.3-34, VP-5.9.3-35 and VP-5.9.3-37.
 - **Kind:** conflict.
-- **Question:** On the Digital Credentials API, section 5.9.3 lets the Holder decide whether it validates the signature by the rules of the prefix, and says that a profile can bear on the decision. RFC 9101, section 6.2, requires the validation of the signature of every signed Request Object. It reaches this API through Appendix A.2, which refers to section 5, which takes the Request Object from RFC 9101. Appendix A.2 also has the Holder use `client_id` to authenticate the Verifier through the signature, or to retrieve its metadata. HAIP 1.0, section 5, requires the Holder to accept the prefix `x509_hash` for signed requests. Its section 5.2 requires support for signed requests, and notes that the Holder can validate them. Is the validation required, or does the choice remain? If it remains, how does the Holder treat the `client_id` and the metadata of a request that it has not validated? The texts read do not answer.
+- **Question:** On the Digital Credentials API, section 5.9.3 lets the Holder decide whether it validates the signature by the rules of the prefix, and says that a profile can bear on the decision. RFC 9101, section 6.2, requires the validation of the signature of every signed Request Object. It reaches this API through Appendix A.2, which refers to section 5, which takes the Request Object from RFC 9101. Appendix A.2 also has the Holder use `client_id` to authenticate the Verifier through the signature, or to retrieve its metadata. HAIP 1.0, section 5, requires the Holder to accept the prefix `x509_hash` for signed requests. Its section 5.2 requires support for signed requests, and notes that the Holder can validate them. Is the validation required, or does the choice remain? If it remains, how does the Holder treat the `client_id` and the metadata of a request that it has not validated?
 - **State:** open.
 
 ## OP-10: whether the claim `sub` of a Verifier Attestation JWT holds the prefix
 
-- **Texts read:** sections 5.2, 5.9.1, 5.9.3 and 12.
+- **Texts:** sections 5.2, 5.9.1, 5.9.3 and 12.
 - **Rows:** VP-5.9.3-17 and VP-12-05.
 - **Kind:** conflict.
-- **Question:** Section 5.9.3 makes `sub` equal to the Client Identifier without the prefix `verifier_attestation`. Section 12 makes it equal to the `client_id`, which by section 5.9.1 includes the prefix. Which of the two applies? The texts read do not say. The case does not arise for the engines, because the rows of this prefix are excluded.
+- **Question:** Section 5.9.3 makes `sub` equal to the Client Identifier without the prefix `verifier_attestation`. Section 12 makes it equal to the `client_id`, which by section 5.9.1 includes the prefix. Which of the two applies? The case does not arise for the engines, because the rows of this prefix are excluded.
 - **State:** open.
 
 ## OP-11: how the Holder learns that a certificate of the Verifier is revoked
 
-- **Texts read:** section 5.9.3, and HAIP 1.0, section 5. RFC 7515, section 4.1.6. RFC 5280, sections 6.1.3 and 6.3.3.
+- **Texts:** section 5.9.3, and HAIP 1.0, section 5. RFC 7515, section 4.1.6. RFC 5280, sections 6.1.3 and 6.3.3.
 - **Rows:** VP-5.9.3-35.
-- **Kind:** question that the source leaves open.
-- **Question:** The validation of RFC 5280 requires that no certificate of the chain is revoked at the time of the check. The status may come from a list of revoked certificates, from other status information or from outside the protocol, and the search in the lists can end with a status that is not determined. Which of these does the Holder use, and what does it do when the status is not determined? By RFC 7515, section 4.1.6, any failure of the validation makes the chain invalid, but the texts do not say that a status not determined is a failure. HAIP 1.0 leaves the profiles of the certificates outside its scope. The texts read do not answer.
+- **Kind:** question.
+- **Question:** The validation of RFC 5280 requires that no certificate of the chain is revoked at the time of the check. The status may come from a list of revoked certificates, from other status information or from outside the protocol, and the search in the lists can end with a status that is not determined. Which of these does the Holder use, and what does it do when the status is not determined? By RFC 7515, section 4.1.6, any failure of the validation makes the chain invalid. Is a status that is not determined a failure? HAIP 1.0 leaves the profiles of the certificates outside its scope.
 - **State:** open.
 
 ## OP-12: whether `meta` can be empty in a query for an mdoc
 
-- **Texts read:** section 6.1 and Appendix B.2.3.
+- **Texts:** section 6.1 and Appendix B.2.3.
 - **Rows:** VP-6.1-08 and VP-6.1-09.
 - **Kind:** ambiguity.
-- **Question:** Section 6.1 gives a meaning to an empty `meta`: no constraint on the metadata or the validity of the credential. Appendix B.2.3 makes `doctype_value` required in the `meta` of a query for an mdoc. Is a query for an mdoc with an empty `meta` valid, so that an mdoc of any document type matches it, or is it malformed? The texts read do not answer. The analysis of Appendix B.2, in #15, takes it up.
+- **Question:** Section 6.1 gives a meaning to an empty `meta`: no constraint on the metadata or the validity of the credential. Appendix B.2.3 makes `doctype_value` required in the `meta` of a query for an mdoc. Is a query for an mdoc with an empty `meta` valid, so that an mdoc of any document type matches it, or is it malformed? The analysis of Appendix B.2, in #15, takes it up.
 - **State:** open.
 
 ## OP-13: whether the Holder can return a credential that does not match `trusted_authorities` or `values`
 
-- **Texts read:** sections 6.1, 6.1.1 to 6.1.1.3, 6.3, 6.4.1 and 6.4.2, and HAIP 1.0, section 5.
-- **Rows:** VP-6.1-11, VP-6.1.1-01, VP-6.1.1-03, VP-6.3-09, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.1-13 and VP-6.4.2-04.
+- **Texts:** sections 6.1, 6.1.1 to 6.1.1.3, 6.3, 6.4.1, 6.4.2, 8.6 and 14.9, and HAIP 1.0, section 5.
+- **Rows:** VP-6.1-11, VP-6.1.1-01, VP-6.1.1-03, VP-6.3-09, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.1-10, VP-6.4.1-11, VP-6.4.1-13, VP-6.4.2-04, VP-8.6-04, VP-14.9-01 and VP-14.9-02.
 - **Kind:** conflict.
-- **Question:** Section 6.1 recommends that a returned credential match `trusted_authorities`. Section 6.3 recommends that a claim be returned only when it matches `values`, and section 6.4.1 leaves it to the Holder or the user whether to follow that. Section 6.4.2 forbids the return of a credential that does not match the constraints in `credentials`, and both parameters are inside that array. Is a match recommended or required, for each of the two? HAIP 1.0 requires support for the type `aki` only. What does the Holder do with an element whose type it does not support: does it count as one that does not match, or is it ignored? The texts read do not answer.
+- **Answers:** By section 14.9, the Verifier must not rely on the Holder to enforce the constraints of the query, and must make its own checks.
+- **Question:** Section 6.1 recommends that a returned credential match `trusted_authorities`. Section 6.3 recommends that a claim be returned only when it matches `values`, and section 6.4.1 leaves it to the Holder or the user whether to follow that. Section 6.4.2 forbids the return of a credential that does not match the constraints in `credentials`, and both parameters are inside that array. Is a match recommended or required, for each of the two? HAIP 1.0 requires support for the type `aki` only. What does the Holder do with an element whose type it does not support: does it count as one that does not match, or is it ignored? Section 8.6 has the Verifier check that each credential meets all the criteria of the query, and section 6.4.1 has it take `values` as a best effort, on which no security check relies. Does it discard a credential that does not match one of the two parameters, when the Holder was allowed to return it?
 - **State:** open.
 
 ## OP-14: the matching of `values` when the conversion from CBOR to JSON is not clearly defined
 
-- **Texts read:** sections 6.3 and 6.4.1. RFC 8949, section 6.1.
+- **Texts:** sections 6.3 and 6.4.1. RFC 8949, section 6.1.
 - **Rows:** VP-6.3-09, VP-6.3-10 and VP-6.4.1-08.
-- **Kind:** question that the source leaves open.
-- **Question:** For an mdoc, the Holder converts the value to JSON with the advice of RFC 8949, section 6.1, and compares the result with `values`. Section 6.3 leaves the behaviour out of its scope when the conversion is not clearly defined. RFC 8949 gives its advice as not normative, and its result can hide the type of the value: a byte string becomes a string in base64url, and most tags are ignored. Which values does the Holder compare, and does a value that it cannot convert count as one that does not match? The texts read do not answer.
+- **Kind:** question.
+- **Question:** For an mdoc, the Holder converts the value to JSON with the advice of RFC 8949, section 6.1, and compares the result with `values`. Section 6.3 leaves the behaviour out of its scope when the conversion is not clearly defined. RFC 8949 gives its advice as not normative, and its result can hide the type of the value: a byte string becomes a string in base64url, and most tags are ignored. Which values does the Holder compare, and does a value that it cannot convert count as one that does not match?
 - **State:** open.
 
 ## OP-15: what an error in a claims path pointer means for the query
 
-- **Texts read:** sections 6.3, 6.4.1, 6.4.2, 7, 7.2.1 and 8.5.
+- **Texts:** sections 6.3, 6.4.1, 6.4.2, 7, 7.2.1 and 8.5.
 - **Rows:** VP-7.2.1-01, VP-7.2.1-02, VP-7.2.1-03, VP-6.4.1-05, VP-6.4.1-06 and VP-6.4.1-13.
 - **Kind:** ambiguity.
-- **Question:** Section 7.2.1 ends the processing of a pointer with an error in two kinds of case: the pointer does not have the form for an mdoc, or the mdoc does not have the namespace or the data element. It does not say what the error ends. When the mdoc lacks the element, the rules of section 6.4.1 can go on: another combination of `claim_sets` may be satisfied, or the credential is not returned. Does the error mean only that the claim is not available? When the pointer does not have the form for an mdoc, does the Holder treat the claim as not available too, or does it reject the request? The texts read do not answer.
+- **Question:** Section 7.2.1 ends the processing of a pointer with an error in two kinds of case: the pointer does not have the form for an mdoc, or the mdoc does not have the namespace or the data element. What does the error end? When the mdoc lacks the element, the rules of section 6.4.1 can go on: another combination of `claim_sets` may be satisfied, or the credential is not returned. Does the error mean only that the claim is not available? When the pointer does not have the form for an mdoc, does the Holder treat the claim as not available too, or does it reject the request?
 - **State:** open.
 
 ## OP-16: which characters are alphanumeric in an `id`
 
-- **Texts read:** sections 5.2, 6.1 and 6.3.
+- **Texts:** sections 5.2, 6.1 and 6.3.
 - **Rows:** VP-6.1-03 and VP-6.3-04.
 - **Kind:** ambiguity.
-- **Question:** The `id` of a Credential Query and of a Claims Query has only alphanumeric characters, underscores and hyphens. Sections 6.1 and 6.3 do not limit the letters and the digits to ASCII, as section 5.2 does for `nonce` and `state`. Does the Holder accept others? The texts read do not answer.
+- **Question:** The `id` of a Credential Query and of a Claims Query has only alphanumeric characters, underscores and hyphens. Sections 6.1 and 6.3 do not limit the letters and the digits to ASCII, as section 5.2 does for `nonce` and `state`. Does the Holder accept others?
 - **State:** open.
 
 ## OP-17: which Claims Queries point to the same claim
 
-- **Texts read:** sections 6.1, 6.3 and 6.4.
+- **Texts:** sections 6.1, 6.3 and 6.4.
 - **Rows:** VP-6.1-17, VP-6.1-18, VP-6.1-20 and VP-6.4-02.
 - **Kind:** ambiguity.
-- **Question:** Section 6.1 forbids the Verifier to point to the same claim more than once in a single query, and recommends that the Holder ignore the duplicate. Is the query the Credential Query or the whole request? Two Credential Queries of one request can ask for the same credential, and so for the same claim. What does the Holder do when the duplicate has other `values`, or an `id` that `claim_sets` names? The texts read do not answer.
+- **Question:** Section 6.1 forbids the Verifier to point to the same claim more than once in a single query, and recommends that the Holder ignore the duplicate. Is the query the Credential Query or the whole request? Two Credential Queries of one request can ask for the same credential, and so for the same claim. What does the Holder do when the duplicate has other `values`, or an `id` that `claim_sets` names?
+- **State:** open.
+
+## OP-18: whether and how the Holder encrypts an error response
+
+- **Texts:** sections 5.6, 8.2, 8.3, 8.3.1 and 8.5, and Appendix A.4. HAIP 1.0, sections 5 to 5.2. RFC 6749, section 4.1.2.1.
+- **Rows:** VP-5.6-05, VP-8.3.1-01, VP-8.3.1-04 and VP-8.5-01.
+- **Kind:** question.
+- **Answers:** On the Digital Credentials API, by Appendix A.4, an error is an object whose only property is `error`, so it is not encrypted. HAIP 1.0, section 5, requires the encryption of the response in general. The analysis of Appendix A, in #14, is to confirm this reading.
+- **Question:** With redirects and `direct_post.jwt`, a Holder that cannot encrypt may send an error without encryption. Section 5.6 recommends, and does not require, the Response Mode of the request for an error too. Does the requirement of HAIP 1.0 to encrypt the response cover an error, so that a Holder that can encrypt one has to? Which error code does a Holder send when it cannot encrypt?
+- **State:** open.
+
+## OP-19: which error the Holder returns when several apply
+
+- **Texts:** sections 5.1, 8.4, 8.5, 15.1, 15.4.1 and 15.9, and Appendix B.2.1. RFC 6749, section 4.1.2.1.
+- **Rows:** VP-5.1-24, VP-5.1-27, VP-5.1-29, VP-8.5-09, VP-8.5-10, VP-8.5-20, VP-15.1-01, VP-15.4.1-02, VP-15.4.1-04 and VP-15.9-01.
+- **Kind:** conflict.
+- **Answers:** When a credential is missing because of `values`, section 15.4.1 recommends a response that the Verifier cannot tell from a refusal of the user, for which section 8.5 gives `access_denied`. For an mdoc, Appendix B.2.1 has the Holder reject a request whose transaction data need a data element that is not authorised, as one with a type that is not supported. Section 8.5 gives `invalid_transaction_data` for such a type. Section 15.1 recommends the consent of the user before any error.
+- **Question:** When `transaction_data` refers to a credential that the Holder does not have, section 8.5 gives two codes: `invalid_transaction_data`, and `access_denied` if the request cannot be satisfied. The first lets a Verifier whose data are otherwise valid infer that the credential is missing. The second covers the refusal of the user too, and hides which of the two happened. Section 15.9 recommends that an error not hold details from which data of the user can be inferred. Which code does the Holder return? When `credential_ids` names several credentials, of which the Holder uses one, does the error apply when one is missing or only when all are? More generally, an error response has one code. Which one does the Holder return when a request has several defects?
+- **State:** open.
+
+## OP-20: what the Holder returns when every set is optional and it returns none
+
+- **Texts:** sections 2, 6.2, 6.4.2, 8.1, 8.5 and 15.4.1.
+- **Rows:** VP-6.4.2-02, VP-6.4.2-05, VP-8.1-02, VP-8.1-04, VP-8.5-09, VP-8.5-10 and VP-15.4.1-02.
+- **Kind:** question.
+- **Answers:** When no credential matches because of `values`, section 15.4.1 recommends that the Verifier cannot tell this case from a refusal of the user, for which section 8.5 gives `access_denied`. Section 2 defines a VP Token as one that contains one or more presentations, which speaks against an empty object.
+- **Question:** In a request in which every Credential Set Query has `required` false, no credential is necessary. When no credential of the Holder matches for another reason, does the Holder send a `vp_token` that is an empty object, or the error `access_denied`? Section 8.5 gives that error when the Holder lacks the credentials to satisfy the request, and this request is satisfied without any. If its answer differs from that to a refusal of the user, the Verifier learns which of the two happened. Is that acceptable for a reason other than `values`?
+- **State:** open.
+
+## OP-21: who chooses the credentials when several match one Credential Query
+
+- **Texts:** sections 6.1, 6.4.1, 6.4.2, 6.4.3, 8.1 and 15.5.
+- **Rows:** VP-6.1-07, VP-6.4.3-01, VP-8.1-03 and VP-15.5-01.
+- **Kind:** question.
+- **Answers:** By section 15.5, the Holder can use several instances of one credential and limit the use of each, to limit the linking of its presentations. VP-15.5-01 leaves the choice between such instances to the application.
+- **Question:** When `multiple` is false, the Holder returns one presentation for a Credential Query, even when several of its credentials match. When `multiple` is true, it can return several. How many does it return? Section 6.4.3 expects the user to choose between sets of credentials. Who chooses between credentials that match the same query: the engine, or the application, to which the engine gives the candidates?
+- **State:** open.
+
+## OP-22: how the Verifier tells a wrong nonce from another failure, for an mdoc
+
+- **Texts:** sections 8.6, 13.3 and 14.1.2, and Appendices B.2.5, B.2.6.1 and B.2.6.2.
+- **Rows:** VP-8.6-06, VP-8.6-09, VP-8.6-10, VP-13.3-01, VP-14.1.2-05 and VP-14.1.2-06.
+- **Kind:** question.
+- **Answers:** Section 14.1.2 requires the Verifier to reject the whole response when any presentation in it that has Holder Binding lacks the right nonce. For a wrong audience, it lets the Verifier reject the presentation, and section 8.6 requires it to discard a presentation that fails a check. Section 14.1.2 also has the Verifier ensure that each of these presentations is linked to the nonce, and notes that some formats put the nonce in the calculation of the proof. This supports the rejection of the whole response for an mdoc too, and does not state it. In the design of section 13.3, given as one possible, the Verifier checks the nonce before it consumes the VP Token.
+- **Question:** An mdoc does not carry the nonce. The nonce and the audience enter a hash, with other values, which enters the structure that the device authenticates. When the authentication of the device fails, the Verifier does not learn which value is wrong: the nonce, the audience, the thumbprint of the encryption key, the address of the response in the flow with redirects, or the signature or MAC. Does it reject the whole response, as for a wrong nonce, or discard the presentation?
+- **State:** open.
+
+## OP-23: what the Response URI answers when it does not accept a response
+
+- **Texts:** sections 8.2, 8.3.1, 8.6, 13.3 and 14.3.2. HAIP 1.0, section 5.1.
+- **Rows:** VP-8.2-13 to VP-8.2-17, VP-8.2-21, VP-8.2-24, VP-8.6-10, VP-13.3-01 and VP-14.3.2-01.
+- **Kind:** question.
+- **Answers:** An answer of success does not mean that the Verifier accepts the presentation. In the design of section 13.3, given as one possible, the answer comes before the check of the nonce. By HAIP 1.0, section 5.1, in the flow on one device, the Verifier must reject it after the answer when the Holder does not follow the redirection back, or when the redirection comes back in another session. By section 8.2, when the answer has no `redirect_uri`, the Holder has nothing more to do. This can be read to cover an answer whose body is not a JSON object.
+- **Question:** Section 8.2 sets the answer of the Response URI when it has processed a response with success. What does it answer otherwise, such as when `state` does not belong to a recent request (section 14.3.2), and what when it already knows that it rejects the VP Token? What does the Holder do with an answer that has `redirect_uri` but another status code or another content type, or whose `redirect_uri` is not an absolute URI? Does the engine report to the application that the answer was not one of success?
+- **State:** open.
+
+## OP-24: what the Verifier does with a VP Token that is not encrypted after it asked for encryption
+
+- **Texts:** sections 8.3, 8.3.1, 8.6 and 14.5, and Appendices B.2.6.1 and B.2.6.2. HAIP 1.0, sections 5 to 5.2. RFC 7516, section 5.2.
+- **Rows:** VP-8.3-01, VP-8.3-08, VP-8.3-09, VP-8.3.1-01, VP-8.3.1-02, VP-8.6-10 and VP-14.5-01.
+- **Kind:** question.
+- **Answers:** By RFC 7516, section 5.2, a JWE whose key the Verifier does not know fails the validation, and the Verifier should take as not valid one whose algorithms it does not accept. By HAIP 1.0, section 5, the keys in the request are ephemeral and specific to it, so a response encrypted with the key of another request does not belong to this one. For an mdoc, Appendices B.2.6.1 and B.2.6.2 put in the handover the thumbprint of the key that encrypts the response, or null without encryption. A Verifier that computes the handover with the key of its own request then finds that the authentication of the device fails, when the Holder made the presentation for no encryption or for another key.
+- **Question:** HAIP 1.0 requires the encryption of the response, and section 8.6 does not list a check for it. Does the Verifier reject a VP Token that arrives without encryption after a request for an encrypted response? Does it reject one encrypted with an `enc` algorithm that it supports but did not list, or with a key that it offered for another request?
 - **State:** open.
 
 ## OP-25: a response that shows that a value did not match
 
-- **Texts read:** sections 6.3, 6.4.1, 6.4.2, 8.1 and 15.4.1.
-- **Rows:** VP-6.4.1-05, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.2-03, VP-6.4.2-04, VP-15.4.1-01 and VP-15.4.1-02.
+- **Texts:** sections 6.2, 6.3, 6.4.1, 6.4.2, 6.4.3, 8.1 and 15.4.1.
+- **Rows:** VP-6.2-02, VP-6.4.1-05, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.2-03, VP-6.4.2-04, VP-6.4.3-01, VP-15.4.1-01 and VP-15.4.1-02.
 - **Kind:** ambiguity.
-- **Question:** Section 15.4.1 requires precautions so that the processing of `values` does not leak the value of a claim. Section 6.4.1 has the Holder treat a claim that does not match as one that the credential does not have. It recommends that the Holder return the first combination of `claim_sets` that it can satisfy, and lets it deviate for a reason. When the first combination asks for a claim with `values` and the second leaves that claim out, a response with the second can let the Verifier infer that the value did not match, or that the claim is missing. The inference holds when the Holder is known to return the first combination that it can satisfy. The same can happen with two options of `credential_sets`. Is the consent of the user to the second response a sufficient precaution, or does the Holder return nothing in this case? The texts read do not answer.
+- **Question:** Section 15.4.1 requires precautions so that the processing of `values` does not leak the value of a claim. Section 6.4.1 has the Holder treat a claim that does not match as one that the credential does not have. It recommends that the Holder return the first combination of `claim_sets` that it can satisfy, and lets it deviate for a reason. When the first combination asks for a claim with `values` and the second leaves that claim out, a response with the second can let the Verifier infer that the value did not match, or that the claim is missing. The inference holds when the Holder is known to return the first combination that it can satisfy. Section 6.2 gives no order of preference to the options of `credential_sets`, so there the Verifier can infer it only when it knows how the Holder or the user chooses. Is the consent of the user to the second response a sufficient precaution, or does the Holder return nothing in this case?
 - **State:** open.

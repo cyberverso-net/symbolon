@@ -16,8 +16,8 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 3.2 | 0 | complete | The description of a flow. Later sections hold its requirements |
 | 4 | 0 | complete | A list of what the specification adds to OAuth 2.0. Later sections hold the requirements |
 | 5 | 12 | complete | Only the text that comes before section 5.1 |
-| 5.1 | 40 | complete | Section 8.5 gives the errors for some values that are not valid. Its rows come with the analysis of that section |
-| 5.2 | 13 | complete | Section 8.5 gives the error for a `scope` that is not valid. Its row comes with the analysis of that section |
+| 5.1 | 40 | complete | The rows of section 8.5 give the errors for some values that are not valid |
+| 5.2 | 13 | complete | VP-8.5-02 gives the error for a `scope` that is not valid |
 | 5.3 | 5 | complete | |
 | 5.4 | 1 | complete | The examples of the three ways to send a request, and of a request to the Request URI, are candidate vectors for phase 2. The Request Object passed by value is signed with the prefix `redirect_uri`, which section 5.9.3 does not allow, and its `redirect_uri` is malformed, so it serves only as a negative vector or once corrected |
 | 5.5 | 4 | complete | |
@@ -27,7 +27,7 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 5.9 | 1 | complete | |
 | 5.9.1 | 7 | complete | |
 | 5.9.2 | 4 | complete | HAIP 1.0, section 5, requires the prefix `x509_hash` for signed requests. Support for Verifiers registered in advance is an option, and VP-5.9.2-02 stays `applicable` until the supported options are chosen |
-| 5.9.3 | 41 | complete | HAIP 1.0, section 5, adds conditions on the certificates of `x5c`. Section 8.5 gives the error for a prefix that is not supported, or whose requirements are not met. Their rows come with the analysis of those sections |
+| 5.9.3 | 41 | complete | VP-8.5-05 and VP-8.5-06 give the error for a prefix that is not supported, or whose requirements are not met. HAIP 1.0, section 5, adds conditions on the certificates of `x5c`. Their rows come with the analysis of that section |
 | 5.10 | 14 | complete | |
 | 5.10.1 | 11 | complete | |
 | 5.10.2 | 1 | complete | |
@@ -43,7 +43,7 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 6.3 | 10 | complete | |
 | 6.4 | 2 | complete | |
 | 6.4.1 | 16 | complete | |
-| 6.4.2 | 5 | complete | Section 8.1 says how the response shows a credential that is not returned, and section 8.5 gives the errors. Their rows come with the analysis of those sections, which also takes up a request in which every set is optional and the Holder returns none |
+| 6.4.2 | 5 | complete | Section 8.1 says how the response shows a credential that is not returned, and section 8.5 gives the errors. For a request in which every set is optional and the Holder returns none, see [OP-20](../open-points.md#op-20-what-the-holder-returns-when-every-set-is-optional-and-it-returns-none) |
 | 6.4.3 | 1 | complete | |
 | 7 | 1 | complete | |
 | 7.1 | 2 | complete | |
@@ -52,15 +52,15 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 7.2.1 | 4 | complete | |
 | 7.3 | 0 | complete | Examples of pointers into a JSON-based credential, a kind of format that the project does not implement now |
 | 7.4 | 0 | complete | An example of a query for IETF SD-JWT VC. It is a candidate vector for phase 2, for the reading of a query |
-| 8 | 0 | partial | Not analysed yet |
-| 8.1 | 0 | partial | Not analysed yet |
-| 8.1.1 | 0 | partial | Not analysed yet |
-| 8.2 | 0 | partial | Not analysed yet |
-| 8.3 | 3 | partial | The first three statements that have a level, as an example of the format |
-| 8.3.1 | 0 | partial | Not analysed yet |
-| 8.4 | 0 | partial | Not analysed yet |
-| 8.5 | 0 | partial | Not analysed yet |
-| 8.6 | 0 | partial | Not analysed yet |
+| 8 | 4 | complete | The section leaves the behaviour unspecified for every other Response Type |
+| 8.1 | 7 | complete | |
+| 8.1.1 | 0 | complete | Examples with IETF SD-JWT VC. They are shortened, and are candidate vectors for phase 2, for the structure of `vp_token`, only once completed |
+| 8.2 | 25 | complete | The permission for other parameters in the answer of the Response URI, and the rule to ignore those not recognised, are each stated twice and have one row each |
+| 8.3 | 11 | complete | The example is a candidate vector for phase 2. It has the keys, the encrypted response, the private key for it, and the decoded header and payload. It serves for the decryption only: the key in its `vp_token` is not the `id` of the query |
+| 8.3.1 | 4 | complete | |
+| 8.4 | 2 | complete | The rows of section 5.1 have the structure of `transaction_data`. The rules for mdoc are in Appendix B.2.1 |
+| 8.5 | 21 | complete | The section says which error stands for which case, and sets no limit on what an error discloses. Sections 15.4.1 and 15.9 do. Section 15.1 recommends the consent of the user before any error, and section 15.9.2 recommends when to send none on the Digital Credentials API |
+| 8.6 | 10 | complete | Section 14.1.2 requires more when a nonce is wrong: the Verifier rejects the whole response (VP-14.1.2-06) |
 | 9 | 1 | complete | The ways to invoke the Holder belong to the transport and the platform. Appendix A describes the Digital Credentials API |
 | 10 | 0 | complete | An introduction to section 10.1 |
 | 10.1 | 6 | complete | |
@@ -73,7 +73,7 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 13.1.1 | 0 | complete | A list of profiles. HAIP 1.0, the baseline, is one of them |
 | 13.1.2 | 0 | complete | An example of a static set of metadata. VP-5.8-02 is the row on Static Discovery |
 | 13.2 | 0 | complete | It says what the specification does not support. No engine depends on it |
-| 13.3 | 1 | complete | A design that the specification gives as one possible, and that it leaves to the Verifier. Its steps that come from a requirement have their rows in sections 5.2, 14.2, 14.3.2 and 14.3.3, or come with the analysis of section 8.2. The one row is on the end of the transaction |
+| 13.3 | 1 | complete | A design that the specification gives as one possible, and that it leaves to the Verifier. Its steps that come from a requirement have their rows in sections 5.2, 8.2, 14.2, 14.3.2 and 14.3.3. The one row is on the end of the transaction |
 | 13.4 | 1 | complete | |
 | 14 | 0 | complete | A heading with no text of its own. Appendix A.5 says which of its subsections apply on the Digital Credentials API |
 | 14.1 | 0 | complete | It says what the attack is. The controls are in section 14.1.2 |
