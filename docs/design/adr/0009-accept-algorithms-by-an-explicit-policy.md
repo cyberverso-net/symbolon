@@ -28,7 +28,7 @@ Hash functions and symmetric algorithms are outside this record.
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| Require P-521 for every signature and key agreement | The largest curve of the lists, everywhere | It leaves HAIP 1.0, which guarantees only that a peer validates ECDSA with P-256, and Annex C, which fixes P-256. It refuses every credential whose keys are on P-256, and it refuses P-384, which NIST has not yet deprecated and which meets the minimum that the Federal Office advises |
+| Require P-521 for every signature and key agreement | The largest curve of the lists, everywhere | It leaves HAIP 1.0, which guarantees only that a peer supports P-256, for validating signatures and for the key agreement that encrypts the response, and Annex C, which fixes P-256. It refuses every credential whose keys are on P-256, and it refuses P-384, which NIST has not yet deprecated and which meets the minimum that the Federal Office advises |
 | Follow the baseline and add nothing | Nothing to build, and every peer of the profile is served | The engines accept, without notice, curves that NIST has deprecated, and an application cannot refuse them |
 | An explicit policy, with a strict policy at 384 bits and a preference for P-521 | The baseline stays whole. An application can refuse the smaller curves, and the refusal is a defined result | Two policies to test. Under `strict`, some flows and some credentials are refused |
 | Wait for the sources to change | No difference from the sources at any time | No date is known, and the engines would have nothing to offer meanwhile |

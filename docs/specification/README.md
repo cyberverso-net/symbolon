@@ -80,6 +80,7 @@ A passage that has no level by these rules may still set something that the engi
 4. A statement that addresses the two roles in the same way is one row, with the role `both`. When it asks something different of each, it gives one row for each role.
 5. A row that narrows, changes or depends on a requirement in another row names that row at the end of its summary, in parentheses. Several identifiers are separated by a comma and a space. A row may also name the row that changes or fills it.
 6. A row says what its source sets, and nothing more. When a source does not say what the engines need to know, such as what a receiver does with an invalid input, the question is an [open point](#open-points).
+7. A statement may put an obligation partly on an engine and partly on the application that embeds it, as when a Verifier must tie a response to the session of the user (HAIP 1.0, section 5.1). The row is `applicable`. Its summary says which part is the engine's, and which the application supplies through an interface. This division is the project's, and the confirmation of the row does not cover it.
 
 ## Identifiers
 
