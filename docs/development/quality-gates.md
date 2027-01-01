@@ -11,14 +11,14 @@ Every change must pass the gates below before it is merged. Continuous integrati
 | Proof | `scripts/check.sh prove` (`gnatprove -j0 --checks-as-errors=on`, with the settings of package `Prove` of `symbolon.gpr`, then `scripts/check-proof.py`) | Every check proved, in every unit of the library; no justification, no `pragma Assume` |
 | Proof step | `scripts/check.sh prover`: the units under `tests/prover/`, as described below | The step prove refuses what it must, with the prover of the pinned toolchain |
 | Lint | `scripts/check.sh lint` | No long dash in a tracked file, or in an untracked file that `.gitignore` does not exclude; every relative link resolves; the tests of the scripts pass, as described below |
-| Requirements matrix | `scripts/check.sh matrix` | Every file of the matrix, and its coverage table, follows the [format](../specification/README.md) |
+| Requirements matrix | `scripts/check.sh matrix` and, on a pull request, `scripts/matrix-changes.py` | Every file of the matrix, and its coverage table, follows the [format](../specification/README.md). No identifier is removed without its retirement |
 | Sign-off | DCO check | Every commit of the pull request signed off |
 | Commit signatures | Verified commit signatures check | Every commit in the pull request has a verified signature |
 | Code scanning | CodeQL default setup and the code scanning rule of the ruleset on `main`, as described below | No CodeQL security alert of high or critical severity whose lines are all in the pull request diff |
 
 ## The check command
 
-`scripts/check.sh` runs every check, with the same steps on the developer's machine and in continuous integration. `scripts/check.sh <step>` runs one step; each job of continuous integration runs one or more steps. Its steps are `lint`, `matrix`, `build`, `test`, `prove` and `prover`; the last four run with the toolchain that `alire.toml` pins, provisioned by Alire.
+`scripts/check.sh` runs every check that needs only the working tree, with the same steps on the developer's machine and in continuous integration. `scripts/check.sh <step>` runs one step; each job of continuous integration runs one or more steps. Its steps are `lint`, `matrix`, `build`, `test`, `prove` and `prover`; the last four run with the toolchain that `alire.toml` pins, provisioned by Alire.
 
 The step lint holds these rules:
 
@@ -28,7 +28,7 @@ The step lint holds these rules:
 
 The step matrix (`scripts/check-matrix.py`) reports each broken rule with its file and line, and prints the number of rows not yet confirmed in each file, which is not a failure. It also compares the coverage of each source with the index of its sections, and has an option for the gate of a phase, both described in [Coverage](../specification/README.md#coverage). It checks the form of a row. Whether the row says what its source says is checked by a reader.
 
-On a pull request, the job `Requirements matrix` also reports the [changes of applicability](../specification/README.md#changes-of-applicability) that the pull request makes (`scripts/matrix-changes.py`), in the summary of the job and in its log. GitHub drops a summary above 1 MiB, and the log then has the list. The report is not a gate, and an entry in it is not a failure: the reviewer reads the list, and compares it with what the pull request says. The list is made after the step matrix passes, and the job fails when there is no list.
+On a pull request, the job `Requirements matrix` also reports the changes of applicability and the changed texts of confirmed rows that the pull request makes, as the [matrix format](../specification/README.md#changes-of-applicability) describes (`scripts/matrix-changes.py`), in the summary of the job and in its log. GitHub drops a summary above 1 MiB, and the log then has the list. An entry in the report is not a failure: the reviewer reads the list, and compares it with what the pull request says. The list is made after the step matrix passes. The job fails when there is no list, and when an identifier has left the matrix and is not in the table of retired identifiers. In the second case the list is still made, and the log names each identifier. The check command does not make this comparison, which needs two commits.
 
 The step prove builds the library, cleans the proof session and runs GNATprove, which fails on a check that is not proved. GNATprove accepts what the threshold refuses, so `scripts/check-proof.py` then fails the step, with the file and line, for each of these:
 

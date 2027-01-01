@@ -5,14 +5,21 @@ Compares the requirements matrix of two commits and prints, as a table
 in Markdown, each row whose status, reason, level, role or flow is
 different, each row that is removed and each identifier that is
 retired, is no longer retired, or is retired for another reason or with
-another replacement. A row that is added is not in the list, and neither
-is a change to any other field. A second table has each entry of the
-coverage table that is excluded or not-concerned in one of the commits,
-and whose state or note is different or that only one of them has. The
-list has no judgement: whether a change is right is for the reader.
+another replacement. A row that is added is not in this table, and
+neither is a change to any other field. A second table has each entry of
+the coverage table that is excluded or not-concerned in one of the
+commits, and whose state or note is different or that only one of them
+has. A third table has each row that was confirmed in the first commit
+and whose summary is different in the second. The list has no judgement:
+whether a change is right is for the reader.
 
-Exit status: 0 with the list, also when it is empty; 1 when the files
-of a commit cannot be read, and there is no list; 2 for a wrong use.
+An identifier that leaves the matrix enters the table of retired
+identifiers. The script names each identifier that was in use or retired
+in the first commit, and is neither in the second.
+
+Exit status: 0 with the list, also when it is empty; 1 with the list
+when it names an identifier; 1 with no list when the files of a commit
+cannot be read; 2 for a wrong use.
 
 Run from the repository:  python3 -I scripts/matrix-changes.py BEFORE AFTER
 """
@@ -56,7 +63,7 @@ def read_rows(path, text, rows):
     lines = csv.reader(io.StringIO(text, newline=""), strict=True)
     try:
         columns = next(lines, [])
-        missing = [name for name in ["id"] + FIELDS if name not in columns]
+        missing = [name for name in ["id", "summary", "confirmed"] + FIELDS if name not in columns]
         if missing:
             raise Unreadable("%s has no column %s" % (path, missing[0]))
         for fields in lines:
@@ -168,6 +175,22 @@ def entry_changes(before, after):
             yield key + first + second
 
 
+def text_changes(before, after):
+    """The lines of the list for the text of the rows confirmed before:
+    identifier, and the summary and the date before and after."""
+    for identifier, row in before[0].items():
+        other = after[0].get(identifier)
+        if other and row["confirmed"] and row["summary"] != other["summary"]:
+            yield (identifier, row["summary"], other["summary"],
+                   row["confirmed"], other["confirmed"])
+
+
+def not_retired(before, after):
+    """The identifiers, in use or retired before, that are neither after."""
+    return [identifier for identifier in dict.fromkeys(list(before[0]) + list(before[1]))
+            if identifier not in after[0] and identifier not in after[1]]
+
+
 def cell(value):
     """A value as the text of a cell, with nothing in it that ends the
     cell, that Markdown reads as markup, or that is not printable. Two
@@ -210,6 +233,7 @@ def main():
             return 1
     lines = list(changes(*matrices))
     entries = list(entry_changes(*matrices))
+    texts = list(text_changes(*matrices))
     print("## Changes of applicability in the requirements matrix")
     if not lines and not entries:
         print("\nNo change of applicability.")
@@ -219,7 +243,15 @@ def main():
         print("\n### Entries of the coverage table")
         print_table(["Source", "Section", "State before", "Note before",
                      "State after", "Note after"], entries)
-    return 0
+    if texts:
+        print("\n### Texts of confirmed rows")
+        print_table(["Identifier", "Summary before", "Summary after",
+                     "Confirmed before", "Confirmed after"], texts)
+    gone = not_retired(*matrices)
+    for identifier in gone:
+        print("matrix-changes: %s is neither in the matrix nor in the table of retired identifiers"
+              % identifier, file=sys.stderr)
+    return 1 if gone else 0
 
 
 if __name__ == "__main__":

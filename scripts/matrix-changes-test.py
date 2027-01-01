@@ -2,9 +2,10 @@
 """The tests of scripts/matrix-changes.py, on a temporary repository.
 
 Each case makes two commits of a small matrix and compares the lines of
-the two tables with those expected, so that a change that is not listed fails
-as surely as a line that should not be there. Run by the lint step of
-the check command; needs only Python 3 and git.
+the three tables with those expected, and the identifiers that the script
+refuses, so that a change that is not listed fails as surely as a line
+that should not be there. Run by the lint step of the check command;
+needs only Python 3 and git.
 """
 
 import concurrent.futures
@@ -49,7 +50,10 @@ EMPTY = "(empty)"
 HEAD = ["| Identifier | Field | Before | After |", "| --- | --- | --- | --- |"]
 COVERAGE_HEAD = ["| Source | Section | State before | Note before | State after | Note after |",
                  "| --- | --- | --- | --- | --- | --- |"]
+TEXT_HEAD = ["| Identifier | Summary before | Summary after | Confirmed before | Confirmed after |",
+             "| --- | --- | --- | --- | --- |"]
 VP = "OpenID4VP 1.0"
+DATE = "2026-12-31"
 
 #  Each case: its name, the files before, the files after, and the lines
 #  of the list as identifier, field, before, after.
@@ -74,6 +78,19 @@ CASES = [
      tree(ONE, retired=OLD + "| VP-8.3-02 | 2026-12-31 | Not a statement. | |\n"),
      [("VP-8.3-02", "row", "excluded", "removed"),
       ("VP-8.3-02", "identifier", "not retired", "retired: Not a statement.")]),
+    ("a row that two others replace", BOTH,
+     tree(ONE, TWO.replace("-02", "-03"), TWO.replace("-02", "-04"),
+          retired="| VP-8.3-02 | 2026-12-31 | Split. | VP-8.3-03, VP-8.3-04 |\n"),
+     [("VP-8.3-02", "row", "excluded", "removed"),
+      ("VP-8.3-02", "identifier", "not retired",
+       "retired: Split. Replaced by VP-8.3-03, VP-8.3-04")]),
+    ("one retirement of two", BOTH,
+     tree(retired="| VP-8.3-02 | 2026-12-31 | Not a statement. | |\n"),
+     [("VP-8.3-01", "row", "applicable", "removed"),
+      ("VP-8.3-02", "row", "excluded", "removed"),
+      ("VP-8.3-02", "identifier", "not retired", "retired: Not a statement.")]),
+    ("a retirement that is removed", tree(ONE, TWO, retired=OLD), BOTH,
+     [("VP-9-01", "identifier", "retired: Split. Replaced by VP-9-02, VP-9-03", "not retired")]),
     ("an identifier that is retired and replaced", BOTH,
      tree(ONE, TWO, retired=OLD),
      [("VP-9-01", "identifier", "not retired", "retired: Split. Replaced by VP-9-02, VP-9-03")]),
@@ -99,8 +116,7 @@ CASES = [
     ("a file that is removed", dict(BOTH, **{"haip.csv": COLUMNS + "\n" + HAIP + "\n"}), BOTH,
      [("HAIP-5-01", "row", "applicable", "removed")]),
     ("what is not a change of applicability",
-     BOTH, dict(tree(ONE.replace("One.", "Uno.").replace("2026-12-31", ""), TWO,
-                     TWO.replace("-02", "-03")),
+     BOTH, dict(tree(ONE.replace("2026-12-31", ""), TWO, TWO.replace("-02", "-03")),
                 **{"haip.csv": COLUMNS + "\n" + HAIP + "\n"}), []),
     ("rows in another order", BOTH, tree(TWO, ONE), []),
     ("a matrix that is new", {}, BOTH, []),
@@ -177,6 +193,41 @@ ENTRIES = [
      entries("6 | 0 | not-concerned | y", "5 | 0 | excluded | x"), []),
 ]
 
+#  The same for the text of a confirmed row, with the lines as
+#  identifier, and the summary and the date before and after.
+TEXTS = [
+    ("a summary that is the same, with another date", BOTH,
+     tree(ONE.replace(DATE, "2027-01-01"), TWO), []),
+    ("a meaning that is reversed, with the same date", BOTH,
+     tree(ONE.replace("One.", "Not one."), TWO),
+     [("VP-8.3-01", "One.", "Not one.", DATE, DATE)]),
+    ("a text that changes, with the date emptied", BOTH,
+     tree(ONE.replace("One.", "Uno.").replace(DATE, ""), TWO),
+     [("VP-8.3-01", "One.", "Uno.", DATE, EMPTY)]),
+    ("a text that changes, with a new date", BOTH,
+     tree(ONE.replace("One.", "Uno.").replace(DATE, "2027-01-01"), TWO),
+     [("VP-8.3-01", "One.", "Uno.", DATE, "2027-01-01")]),
+    ("a text that differs by a space", BOTH, tree(ONE.replace("One.", "One. "), TWO),
+     [("VP-8.3-01", "One.", "One.\\\\x20", DATE, DATE)]),
+    ("the text of a row that was not confirmed", BOTH,
+     tree(ONE, TWO.replace("Two, too.", "Deux.")), []),
+    ("the text of a row that is confirmed by the same change", BOTH,
+     tree(ONE, TWO.replace("Two, too.", "Deux.").replace("ADR-0002,", "ADR-0002," + DATE)), []),
+    ("a new row that is excluded, and one that is not-concerned", tree(ONE),
+     tree(ONE, TWO, TWO.replace("-02", "-03").replace("excluded", "not-concerned")), []),
+]
+
+#  The identifiers that leave the matrix with no retirement: the script
+#  names them, makes the list and fails.
+GONE = {
+    "a row that is removed": ["VP-8.3-02"],
+    "a file that is removed": ["HAIP-5-01"],
+    "a matrix that is removed": ["VP-8.3-01", "VP-8.3-02"],
+    "a row and an entry": ["VP-8.3-02"],
+    "a retirement that is removed": ["VP-9-01"],
+    "one retirement of two": ["VP-8.3-01"],
+}
+
 #  Files that cannot be compared: the script fails and gives no list.
 BROKEN = [
     ("a row with a field too few", tree(ONE, TWO[:-1])),
@@ -184,6 +235,10 @@ BROKEN = [
     ("an identifier that two rows have", tree(ONE, ONE)),
     ("a column that is missing",
      dict(BOTH, **{"openid4vp.csv": "id,status\nVP-8.3-01,excluded\n"})),
+    ("no column summary",
+     dict(BOTH, **{"openid4vp.csv": BOTH["openid4vp.csv"].replace("summary", "text")})),
+    ("no column confirmed",
+     dict(BOTH, **{"openid4vp.csv": BOTH["openid4vp.csv"].replace("confirmed", "date")})),
     ("a file that is not UTF-8", dict(BOTH, **{"openid4vp.csv": b"\xff\n"})),
     ("a file that is empty", dict(BOTH, **{"openid4vp.csv": ""})),
     ("a text after the closing quote", tree(ONE, TWO.replace('too."', 'too."x'))),
@@ -251,14 +306,16 @@ def main():
     failed = []
     with tempfile.TemporaryDirectory() as root:
         git(root, "init", "-q")
-        every = [(name, before, after, rows, []) for name, before, after, rows in CASES]
-        every += [(name, before, after, [], rows) for name, before, after, rows in ENTRIES]
+        every = [(name, before, after, rows, [], []) for name, before, after, rows in CASES]
+        every += [(name, before, after, [], rows, []) for name, before, after, rows in ENTRIES]
+        every += [(name, before, after, [], [], rows) for name, before, after, rows in TEXTS]
         every.append(("a row and an entry", entries("5 | 0 | partial | x"),
                       dict(entries("5 | 0 | excluded | x"),
-                           **{"openid4vp.csv": tree(ONE)["openid4vp.csv"]}),
+                           **{"openid4vp.csv": tree(ONE.replace("One.", "Uno."))["openid4vp.csv"]}),
                       [("VP-8.3-02", "row", "excluded", "removed")],
-                      [(VP, "5", "partial", "x", "excluded", "x")]))
-        trees = [tree for _, before, after, _, _ in every for tree in (before, after)]
+                      [(VP, "5", "partial", "x", "excluded", "x")],
+                      [("VP-8.3-01", "One.", "Uno.", DATE, DATE)]))
+        trees = [tree for _, before, after, _, _, _ in every for tree in (before, after)]
         made = commits(root, trees + [files for _, files in BROKEN] + [BOTH, {}, BOTH])
         #  The two last commits differ, for the run from another directory.
         good = made.pop()
@@ -267,22 +324,30 @@ def main():
         pairs += [pair for _, commit in broken[::2] for pair in ((good, commit), (commit, good))]
         with concurrent.futures.ThreadPoolExecutor(4) as pool:
             outs = list(pool.map(lambda pair: run(root, *pair), pairs))
-        for (name, _, _, expected, covered), out in zip(every, outs):
+        for (name, _, _, expected, covered, texts), out in zip(every, outs):
             lines = out.stdout.splitlines()
             rows = ["| %s | %s | %s | %s |" % row for row in expected]
             rows = HEAD + rows if rows else []
             if covered:
                 rows += COVERAGE_HEAD + ["| %s |" % " | ".join(line) for line in covered]
+            applicability = bool(rows)
+            if texts:
+                rows += TEXT_HEAD + ["| %s |" % " | ".join(line) for line in texts]
+            gone = ["matrix-changes: %s is neither in the matrix nor in the table of retired "
+                    "identifiers" % identifier for identifier in GONE.get(name, [])]
             #  An empty line sets each table apart from its heading.
             apart = all(not lines[number - 1] for number, line in enumerate(lines)
-                        if line in (HEAD[0], COVERAGE_HEAD[0]))
+                        if line in (HEAD[0], COVERAGE_HEAD[0], TEXT_HEAD[0]))
             listed = [line for line in lines if line.startswith("|")]
-            if out.returncode != 0 or listed != rows or not apart \
+            if out.returncode != bool(gone) or out.stderr.splitlines() != gone \
+                    or listed != rows or not apart \
                     or ("### Entries of the coverage table" in lines) != bool(covered) \
-                    or ("No change of applicability." in lines) == bool(rows):
+                    or ("### Texts of confirmed rows" in lines) != bool(texts) \
+                    or ("No change of applicability." in lines) == applicability:
                 failed.append((name, out))
         for (name, commit), out in zip(broken, outs[len(every):]):
-            if out.returncode != 1 or out.stdout or commit[:12] not in out.stderr:
+            if out.returncode != 1 or out.stdout or commit[:12] not in out.stderr \
+                    or (name.startswith("no column ") and "has " + name not in out.stderr):
                 failed.append((name, out))
         for name, arguments in (("no such commit", (good, "nothing")), ("one commit", (good,)),
                                 ("a commit that is excluded", (good, "^" + good)),
@@ -294,7 +359,7 @@ def main():
         #  From another directory of the repository, the list is the same.
         os.mkdir(os.path.join(root, "more"))
         out = run(os.path.join(root, "more"), *made)
-        if out.returncode != 0 or HEAD[0] not in out.stdout:
+        if out.returncode != 1 or HEAD[0] not in out.stdout:
             failed.append(("a run from another directory", out))
     for name, out in failed:
         print("matrix-changes-test: %s: exit %d and:\n%s%s"
