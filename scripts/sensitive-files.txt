@@ -28,7 +28,12 @@ Build and proof: alire/*
 
 Tests and vectors: tests/*
 
-Decisions and governance: docs/design/adr/*
+#  The trust model and the trusted base register say what the project
+#  assumes, the format of the matrix says how a row is confirmed, and a
+#  section index says which sections a source has.
+Decisions and governance: docs/design/*
+Decisions and governance: docs/specification/README.md
+Decisions and governance: docs/specification/requirements/sections/*
 Decisions and governance: docs/project/*
 Decisions and governance: docs/development/process.md
 Decisions and governance: docs/development/quality-gates.md

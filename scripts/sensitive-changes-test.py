@@ -51,6 +51,12 @@ FILES = [
     (TESTS, "tests/src/symbolon_tests.adb"),
     (BUILD + "; " + TESTS, "tests/symbolon_tests.gpr"),
     (GOVERNANCE, "docs/design/adr/0001-record.md"),
+    (GOVERNANCE, "docs/design/trust-model.md"),
+    (GOVERNANCE, "docs/design/trusted-base.md"),
+    (GOVERNANCE, "docs/design/architecture.md"),
+    (GOVERNANCE, "docs/design/more/model.md"),
+    (GOVERNANCE, "docs/specification/README.md"),
+    (GOVERNANCE, "docs/specification/requirements/sections/openid4vp.txt"),
     (GOVERNANCE, "docs/project/scope.md"),
     (GOVERNANCE, "docs/development/process.md"),
     (GOVERNANCE, "docs/development/quality-gates.md"),
@@ -61,7 +67,9 @@ FILES = [
 ]
 
 #  Files of no class, some with a name close to one that is.
-OTHERS = ["src/symbolon.ads", "README.md", "docs/design/architecture.md", "docs/SECURITY.md",
+OTHERS = ["src/symbolon.ads", "README.md", "docs/SECURITY.md",
+          "docs/design.md", "docs/specification/requirements/openid4vp.csv",
+          "docs/specification/requirements/coverage.md", "docs/specification/open-points.md",
           "docs/development/style-guide.md", "docs/scripts/x.md", "scripts.md", "src/gpr",
           "src/alire.toml.md", "github/x.yml", "changelog.d/1.md", "src/tests/x.ads",
           "src/x.gitattributes", "src/.gitmodules"]
