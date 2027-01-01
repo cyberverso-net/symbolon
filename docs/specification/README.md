@@ -116,6 +116,7 @@ A change to the status, the reason, the level, the role or the flow of a row is 
 
 - **The text of a confirmed row.** A new summary can reverse the meaning of a row and leave its status and its date as they were. A table of its own shows each row that was confirmed before and whose summary differs, with the text and the date before and after. The reader compares the two texts and decides whether the row needs a new [confirmation](#confirmation). An entry in this table is not a failure.
 - **An identifier with no retirement.** An identifier that leaves the matrix enters the table of retired identifiers, and stays there. The script names each identifier that was in use or retired before, and is neither after, and ends with a failure.
+- **A retired identifier that is used again.** The script also names each identifier that was retired before and that a row has after, and ends with a failure, whether its retirement stays in the table or not.
 
 ## Coverage
 
