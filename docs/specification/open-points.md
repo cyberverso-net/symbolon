@@ -30,7 +30,7 @@ Section numbers without a source are of OpenID4VP 1.0.
 
 ## OP-04: how far the Holder validates the parameters of a request
 
-- **Texts read:** sections 5 to 5.3, 5.10.1, 8.3 and 8.5, and Appendix A.2. RFC 6749, sections 4.1.1 and 4.1.2.1. RFC 9101, section 6.3.
+- **Texts read:** sections 5 to 5.3, 5.10.1, 6 to 7.2.1, 8.3 and 8.5, and Appendix A.2. RFC 6749, sections 4.1.1 and 4.1.2.1. RFC 9101, section 6.3.
 - **Rows:** VP-5-01, VP-5.10.1-04, VP-5.10.1-11 and those in the table below.
 - **Kind:** question that the source leaves open.
 - **Settled:** The Holder checks that the required parameters are present and valid.
@@ -45,7 +45,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 
 | Parameter | Case to decide | Rows |
 | --- | --- | --- |
-| `dcql_query` | It is a JSON object, but a value inside it is not one that section 6 allows. The analysis of that section may answer it | VP-5.1-01, VP-5.1-40 |
+| `dcql_query` | It is a JSON object, but a value inside it is not one that section 6 allows. Section 6 requires the Holder to ignore a property that it does not know, and recommends that it ignore a second Claims Query for the same claim. It does not say what the Holder does with an empty array, a repeated `id`, `claim_sets` without `claims`, or an identifier in `claim_sets` or `options` that names nothing. For a pointer that is not valid, see [OP-15](#op-15-what-an-error-in-a-claims-path-pointer-means-for-the-query) | VP-5.1-01, VP-5.1-40, VP-6-02, VP-6-04, VP-6.1-04, VP-6.1-18, VP-6.1-19, VP-6.2-03, VP-6.3-05, VP-6.4.1-07 |
 | `client_metadata` | It is not a JSON object in UTF-8 | VP-5.1-03, VP-5.1-04 |
 | `jwks` | It is not a JSON Web Key Set, it has no key, a key has no `kid`, or two keys have the same one. Section 8.3 provides for a chosen key with or without a `kid` | VP-5.1-06, VP-5.1-08 |
 | `encrypted_response_enc_values_supported` | It is an empty array, or has an element that is not a string | VP-5.1-09 |
@@ -110,4 +110,52 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Rows:** VP-5.9.3-35.
 - **Kind:** question that the source leaves open.
 - **Question:** The validation of RFC 5280 requires that no certificate of the chain is revoked at the time of the check. The status may come from a list of revoked certificates, from other status information or from outside the protocol, and the search in the lists can end with a status that is not determined. Which of these does the Holder use, and what does it do when the status is not determined? By RFC 7515, section 4.1.6, any failure of the validation makes the chain invalid, but the texts do not say that a status not determined is a failure. HAIP 1.0 leaves the profiles of the certificates outside its scope. The texts read do not answer.
+- **State:** open.
+
+## OP-12: whether `meta` can be empty in a query for an mdoc
+
+- **Texts read:** section 6.1 and Appendix B.2.3.
+- **Rows:** VP-6.1-08 and VP-6.1-09.
+- **Kind:** ambiguity.
+- **Question:** Section 6.1 gives a meaning to an empty `meta`: no constraint on the metadata or the validity of the credential. Appendix B.2.3 makes `doctype_value` required in the `meta` of a query for an mdoc. Is a query for an mdoc with an empty `meta` valid, so that an mdoc of any document type matches it, or is it malformed? The texts read do not answer. The analysis of Appendix B.2, in #15, takes it up.
+- **State:** open.
+
+## OP-13: whether the Holder can return a credential that does not match `trusted_authorities` or `values`
+
+- **Texts read:** sections 6.1, 6.1.1 to 6.1.1.3, 6.3, 6.4.1 and 6.4.2, and HAIP 1.0, section 5.
+- **Rows:** VP-6.1-11, VP-6.1.1-01, VP-6.1.1-03, VP-6.3-09, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.1-13 and VP-6.4.2-04.
+- **Kind:** conflict.
+- **Question:** Section 6.1 recommends that a returned credential match `trusted_authorities`. Section 6.3 recommends that a claim be returned only when it matches `values`, and section 6.4.1 leaves it to the Holder or the user whether to follow that. Section 6.4.2 forbids the return of a credential that does not match the constraints in `credentials`, and both parameters are inside that array. Is a match recommended or required, for each of the two? HAIP 1.0 requires support for the type `aki` only. What does the Holder do with an element whose type it does not support: does it count as one that does not match, or is it ignored? The texts read do not answer.
+- **State:** open.
+
+## OP-14: the matching of `values` when the conversion from CBOR to JSON is not clearly defined
+
+- **Texts read:** sections 6.3 and 6.4.1. RFC 8949, section 6.1.
+- **Rows:** VP-6.3-09, VP-6.3-10 and VP-6.4.1-08.
+- **Kind:** question that the source leaves open.
+- **Question:** For an mdoc, the Holder converts the value to JSON with the advice of RFC 8949, section 6.1, and compares the result with `values`. Section 6.3 leaves the behaviour out of its scope when the conversion is not clearly defined. RFC 8949 gives its advice as not normative, and its result can hide the type of the value: a byte string becomes a string in base64url, and most tags are ignored. Which values does the Holder compare, and does a value that it cannot convert count as one that does not match? The texts read do not answer.
+- **State:** open.
+
+## OP-15: what an error in a claims path pointer means for the query
+
+- **Texts read:** sections 6.3, 6.4.1, 6.4.2, 7, 7.2.1 and 8.5.
+- **Rows:** VP-7.2.1-01, VP-7.2.1-02, VP-7.2.1-03, VP-6.4.1-05, VP-6.4.1-06 and VP-6.4.1-13.
+- **Kind:** ambiguity.
+- **Question:** Section 7.2.1 ends the processing of a pointer with an error in two kinds of case: the pointer does not have the form for an mdoc, or the mdoc does not have the namespace or the data element. It does not say what the error ends. When the mdoc lacks the element, the rules of section 6.4.1 can go on: another combination of `claim_sets` may be satisfied, or the credential is not returned. Does the error mean only that the claim is not available? When the pointer does not have the form for an mdoc, does the Holder treat the claim as not available too, or does it reject the request? The texts read do not answer.
+- **State:** open.
+
+## OP-16: which characters are alphanumeric in an `id`
+
+- **Texts read:** sections 5.2, 6.1 and 6.3.
+- **Rows:** VP-6.1-03 and VP-6.3-04.
+- **Kind:** ambiguity.
+- **Question:** The `id` of a Credential Query and of a Claims Query has only alphanumeric characters, underscores and hyphens. Sections 6.1 and 6.3 do not limit the letters and the digits to ASCII, as section 5.2 does for `nonce` and `state`. Does the Holder accept others? The texts read do not answer.
+- **State:** open.
+
+## OP-17: which Claims Queries point to the same claim
+
+- **Texts read:** sections 6.1, 6.3 and 6.4.
+- **Rows:** VP-6.1-17, VP-6.1-18, VP-6.1-20 and VP-6.4-02.
+- **Kind:** ambiguity.
+- **Question:** Section 6.1 forbids the Verifier to point to the same claim more than once in a single query, and recommends that the Holder ignore the duplicate. Is the query the Credential Query or the whole request? Two Credential Queries of one request can ask for the same credential, and so for the same claim. What does the Holder do when the duplicate has other `values`, or an `id` that `claim_sets` names? The texts read do not answer.
 - **State:** open.

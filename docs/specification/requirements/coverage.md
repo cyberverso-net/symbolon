@@ -33,25 +33,25 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 5.10.2 | 1 | complete | |
 | 5.11 | 2 | complete | |
 | 5.11.1 | 2 | complete | |
-| 6 | 0 | partial | Not analysed yet |
-| 6.1 | 0 | partial | Not analysed yet |
-| 6.1.1 | 0 | partial | Not analysed yet |
-| 6.1.1.1 | 0 | partial | Not analysed yet |
-| 6.1.1.2 | 0 | partial | Not analysed yet |
-| 6.1.1.3 | 0 | partial | Not analysed yet |
-| 6.2 | 0 | partial | Not analysed yet |
-| 6.3 | 0 | partial | Not analysed yet |
-| 6.4 | 0 | partial | Not analysed yet |
-| 6.4.1 | 0 | partial | Not analysed yet |
-| 6.4.2 | 0 | partial | Not analysed yet |
-| 6.4.3 | 0 | partial | Not analysed yet |
-| 7 | 0 | partial | Not analysed yet |
-| 7.1 | 0 | partial | Not analysed yet |
-| 7.1.1 | 0 | partial | Not analysed yet |
-| 7.2 | 0 | partial | Not analysed yet |
-| 7.2.1 | 0 | partial | Not analysed yet |
-| 7.3 | 0 | partial | Not analysed yet |
-| 7.4 | 0 | partial | Not analysed yet |
+| 6 | 4 | complete | Section 5 requires the Holder to evaluate the query, and VP-5-09 is the row for it |
+| 6.1 | 20 | complete | |
+| 6.1.1 | 4 | complete | |
+| 6.1.1.1 | 3 | complete | |
+| 6.1.1.2 | 2 | complete | |
+| 6.1.1.3 | 2 | complete | |
+| 6.2 | 6 | complete | |
+| 6.3 | 10 | complete | |
+| 6.4 | 2 | complete | |
+| 6.4.1 | 16 | complete | |
+| 6.4.2 | 5 | complete | Section 8.1 says how the response shows a credential that is not returned, and section 8.5 gives the errors. Their rows come with the analysis of those sections, which also takes up a request in which every set is optional and the Holder returns none |
+| 6.4.3 | 1 | complete | |
+| 7 | 1 | complete | |
+| 7.1 | 2 | complete | |
+| 7.1.1 | 7 | complete | |
+| 7.2 | 1 | complete | |
+| 7.2.1 | 4 | complete | |
+| 7.3 | 0 | complete | Examples of pointers into a JSON-based credential, a kind of format that the project does not implement now |
+| 7.4 | 0 | complete | An example of a query for IETF SD-JWT VC. It is a candidate vector for phase 2, for the reading of a query |
 | 8 | 0 | partial | Not analysed yet |
 | 8.1 | 0 | partial | Not analysed yet |
 | 8.1.1 | 0 | partial | Not analysed yet |
@@ -163,7 +163,7 @@ This document gives the number of rows that the [requirements matrix](../README.
 | C | 0 | partial | Not analysed yet |
 | C.1 | 0 | partial | Not analysed yet |
 | C.2 | 0 | partial | Not analysed yet |
-| D | 0 | partial | Not analysed yet |
+| D | 0 | complete | Examples of queries. They are candidate vectors for phase 2: two ask only for mdoc, one for mdoc and IETF SD-JWT VC, and three only for IETF SD-JWT VC. Those with IETF SD-JWT VC serve to test how a query is read, and that a Holder with only mdoc returns no credential. In the example with `claim_sets`, the order of the combinations is the reverse of the preference that its introduction states |
 | E | 0 | partial | Not analysed yet |
 | E.1 | 0 | partial | Not analysed yet |
 | E.1.1 | 0 | partial | Not analysed yet |
