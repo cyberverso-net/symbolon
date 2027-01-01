@@ -27,7 +27,7 @@ The second mode stays experimental until an applicable normative specification i
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
 | The standard presentation only | A smaller project | It leaves the composition of a zero-knowledge proof with the protocol unexamined |
-| Zero-knowledge presentation first | It addresses the newer question first | There is no normative baseline and no peer to test against, so nothing anchors the protocol |
+| Zero-knowledge presentation first | It addresses the newer question first | There is no normative baseline, so nothing anchors the protocol. One candidate peer exists, [Multipaz](https://developer.multipaz.org/docs/guides/zkp/), which integrates Longfellow, the system that longfellow-spark implements. Whether it can work with the experimental profile is not established |
 | A separate project for zero-knowledge presentation | A clean separation | The composition with the protocol is the point, and it can be verified only inside the engines |
 
 ## Consequences
