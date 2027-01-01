@@ -6,8 +6,10 @@ in Markdown, each row whose status, reason, level, role or flow is
 different, each row that is removed and each identifier that is
 retired, is no longer retired, or is retired for another reason or with
 another replacement. A row that is added is not in the list, and neither
-is a change to any other field. The list has no judgement: whether a
-change is right is for the reader.
+is a change to any other field. A second table has each entry of the
+coverage table that is excluded or not-concerned in one of the commits,
+and whose state or note is different or that only one of them has. The
+list has no judgement: whether a change is right is for the reader.
 
 Exit status: 0 with the list, also when it is empty; 1 when the files
 of a commit cannot be read, and there is no list; 2 for a wrong use.
@@ -26,6 +28,9 @@ DIRECTORY = "docs/specification/requirements/"
 COVERAGE = DIRECTORY + "coverage.md"
 RETIRED_HEADING = "Retired identifiers"
 RETIRED = ["Identifier", "Date", "Reason", "Replaced by"]
+ENTRY = ["Section", "Rows", "State", "Note"]
+#  The states of an entry that take a whole subsection out of the matrix.
+COVERING = ["excluded", "not-concerned"]
 FIELDS = ["status", "reason", "level", "role", "flow"]
 
 
@@ -66,45 +71,63 @@ def read_rows(path, text, rows):
         raise Unreadable("%s:%d: %s" % (path, lines.line_num, error)) from None
 
 
-def read_retired(text):
-    """The reason and the replacement of each retired identifier."""
-    heading = None
-    headings = set()
+def read_tables(text):
+    """The rows of the table under each heading of the coverage table,
+    each as a list of cells."""
+    tables = {}
     table = []
     for line in text.split("\n"):
         if line.startswith("## "):
             heading = line[3:].strip()
-            headings.add(heading)
-        elif heading == RETIRED_HEADING and "|" in line:
-            table.append([cell.strip() for cell in re.split(r"(?<!\\)\|", line)[1:-1]])
-    if RETIRED_HEADING not in headings:
+            if heading in tables:
+                raise Unreadable("%s has the heading %s twice" % (COVERAGE, heading))
+            table = tables[heading] = []
+        elif "|" in line:
+            table.append([cell.strip().replace("\\|", "|")
+                          for cell in re.split(r"(?<!\\)\|", line)[1:-1]])
+    for heading, table in tables.items():
+        columns = RETIRED if heading == RETIRED_HEADING else ENTRY
+        if table and (table[0] != columns or len(table) < 2 or len(table[1]) != len(columns)
+                      or not all(re.fullmatch(":?-+:?", cell) for cell in table[1])):
+            raise Unreadable("%s: the table under %s has no head" % (COVERAGE, heading))
+        del table[:2]
+        for cells in table:
+            if len(cells) != len(columns):
+                raise Unreadable("%s: a row under %s with %d cells, not %d: %s"
+                                 % (COVERAGE, heading, len(cells), len(columns), " | ".join(cells)))
+    return tables
+
+
+def read_coverage(text):
+    """The reason and the replacement of each retired identifier, and the
+    state and the note of each entry, by source and section."""
+    tables = read_tables(text)
+    if RETIRED_HEADING not in tables:
         raise Unreadable("%s has no heading %s" % (COVERAGE, RETIRED_HEADING))
-    if table and (table[0] != RETIRED or len(table) < 2 or len(table[1]) != len(RETIRED)
-                  or not all(re.fullmatch(":?-+:?", cell) for cell in table[1])):
-        raise Unreadable("%s: the table of retired identifiers has no head" % COVERAGE)
-    retired = {}
-    for cells in table[2:]:
-        if len(cells) != len(RETIRED):
-            raise Unreadable("%s: a retired identifier with %d cells, not %d: %s"
-                             % (COVERAGE, len(cells), len(RETIRED), " | ".join(cells)))
-        identifier, _, reason, replaced = cells
-        retired[identifier] = (reason.replace("\\|", "|"), replaced)
-    return retired
+    retired = {identifier: (reason, replaced)
+               for identifier, _, reason, replaced in tables.pop(RETIRED_HEADING)}
+    entries = {}
+    for source, table in tables.items():
+        for section, _, state, note in table:
+            if (source, section) in entries:
+                raise Unreadable("%s: %s, %s is there twice" % (COVERAGE, source, section))
+            entries[source, section] = (state, note)
+    return retired, entries
 
 
 def read_matrix(commit):
-    """The rows and the retired identifiers of a commit. A commit from
-    before the matrix has neither."""
+    """The rows, the retired identifiers and the entries of the coverage
+    table of a commit. A commit from before the matrix has none."""
     names = git("ls-tree", "-z", "--full-tree", "--name-only", commit, DIRECTORY).decode("utf-8")
     paths = [path for path in names.split("\0") if path.endswith(".csv")]
     rows = {}
     for path in paths:
         read_rows(path, read(commit, path), rows)
     if COVERAGE in names.split("\0"):
-        return rows, read_retired(read(commit, COVERAGE))
+        return (rows,) + read_coverage(read(commit, COVERAGE))
     if paths:
         raise Unreadable("no file " + COVERAGE)
-    return rows, {}
+    return rows, {}, {}
 
 
 def state(entry):
@@ -117,7 +140,7 @@ def state(entry):
 
 def changes(before, after):
     """The lines of the list: identifier, field, value before, value after."""
-    (old, retired_before), (new, retired_after) = before, after
+    (old, retired_before, _), (new, retired_after, _) = before, after
     for identifier, row in old.items():
         if identifier not in new:
             yield identifier, "row", row["status"], "removed"
@@ -135,13 +158,30 @@ def changes(before, after):
                 yield identifier, field, value, other
 
 
+def entry_changes(before, after):
+    """The lines of the list for the coverage table: source, section, and
+    the state and the note before and after."""
+    old, new = before[2], after[2]
+    for key in list(old) + [key for key in new if key not in old]:
+        first, second = (entries.get(key, ("no entry", "")) for entries in (old, new))
+        if first != second and (first[0] in COVERING or second[0] in COVERING):
+            yield key + first + second
+
+
 def cell(value):
     """A value as the text of a cell, with nothing in it that ends the
-    cell, that Markdown reads as markup, or that is not printable."""
-    text = re.sub(r"^ | (?= )| $", r"\\x20", value)
+    cell, that Markdown reads as markup, or that is not printable. Two
+    values that are not empty never give the same text."""
+    text = re.sub(r"^ | (?= )| $", r"\\x20", value.replace("\\", "\\\\"))
     text = "".join(c if c.isprintable() else c.encode("unicode_escape").decode() for c in text)
     text = re.sub(r"([\\`*_~$|\[\]])", r"\\\1", text)
     return text.replace("&", "&amp;").replace("<", "&lt;") or "(empty)"
+
+
+def print_table(columns, lines):
+    print("\n| %s |\n|%s" % (" | ".join(columns), " --- |" * len(columns)))
+    for line in lines:
+        print("| %s |" % " | ".join(cell(value) for value in line))
 
 
 def commit_of(name):
@@ -169,13 +209,16 @@ def main():
             print("matrix-changes: commit %s: %s" % (commit[:12], error), file=sys.stderr)
             return 1
     lines = list(changes(*matrices))
-    print("## Changes of applicability in the requirements matrix\n")
-    if not lines:
-        print("No change of applicability.")
-        return 0
-    print("| Identifier | Field | Before | After |\n| --- | --- | --- | --- |")
-    for line in lines:
-        print("| %s |" % " | ".join(cell(value) for value in line))
+    entries = list(entry_changes(*matrices))
+    print("## Changes of applicability in the requirements matrix")
+    if not lines and not entries:
+        print("\nNo change of applicability.")
+    if lines:
+        print_table(["Identifier", "Field", "Before", "After"], lines)
+    if entries:
+        print("\n### Entries of the coverage table")
+        print_table(["Source", "Section", "State before", "Note before",
+                     "State after", "Note after"], entries)
     return 0
 
 

@@ -2,11 +2,12 @@
 """The tests of scripts/matrix-changes.py, on a temporary repository.
 
 Each case makes two commits of a small matrix and compares the lines of
-the list with those expected, so that a change that is not listed fails
+the two tables with those expected, so that a change that is not listed fails
 as surely as a line that should not be there. Run by the lint step of
 the check command; needs only Python 3 and git.
 """
 
+import concurrent.futures
 import os
 import subprocess
 import sys
@@ -35,9 +36,20 @@ def tree(*rows, retired="", **files):
     return made
 
 
+def entries(*lines):
+    """The files of a matrix, with these entries in the coverage table."""
+    made = tree(ONE, TWO)
+    made["coverage.md"] = made["coverage.md"].replace(
+        "| 8.3 | 2 | partial | |\n", "".join("| %s |\n" % line for line in lines))
+    return made
+
+
 BOTH = tree(ONE, TWO)
 EMPTY = "(empty)"
 HEAD = ["| Identifier | Field | Before | After |", "| --- | --- | --- | --- |"]
+COVERAGE_HEAD = ["| Source | Section | State before | Note before | State after | Note after |",
+                 "| --- | --- | --- | --- | --- | --- |"]
+VP = "OpenID4VP 1.0"
 
 #  Each case: its name, the files before, the files after, and the lines
 #  of the list as identifier, field, before, after.
@@ -81,7 +93,9 @@ CASES = [
      dict(BOTH, **{"coverage.md": BOTH["coverage.md"].replace("identifiers\n", "identifiers \n")}),
      []),
     ("a table after that of the retired", BOTH,
-     dict(BOTH, **{"coverage.md": BOTH["coverage.md"] + "\n## More\n\n" + RETIRED + OLD}), []),
+     dict(BOTH, **{"coverage.md": BOTH["coverage.md"]
+                           + "\n## More\n\n| Section | Rows | State | Note |\n"
+                           "| --- | --- | --- | --- |\n| 1 | 0 | partial | New. |\n"}), []),
     ("a file that is removed", dict(BOTH, **{"haip.csv": COLUMNS + "\n" + HAIP + "\n"}), BOTH,
      [("HAIP-5-01", "row", "applicable", "removed")]),
     ("what is not a change of applicability",
@@ -106,8 +120,61 @@ CASES = [
     ("a value with markup and spaces", BOTH, tree(ONE, TWO.replace("ADR-0002", " a  *b* _c_ ~$d")),
      [("VP-8.3-02", "reason", "ADR-0002",
        "\\\\x20a\\\\x20 \\*b\\* \\_c\\_ \\~\\$d")]),
+    ("a value with the text that stands for a line end", BOTH,
+     tree(ONE, TWO.replace("ADR-0002", "a\\nb")),
+     [("VP-8.3-02", "reason", "ADR-0002", "a" + "\\" * 4 + "nb")]),
     ("values that look the same", BOTH, tree(ONE, TWO.replace("ADR-0002", "ADR-0002\u200b ")),
      [("VP-8.3-02", "reason", "ADR-0002", "ADR-0002\\\\u200b\\\\x20")]),
+]
+
+#  The same for the entries of the coverage table, with the lines as
+#  source, section, and the state and the note before and after.
+ENTRIES = [
+    ("an entry that becomes excluded", entries("5 | 0 | partial | Not yet"),
+     entries("5 | 0 | excluded | ADR-0002"),
+     [(VP, "5", "partial", "Not yet", "excluded", "ADR-0002")]),
+    ("an entry that becomes not-concerned", entries("5 | 1 | complete |"),
+     entries("5 | 0 | not-concerned | Issuers."),
+     [(VP, "5", "complete", EMPTY, "not-concerned", "Issuers.")]),
+    ("an entry that is no longer excluded", entries("5 | 0 | excluded | ADR-0002"),
+     entries("5 | 1 | complete |"),
+     [(VP, "5", "excluded", "ADR-0002", "complete", EMPTY)]),
+    ("an entry that is no longer not-concerned", entries("5 | 0 | not-concerned | Issuers."),
+     entries("5 | 0 | partial | Not yet"),
+     [(VP, "5", "not-concerned", "Issuers.", "partial", "Not yet")]),
+    ("an entry that goes from one state to the other, with the same note",
+     entries("5 | 0 | excluded | Both."), entries("5 | 0 | not-concerned | Both."),
+     [(VP, "5", "excluded", "Both.", "not-concerned", "Both.")]),
+    ("another note for an excluded entry", entries("5 | 0 | excluded | ADR-0002"),
+     entries("5 | 0 | excluded | a \\| b"),
+     [(VP, "5", "excluded", "ADR-0002", "excluded", "a \\| b")]),
+    ("another note for a not-concerned entry", entries("5 | 0 | not-concerned | One."),
+     entries("5 | 0 | not-concerned | Two."),
+     [(VP, "5", "not-concerned", "One.", "not-concerned", "Two.")]),
+    ("an excluded entry that is added, in place of its subsections",
+     entries("5 | 0 | partial | x", "5.1 | 0 | partial | x"),
+     entries("5 | 0 | partial | x", "5.1 | 0 | excluded | y", "5.2 | 0 | excluded | z"),
+     [(VP, "5.1", "partial", "x", "excluded", "y"),
+      (VP, "5.2", "no entry", EMPTY, "excluded", "z")]),
+    ("a not-concerned entry that is removed",
+     entries("5 | 0 | partial | x", "6 | 0 | not-concerned | y"), entries("5 | 0 | partial | x"),
+     [(VP, "6", "not-concerned", "y", "no entry", EMPTY)]),
+    ("the same section of another source", entries("5 | 0 | excluded | x"),
+     dict(BOTH, **{"coverage.md": entries("5 | 0 | excluded | x")["coverage.md"].replace(
+         "## OpenID4VP 1.0", "## HAIP 1.0")}),
+     [(VP, "5", "excluded", "x", "no entry", EMPTY),
+      ("HAIP 1.0", "5", "no entry", EMPTY, "excluded", "x")]),
+    ("a coverage table that is new", {}, entries("5 | 0 | excluded | x", "6 | 0 | partial | y"),
+     [(VP, "5", "no entry", EMPTY, "excluded", "x")]),
+    ("the progress of an analysis",
+     entries("5 | 0 | partial | x", "6 | 1 | complete |", "7 | 0 | partial | x",
+             "8 | 1 | partial |"),
+     entries("5 | 1 | complete |", "6 | 1 | partial | y", "7 | 0 | partial | z",
+             "9 | 1 | complete |"),
+     []),
+    ("entries in another order",
+     entries("5 | 0 | excluded | x", "6 | 0 | not-concerned | y"),
+     entries("6 | 0 | not-concerned | y", "5 | 0 | excluded | x"), []),
 ]
 
 #  Files that cannot be compared: the script fails and gives no list.
@@ -141,6 +208,14 @@ BROKEN = [
     ("a table of the retired with the names only",
      dict(BOTH, **{"coverage.md": BOTH["coverage.md"].replace(
          "None.\n", RETIRED.partition("\n")[0] + "\n")})),
+    ("a heading that is there twice", dict(BOTH, **{
+        "coverage.md": BOTH["coverage.md"] + "\n## OpenID4VP 1.0\n"})),
+    ("a section that is there twice",
+     entries("5 | 0 | partial | x", "5 | 0 | excluded | x")),
+    ("an entry with a cell too few", entries("5 | 0 | excluded")),
+    ("an entry with a cell too many", entries("5 | 0 | excluded | x | y")),
+    ("a coverage table with other columns", dict(BOTH, **{
+        "coverage.md": BOTH["coverage.md"].replace("State | Note", "Note | State")})),
     ("a directory with the name of a matrix file", dict(BOTH, **{"haip.csv/a": "x\n"})),
 ]
 
@@ -176,24 +251,39 @@ def main():
     failed = []
     with tempfile.TemporaryDirectory() as root:
         git(root, "init", "-q")
-        trees = [tree for _, before, after, _ in CASES for tree in (before, after)]
+        every = [(name, before, after, rows, []) for name, before, after, rows in CASES]
+        every += [(name, before, after, [], rows) for name, before, after, rows in ENTRIES]
+        every.append(("a row and an entry", entries("5 | 0 | partial | x"),
+                      dict(entries("5 | 0 | excluded | x"),
+                           **{"openid4vp.csv": tree(ONE)["openid4vp.csv"]}),
+                      [("VP-8.3-02", "row", "excluded", "removed")],
+                      [(VP, "5", "partial", "x", "excluded", "x")]))
+        trees = [tree for _, before, after, _, _ in every for tree in (before, after)]
         made = commits(root, trees + [files for _, files in BROKEN] + [BOTH, {}, BOTH])
         #  The two last commits differ, for the run from another directory.
         good = made.pop()
-        for name, _, _, expected in CASES:
-            out = run(root, made.pop(0), made.pop(0))
+        pairs = [(made.pop(0), made.pop(0)) for _ in every]
+        broken = [(name, commit) for name, _ in BROKEN for commit in [made.pop(0)] * 2]
+        pairs += [pair for _, commit in broken[::2] for pair in ((good, commit), (commit, good))]
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            outs = list(pool.map(lambda pair: run(root, *pair), pairs))
+        for (name, _, _, expected, covered), out in zip(every, outs):
             lines = out.stdout.splitlines()
             rows = ["| %s | %s | %s | %s |" % row for row in expected]
+            rows = HEAD + rows if rows else []
+            if covered:
+                rows += COVERAGE_HEAD + ["| %s |" % " | ".join(line) for line in covered]
+            #  An empty line sets each table apart from its heading.
+            apart = all(not lines[number - 1] for number, line in enumerate(lines)
+                        if line in (HEAD[0], COVERAGE_HEAD[0]))
             listed = [line for line in lines if line.startswith("|")]
-            if out.returncode != 0 or listed != (HEAD + rows if rows else []) \
+            if out.returncode != 0 or listed != rows or not apart \
+                    or ("### Entries of the coverage table" in lines) != bool(covered) \
                     or ("No change of applicability." in lines) == bool(rows):
                 failed.append((name, out))
-        for name, _ in BROKEN:
-            broken = made.pop(0)
-            for pair in ((good, broken), (broken, good)):
-                out = run(root, *pair)
-                if out.returncode != 1 or out.stdout or broken[:12] not in out.stderr:
-                    failed.append((name, out))
+        for (name, commit), out in zip(broken, outs[len(every):]):
+            if out.returncode != 1 or out.stdout or commit[:12] not in out.stderr:
+                failed.append((name, out))
         for name, arguments in (("no such commit", (good, "nothing")), ("one commit", (good,)),
                                 ("a commit that is excluded", (good, "^" + good)),
                                 ("a tree in place of a commit", (good, good + "^{tree}")),
@@ -211,7 +301,7 @@ def main():
               % (name, out.returncode, out.stdout, out.stderr), file=sys.stderr)
     if failed:
         return 1
-    print("matrix-changes-test: %d cases passed" % (len(CASES) + len(BROKEN) + 6))
+    print("matrix-changes-test: %d cases passed" % (len(every) + len(BROKEN) + 6))
     return 0
 
 
