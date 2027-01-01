@@ -120,32 +120,17 @@ This document gives the number of rows that the [requirements matrix](../README.
 | A.4 | 6 | complete | The API takes a protocol error as a fulfilled request, and not as a failure of the call. The application tells the platform. Section 15.9.2 has the rows on the disclosure of an error |
 | A.5 | 1 | complete | A list of the considerations of section 14 that apply, and of section 15.4.1. Their rows are in those sections, with the flow `all`. The row is on the one change that the list makes. VP-14.8-01 has the limit to signed requests |
 | A.6 | 0 | complete | A list with sections 15.4 and 15.10, whose rows have the flow `all` |
-| B | 0 | partial | Not analysed yet |
-| B.1 | 0 | partial | Not analysed yet |
-| B.1.1 | 0 | partial | Not analysed yet |
-| B.1.2 | 0 | partial | Not analysed yet |
-| B.1.3 | 0 | partial | Not analysed yet |
-| B.1.3.1 | 0 | partial | Not analysed yet |
-| B.1.3.1.1 | 0 | partial | Not analysed yet |
-| B.1.3.1.2 | 0 | partial | Not analysed yet |
-| B.1.3.1.3 | 0 | partial | Not analysed yet |
-| B.1.3.1.4 | 0 | partial | Not analysed yet |
-| B.1.3.1.5 | 0 | partial | Not analysed yet |
-| B.1.3.2 | 0 | partial | Not analysed yet |
-| B.1.3.2.1 | 0 | partial | Not analysed yet |
-| B.1.3.2.2 | 0 | partial | Not analysed yet |
-| B.1.3.2.3 | 0 | partial | Not analysed yet |
-| B.1.3.2.4 | 0 | partial | Not analysed yet |
-| B.1.3.2.5 | 0 | partial | Not analysed yet |
-| B.2 | 0 | partial | Not analysed yet |
-| B.2.1 | 0 | partial | Not analysed yet |
-| B.2.2 | 0 | partial | Not analysed yet |
-| B.2.3 | 0 | partial | Not analysed yet |
-| B.2.4 | 0 | partial | Not analysed yet |
-| B.2.5 | 0 | partial | Not analysed yet |
-| B.2.6 | 0 | partial | Not analysed yet |
-| B.2.6.1 | 0 | partial | Not analysed yet |
-| B.2.6.2 | 0 | partial | Not analysed yet |
+| B | 0 | complete | An introduction. It lets other specifications and deployments define the parameters of further formats, which are outside the scope |
+| B.1 | 0 | excluded | The scope excludes the W3C Verifiable Credentials |
+| B.2 | 1 | complete | Only the text that comes before section B.2.1. It says that an mdoc serves any document type, and names the texts that share its structures. By ADR-0008 the engines take the structures from ISO/IEC 18013-5:2021 only |
+| B.2.1 | 6 | complete | Whether the engines support transaction data is a choice for the list of supported options. VP-5-12 has what a Holder without that support does |
+| B.2.2 | 11 | complete | By ADR-0008, RFC 9864 has the fully-specified algorithms. The text on `issuerauth_alg_values` has a case of the matching, a candidate vector for phase 2: an `alg` of -7 with a key on P-256 matches both -7 and -9. Three examples have parameters with their values, and are candidate vectors for phase 2, for the reading of the metadata. The last one has -50 beside -9. The COSE registry of IANA gives -50 to another algorithm, ML-DSA-87, and -51 to ECDSA with P-384 and SHA-384, so this example does not serve to test the support of P-384 |
+| B.2.3 | 3 | complete | |
+| B.2.4 | 2 | complete | The requirement on the retention of data is in ISO/IEC 18013-5:2021, clause 8.3.2.1.2.1 |
+| B.2.5 | 2 | complete | HAIP 1.0, section 5.3.1, has one `DeviceResponse` for each mdoc returned. Every `Document` has the authentication of the mdoc (ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-08, ISO5-8.3.2.1.2.2-12). A presentation of an mdoc therefore has a proof of Holder Binding also when `require_cryptographic_holder_binding` is false, and VP-8.6-06 applies to it. The example has a placeholder in the place of the response, and is not a vector |
+| B.2.6 | 0 | complete | A heading with no text of its own |
+| B.2.6.1 | 14 | complete | The examples have the key, its thumbprint, `OpenID4VPHandoverInfo`, the handover and the `SessionTranscript`, and their bytes agree. They are candidate vectors for phase 2, for the encoding only: their `client_id` has the prefix `x509_san_dns`, which the matrix excludes, and HAIP 1.0, section 5, requires `x509_hash`. With `direct_post.jwt`, which HAIP 1.0, section 5.1, requires, the fourth element is always the `response_uri`. The CDDL gives the third element as a byte string only, and the text makes it null without encryption |
+| B.2.6.2 | 13 | complete | The examples have the key, its thumbprint, `OpenID4VPDCAPIHandoverInfo`, the handover and the `SessionTranscript`, and their bytes agree. They are candidate vectors for phase 2. The Origin in them has no prefix, where the audience of Appendix A.4 has one. The CDDL gives the third element as a byte string only, and the text makes it null without encryption |
 | B.3 | 0 | partial | Not analysed yet |
 | B.3.1 | 0 | partial | Not analysed yet |
 | B.3.2 | 0 | partial | Not analysed yet |
@@ -160,41 +145,39 @@ This document gives the number of rows that the [requirements matrix](../README.
 | B.3.7.2.1 | 0 | partial | Not analysed yet |
 | B.3.7.2.2 | 0 | partial | Not analysed yet |
 | B.3.7.3 | 0 | partial | Not analysed yet |
-| C | 0 | partial | Not analysed yet |
-| C.1 | 0 | partial | Not analysed yet |
-| C.2 | 0 | partial | Not analysed yet |
+| C | 0 | excluded | The combination with SIOPv2 needs the Response Type `vp_token id_token`. ADR-0002 takes HAIP 1.0 as the baseline, whose section 5 requires `vp_token` |
 | D | 0 | complete | Examples of queries. They are candidate vectors for phase 2: two ask only for mdoc, one for mdoc and IETF SD-JWT VC, and three only for IETF SD-JWT VC. Those with IETF SD-JWT VC serve to test how a query is read, and that a Holder with only mdoc returns no credential. In the example with `claim_sets`, the order of the combinations is the reverse of the preference that its introduction states |
-| E | 0 | partial | Not analysed yet |
-| E.1 | 0 | partial | Not analysed yet |
-| E.1.1 | 0 | partial | Not analysed yet |
-| E.1.2 | 0 | partial | Not analysed yet |
-| E.2 | 0 | partial | Not analysed yet |
-| E.2.1 | 0 | partial | Not analysed yet |
-| E.2.2 | 0 | partial | Not analysed yet |
-| E.2.3 | 0 | partial | Not analysed yet |
-| E.2.4 | 0 | partial | Not analysed yet |
-| E.2.5 | 0 | partial | Not analysed yet |
-| E.2.6 | 0 | partial | Not analysed yet |
-| E.2.7 | 0 | partial | Not analysed yet |
-| E.2.8 | 0 | partial | Not analysed yet |
-| E.2.9 | 0 | partial | Not analysed yet |
-| E.3 | 0 | partial | Not analysed yet |
-| E.3.1 | 0 | partial | Not analysed yet |
-| E.3.2 | 0 | partial | Not analysed yet |
-| E.3.3 | 0 | partial | Not analysed yet |
-| E.4 | 0 | partial | Not analysed yet |
-| E.4.1 | 0 | partial | Not analysed yet |
-| E.5 | 0 | partial | Not analysed yet |
-| E.5.1 | 0 | partial | Not analysed yet |
-| E.5.2 | 0 | partial | Not analysed yet |
-| E.6 | 0 | partial | Not analysed yet |
-| E.6.1 | 0 | partial | Not analysed yet |
-| E.7 | 0 | partial | Not analysed yet |
-| E.7.1 | 0 | partial | Not analysed yet |
-| E.7.2 | 0 | partial | Not analysed yet |
-| E.8 | 0 | partial | Not analysed yet |
-| E.8.1 | 0 | partial | Not analysed yet |
-| E.9 | 0 | partial | Not analysed yet |
+| E | 0 | complete | A heading with no text of its own |
+| E.1 | 0 | complete | An introduction to its subsections |
+| E.1.1 | 0 | complete | A registration. Section 8 defines the Response Type |
+| E.1.2 | 0 | complete | A registration. VP-8-03, which is excluded, has the Response Type |
+| E.2 | 0 | complete | An introduction to its subsections |
+| E.2.1 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.2 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.3 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.4 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.5 | 0 | complete | A registration. Section 5.10 defines the parameter, which the Holder sends to the Request URI. The registration does not list that use |
+| E.2.6 | 0 | complete | A registration. Section 8.2 defines the parameter |
+| E.2.7 | 0 | complete | A registration. Section 8.1 defines the parameter |
+| E.2.8 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.9 | 0 | complete | A registration. Appendix A.2 defines the parameter |
+| E.3 | 0 | complete | An introduction to its subsections |
+| E.3.1 | 0 | complete | A registration. VP-8.5-12 has the error |
+| E.3.2 | 0 | complete | A registration. VP-8.5-13 has the error |
+| E.3.3 | 0 | complete | A registration. VP-8.5-21 has the error |
+| E.4 | 0 | complete | An introduction to its subsection |
+| E.4.1 | 0 | complete | A registration. VP-10.1-01 has the parameter |
+| E.5 | 0 | complete | An introduction to its subsections |
+| E.5.1 | 0 | complete | A registration. VP-5.1-09 has the parameter |
+| E.5.2 | 0 | complete | A registration. VP-11.1-01 has the parameter |
+| E.6 | 0 | complete | An introduction to its subsection |
+| E.6.1 | 0 | complete | A registration. VP-12-16, which is excluded, has the media type |
+| E.7 | 0 | complete | An introduction to its subsections |
+| E.7.1 | 1 | complete | |
+| E.7.2 | 0 | complete | A registration. Appendix A.3.2.2 says where a multi-signed request has the parameter |
+| E.8 | 0 | complete | An introduction to its subsection |
+| E.8.1 | 0 | complete | A registration. The scheme invokes the Holder, which belongs to the transport and the platform |
+| E.9 | 0 | complete | The registration of a claim of Appendix B.3.7, on a form of IETF SD-JWT VC, which ADR-0010 defers |
 | F | 0 | not-concerned | Acknowledgements, with no requirement on the two roles |
 | G | 0 | not-concerned | Notices on copyright and licence, with no requirement on the two roles |
 
@@ -244,7 +227,7 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 9.1.2.1 | 0 | complete | The purpose of the mechanism. ISO5-6.3.3-02 is the row that requires it |
 | 9.1.2.2 | 0 | complete | The mechanism serves every mdoc that the engines process |
 | 9.1.2.3 | 3 | complete | The first two rows are on what the issuer does and the Verifier depends on |
-| 9.1.2.4 | 48 | complete | The rows on the content of the mobile security object and of the headers are on data that the issuer makes and the engines read. ADR-0008 has the texts on COSE: RFC 8152, and RFC 9360 for `x5chain`. The clause sets aside the recommendation of RFC 8152 on deterministic signatures with ECDSA, which the Verifier cannot see. ADR-0009 leaves to the list of supported options which curves the engines support beyond P-256, P-384 and P-521, so a departure from ISO5-9.1.2.4-44 is possible |
+| 9.1.2.4 | 49 | complete | The rows on the content of the mobile security object and of the headers are on data that the issuer makes and the engines read. ADR-0008 has the texts on COSE: RFC 8152, and RFC 9360 for `x5chain`. The clause sets aside the recommendation of RFC 8152 on deterministic signatures with ECDSA, which the Verifier cannot see. ADR-0009 leaves to the list of supported options which curves the engines support beyond P-256, P-384 and P-521, so a departure from ISO5-9.1.2.4-44 is possible |
 | 9.1.2.5 | 10 | complete | HAIP 1.0, section 8, requires the support of SHA-256 |
 | 9.1.3 | 0 | partial | Not analysed yet |
 | 9.1.3.1 | 0 | partial | Not analysed yet |
@@ -269,8 +252,8 @@ This document gives the number of rows that the [requirements matrix](../README.
 | A | 0 | excluded | Informative, so it gives no rows. The scope excludes its subject, the transmission over Bluetooth Low Energy. No passage concerns the engines |
 | B | 0 | complete | A heading with no text of its own |
 | B.1 | 0 | complete | A heading with no text of its own |
-| B.1.1 | 22 | complete | The clause has other object identifiers for the extended key usage. Those for a JWS, for a reader and for a TLS client belong to the profiles of clauses B.1.5, B.1.7 and B.1.8. The profiles of a root and of a link certificate, clauses B.1.2 and B.1.3, do not use theirs. The rules on the root of an issuer, and on every certificate under it, have the role `both`, because the root can issue the certificate of a reader too, which the Holder validates. Those on the certificate of the signer have the role `verifier` |
-| B.1.2 | 35 | complete | A component that the table marks as mandatory has the level `must`, and one that it marks as optional has `may`, because clause B.1.1 requires the profile. An engine takes the root certificate from the application as a trust anchor. The role is `both`, as the entry of clause B.1.1 says |
+| B.1.1 | 22 | complete | The clause has other object identifiers for the extended key usage. Those for a JWS, for a reader and for a TLS client belong to the profiles of clauses B.1.5, B.1.7 and B.1.8. The profiles of a root and of a link certificate, clauses B.1.2 and B.1.3, do not use theirs. The rules on the root of an issuer, and on every certificate under it, have the role `both`, because the root can issue the certificate of a reader too. The Holder validates it in the flow `dc-api-iso` only, as the entry of clause 9.3.3 says. Those on the certificate of the signer have the role `verifier` |
+| B.1.2 | 35 | complete | A component that the table marks as mandatory has the level `must`, and one that it marks as optional has `may`, because clause B.1.1 requires the profile. An engine takes the root certificate from the application as a trust anchor. The role is `both`, and the part of the Holder is in the flow `dc-api-iso` only, as the entry of clause B.1.1 says |
 | B.1.3 | 0 | not-concerned | The validation of clause 9.3.3 starts from the root certificates that the application supplies. A link certificate lets its reader trust a new root through the old one, and the choice of the trust anchors is the trust policy of the application. Its profile has a path length of zero, like that of a root. [OP-40](../open-points.md#op-40-what-the-verifier-does-with-the-other-certificates-of-x5chain) asks what the Verifier does with one in `x5chain`. If the Verifier builds a path through it, this clause gets its rows |
 | B.1.4 | 34 | complete | The levels follow the table as in clause B.1.2. One sentence on the parameters of the public key has the word "must", which sets no requirement in an ISO text, and ISO5-B.1.4-21 has no level. The line on the algorithm of the public key uses the same word for the object identifiers, and ISO5-B.1.4-20 has the level `must` because the table marks the component as mandatory. HAIP 1.0, section 5, supports the query by authority key identifier, which VP-6.1.1.1-01 describes |
 | B.1.5 | 0 | excluded | The scope excludes server retrieval, which this certificate serves |
@@ -280,8 +263,8 @@ This document gives the number of rows that the [requirements matrix](../README.
 | B.1.9 | 0 | not-concerned | It addresses the issuer that answers on revocation with OCSP, which is an option. Clause 9.3.3 asks for access to information on revocation and names no method. [OP-39](../open-points.md#op-39-how-the-verifier-learns-that-a-certificate-of-the-issuer-is-revoked) asks whether the engine verifies an answer of OCSP. If it does, this clause gets its rows. The list of clause B.2 has rows already, because the profiles of the root and of the signer require each to name one (ISO5-B.1.2-32, ISO5-B.1.4-31) |
 | B.2 | 21 | complete | The levels follow the table as in clause B.1.2. The rows on the content of the list have the role `both`, because a list of this authority has the certificates of readers too, when the root issues them. They hold for an engine that verifies the list, which OP-39 asks |
 | B.3 | 0 | complete | A heading with no text of its own |
-| B.3.1 | 4 | complete | The clause calls itself an example, so its steps have no level. The rows are on the steps that clause 9.3.3 does not state. The role is `both`, because the example is on any certificate at the end of a path that the root of an issuer signed |
-| B.3.2 | 5 | complete | The clause calls itself an example, so its steps have no level. The role is `both`, as in clause B.3.1 |
+| B.3.1 | 4 | complete | The clause calls itself an example, so its steps have no level. The rows are on the steps that clause 9.3.3 does not state. The role is `both`, because the example is on any certificate at the end of a path that the root of an issuer signed. The part of the Holder is in the flow `dc-api-iso` only, as the entry of clause B.1.1 says |
+| B.3.2 | 5 | complete | The clause calls itself an example, so its steps have no level. The role is `both`, and the part of the Holder is in the flow `dc-api-iso` only, as in clause B.3.1 |
 | C | 0 | not-concerned | Informative, so it gives no rows. It addresses the provider of a list of trusted issuers, and those who use the list. The application supplies the trusted issuers. The passages that concern the engines are on the use of a trust anchor: what it is for (C.1.1.4), and the document types and the purpose for which it is valid (C.1.7.1) |
 | D | 0 | not-concerned | Informative, so it gives no rows. It has examples, most of them on the driving licence, and no passage sets anything on the engines. These examples are candidate vectors for phase 2: D.4.1.1 (device request, for the flow `dc-api-iso`), D.4.1.2 (`DeviceResponse`), D.5.2 (authentication of the issuer's data), D.5.3 (authentication of the mdoc) and D.5.4 (authentication of the mdoc reader). The last three take inputs from D.3.2, D.3.3 and D.5.1, which are on device engagement and on the encryption of the session, and the session transcript is that of the proximity presentation |
 | E | 0 | not-concerned | Informative, so it gives no rows. It has recommendations on privacy and security. Those that concern the engines are, by subject: consent before the response (E.2.2, E.2.3, E.2.4.4, E.4, E.10, E.13.1, E.13.4, E.13.5 and E.13.6); the minimum of data (E.2.2, E.2.3, E.2.4.3, E.2.4.4, E.10 and E.11.2); the retention of data, which a device request can announce (E.2.2, E.2.3, E.2.4.4, E.4, E.7.2 and E.11.2); replay (E.2.3); ephemeral keys (E.2.3, E.8.3 and E.9); linkability (E.2.3, E.8.1, E.8.2, E.8.4, E.9 and E.16); and access to sensitive data for an authenticated reader only (E.2.3 and E.16). The consent before the response holds for the flow `dc-api-iso` too, and the rows on it, such as VP-15.1-01, are of OpenID4VP 1.0 only |

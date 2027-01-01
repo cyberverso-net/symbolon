@@ -116,9 +116,10 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-12: whether `meta` can be empty in a query for an mdoc
 
 - **Texts:** section 6.1 and Appendix B.2.3.
-- **Rows:** VP-6.1-08 and VP-6.1-09.
+- **Rows:** VP-6.1-08, VP-6.1-09, VP-B.2.3-01 and VP-B.2.3-02.
 - **Kind:** ambiguity.
-- **Question:** Section 6.1 gives a meaning to an empty `meta`: no constraint on the metadata or the validity of the credential. Appendix B.2.3 makes `doctype_value` required in the `meta` of a query for an mdoc. Is a query for an mdoc with an empty `meta` valid, so that an mdoc of any document type matches it, or is it malformed? The analysis of Appendix B.2, in #15, takes it up.
+- **Answers:** Appendix B.2.3 requires `doctype_value` without an exception, and defines no other parameter of `meta`. By section 6.1, each format defines the properties of `meta`.
+- **Question:** Section 6.1 gives a meaning to an empty `meta`: no constraint on the metadata or the validity of the credential. Appendix B.2.3 requires `doctype_value` in the `meta` of a query for an mdoc. Is a query for an mdoc with an empty `meta` valid, so that an mdoc of any document type matches it, or is it malformed?
 - **State:** open.
 
 ## OP-13: whether the Holder can return a credential that does not match `trusted_authorities` or `values`
@@ -174,7 +175,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-19: which error the Holder returns when several apply
 
 - **Texts:** sections 5.1, 8.4, 8.5, 15.1, 15.4.1 and 15.9, and Appendix B.2.1. RFC 6749, section 4.1.2.1.
-- **Rows:** VP-5.1-24, VP-5.1-27, VP-5.1-29, VP-8.5-09, VP-8.5-10, VP-8.5-20, VP-15.1-01, VP-15.4.1-02, VP-15.4.1-04 and VP-15.9-01.
+- **Rows:** VP-5.1-24, VP-5.1-27, VP-5.1-29, VP-8.5-09, VP-8.5-10, VP-8.5-20, VP-15.1-01, VP-15.4.1-02, VP-15.4.1-04, VP-15.9-01 and VP-B.2.1-06.
 - **Kind:** conflict.
 - **Answers:** When a credential is missing because of `values`, section 15.4.1 recommends a response that the Verifier cannot tell from a refusal of the user, for which section 8.5 gives `access_denied`. For an mdoc, Appendix B.2.1 has the Holder reject a request whose transaction data need a data element that is not authorised, as one with a type that is not supported. Section 8.5 gives `invalid_transaction_data` for such a type. Section 15.1 recommends the consent of the user before any error.
 - **Question:** When `transaction_data` refers to a credential that the Holder does not have, section 8.5 gives two codes: `invalid_transaction_data`, and `access_denied` if the request cannot be satisfied. The first lets a Verifier whose data are otherwise valid infer that the credential is missing. The second covers the refusal of the user too, and hides which of the two happened. Section 15.9 recommends that an error not hold details from which data of the user can be inferred. Which code does the Holder return? When `credential_ids` names several credentials, of which the Holder uses one, does the error apply when one is missing or only when all are? More generally, an error response has one code. Which one does the Holder return when a request has several defects?
@@ -201,7 +202,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-22: how the Verifier tells a wrong nonce from another failure, for an mdoc
 
 - **Texts:** sections 8.6, 13.3 and 14.1.2, and Appendices B.2.5, B.2.6.1 and B.2.6.2.
-- **Rows:** VP-8.6-06, VP-8.6-09, VP-8.6-10, VP-13.3-01, VP-14.1.2-05 and VP-14.1.2-06.
+- **Rows:** VP-8.6-06, VP-8.6-09, VP-8.6-10, VP-13.3-01, VP-14.1.2-05, VP-14.1.2-06, VP-B.2.5-02, VP-B.2.6.1-06 and VP-B.2.6.2-06.
 - **Kind:** question.
 - **Answers:** Section 14.1.2 requires the Verifier to reject the whole response when any presentation in it that has Holder Binding lacks the right nonce. For a wrong audience, it lets the Verifier reject the presentation, and section 8.6 requires it to discard a presentation that fails a check. Section 14.1.2 also has the Verifier ensure that each of these presentations is linked to the nonce, and notes that some formats put the nonce in the calculation of the proof. This supports the rejection of the whole response for an mdoc too, and does not state it. In the design of section 13.3, given as one possible, the Verifier checks the nonce before it consumes the VP Token.
 - **Question:** An mdoc does not carry the nonce. The nonce and the audience enter a hash, with other values, which enters the structure that the device authenticates. When the authentication of the device fails, the Verifier does not learn which value is wrong: the nonce, the audience, the thumbprint of the encryption key, the address of the response in the flow with redirects, or the signature or MAC. Does it reject the whole response, as for a wrong nonce, or discard the presentation?
@@ -219,7 +220,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-24: what the Verifier does with a VP Token that is not encrypted after it asked for encryption
 
 - **Texts:** sections 8.3, 8.3.1, 8.6 and 14.5, and Appendices B.2.6.1 and B.2.6.2. HAIP 1.0, sections 5 to 5.2. RFC 7516, section 5.2.
-- **Rows:** VP-8.3-01, VP-8.3-08, VP-8.3-09, VP-8.3.1-01, VP-8.3.1-02, VP-8.6-10 and VP-14.5-01.
+- **Rows:** VP-8.3-01, VP-8.3-08, VP-8.3-09, VP-8.3.1-01, VP-8.3.1-02, VP-8.6-10, VP-14.5-01, VP-B.2.6.1-10, VP-B.2.6.1-11, VP-B.2.6.2-11, VP-B.2.6.2-12 and VP-B.2.6.2-13.
 - **Kind:** question.
 - **Answers:** By RFC 7516, section 5.2, a JWE whose key the Verifier does not know fails the validation, and the Verifier should take as not valid one whose algorithms it does not accept. By HAIP 1.0, section 5, the keys in the request are ephemeral and specific to it, so a response encrypted with the key of another request does not belong to this one. For an mdoc, Appendices B.2.6.1 and B.2.6.2 put in the handover the thumbprint of the key that encrypts the response, or null without encryption. A Verifier that computes the handover with the key of its own request then finds that the authentication of the device fails, when the Holder made the presentation for no encryption or for another key.
 - **Question:** HAIP 1.0 requires the encryption of the response, and section 8.6 does not list a check for it. Does the Verifier reject a VP Token that arrives without encryption after a request for an encrypted response? Does it reject one encrypted with an `enc` algorithm that it supports but did not list, or with a key that it offered for another request?
@@ -280,10 +281,10 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 
 ## OP-31: a `DeviceResponse` in a VP Token that reports an error or has several documents
 
-- **Texts:** ISO/IEC 18013-5:2021, clauses 6.3.2.1, 8.3.2.1.2.2 and 8.3.2.1.2.3. OpenID4VP 1.0, sections 8.1, 8.5, 8.6, 15.1 and 15.9.2, and Appendix B.2.5. HAIP 1.0, section 5.3.1.
-- **Rows:** ISO5-8.3.2.1.2.2-01, ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-21, ISO5-8.3.2.1.2.3-01, ISO5-8.3.2.1.2.3-02, VP-8.1-04, VP-8.5-01, VP-15.1-01 and VP-15.9.2-04.
+- **Texts:** ISO/IEC 18013-5:2021, clauses 6.3.2.1, 8.3.2.1.2.2 and 8.3.2.1.2.3. OpenID4VP 1.0, sections 8.1, 8.5, 8.6, 15.1 and 15.9.2, and Appendices A.4 and B.2.5. HAIP 1.0, section 5.3.1.
+- **Rows:** ISO5-8.3.2.1.2.2-01, ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-21, ISO5-8.3.2.1.2.3-01, ISO5-8.3.2.1.2.3-02, VP-8.1-04, VP-8.5-01, VP-15.1-01, VP-15.9.2-04, VP-A.4-01, VP-A.4-03 and VP-B.2.5-01.
 - **Kind:** question.
-- **Answers:** By HAIP 1.0, section 5.3.1, each mdoc returned is in a `DeviceResponse` of its own. By ISO/IEC 18013-5:2021, clause 6.3.2.1, one response of device retrieval can have several documents. This does not say what a VP Token can have. By OpenID4VP 1.0, section 15.1, the Holder should have the consent of the user before it returns an error. This bears on codes that say what the user refused.
+- **Answers:** By HAIP 1.0, section 5.3.1, each mdoc returned is in a `DeviceResponse` of its own. By ISO/IEC 18013-5:2021, clause 6.3.2.1, one response of device retrieval can have several documents. This does not say what a VP Token can have. By OpenID4VP 1.0, section 15.1, the Holder should have the consent of the user before it returns an error. This bears on codes that say what the user refused. By Appendix A.4, on the Digital Credentials API a protocol error is an object of its own with an error code of section 8.5, outside any `DeviceResponse`.
 - **Question:** A `DeviceResponse` can have no document, a `status` that reports an error, and codes for what it does not return. OpenID4VP 1.0 has its own errors, and its query is not a device request. Does the Holder ever put `documentErrors`, `errors` or a `status` other than 0 in the `DeviceResponse` of a VP Token? They can tell the Verifier what the user has or refused. What does the Verifier do when it receives one of them, or a `DeviceResponse` with no document or with more than one?
 - **State:** open.
 
@@ -294,6 +295,42 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Kind:** question.
 - **Answers:** By clauses 9.1.2.4 and 9.1.3.4, `deviceSigned` has only the data elements that the issuer authorises in `KeyAuthorizations`. By clause 9.3.1, the Verifier checks the digest of every `IssuerSignedItem` that it receives, the repeated ones too. By clause 7.2.1, the data elements of a driving licence that the standard defines are only in the part that the issuer signs. This is for one document type.
 - **Question:** The Holder returns no two `IssuerSignedItem` with the same identifier in one namespace. What does the Verifier do when it receives them? The same data element can also be in `issuerSigned` and in `deviceSigned`, with two values. May the Holder return both, and which one does the Verifier take?
+- **State:** open.
+
+## OP-33: which encoding of the handover the two roles hash
+
+- **Texts:** section 17, and Appendices B.2.6.1 and B.2.6.2. ISO/IEC 18013-5:2021, clauses 8.1 and 9.1.5.1. RFC 8949, sections 4.1 and 4.2.
+- **Rows:** VP-B.2.6.1-06, VP-B.2.6.2-06, ISO5-8.1-03, ISO5-8.1-04 and ISO5-8.1-05.
+- **Kind:** question.
+- **Answers:** By ISO/IEC 18013-5:2021, clause 8.1, the structures of that standard have the shortest integers and lengths, and no item of indefinite length. The `SessionTranscript` of clause 9.1.5.1 is one of them. By RFC 8949, section 4.1, the preferred serialization has the shortest lengths, and a definite length where it is known, and neither the encoder nor the decoder has to enforce it. By section 4.2, a protocol that needs one encoding defines it. The examples of Appendices B.2.6.1 and B.2.6.2, which are not normative, have the shortest lengths and no item of indefinite length.
+- **Question:** The handover has the hash of `OpenID4VPHandoverInfo` or of `OpenID4VPDCAPIHandoverInfo` encoded in CBOR. Appendices B.2.6.1 and B.2.6.2 define these two structures and name no form of the encoding, and CBOR has more than one for the same array. Each role computes the hash on its own, and the two differ when the encodings do. Is the encoding with the shortest definite lengths the only one that the Holder uses and the Verifier accepts?
+- **State:** open.
+
+## OP-34: which key of the Verifier gives the key of the device MAC
+
+- **Texts:** sections 5.1 and 8.3, and Appendices B.2.2, B.2.5, B.2.6.1 and B.2.6.2. HAIP 1.0, section 5. ISO/IEC 18013-5:2021, clauses 9.1.3.4, 9.1.3.5 and 9.1.5.2.
+- **Rows:** VP-5.1-06, VP-B.2.2-07, VP-B.2.2-09, VP-B.2.2-10, VP-B.2.5-02, VP-B.2.6.1-03 and VP-B.2.6.2-03.
+- **Kind:** question.
+- **Answers:** By ISO/IEC 18013-5:2021, clause 9.1.3.5, the key of the MAC comes from a key agreement between the key of the device and the ephemeral key of the reader, `EReaderKey`. By clause 9.1.3.4, a reader supports the MAC and the signature, and a key of the device serves for one of the two only. By clause 9.1.5.2, a reader supports every curve of the standard. By OpenID4VP 1.0, section 5.1, `jwks` in `client_metadata` can have keys that the Holder needs to build a presentation, beside those that encrypt the response. This points to `jwks`, and does not say which key of the set serves for the MAC. By Appendix B.2.2, the Verifier can offer `DeviceMac`, with a value for each curve. By Appendices B.2.6.1 and B.2.6.2, `EReaderKeyBytes` is null. By HAIP 1.0, section 5, the Verifier supplies ephemeral keys for the encryption of the response, specific to each request.
+- **Question:** With OpenID4VP, which public key of the Verifier does the Holder use for the key agreement of `DeviceMac`? If it is the key that encrypts the response, its curve has to be that of the key of the device. HAIP 1.0 requires the support of P-256 only for that encryption. If the key is not determined, can the engines offer and use `DeviceMac` in the two flows of OpenID4VP?
+- **State:** open.
+
+## OP-35: what the algorithms in `vp_formats_supported` mean for the other role
+
+- **Texts:** sections 5.1, 6.4.1, 8.5, 8.6, 10.1 and 11.1, and Appendix B.2.2. HAIP 1.0, section 7. ISO/IEC 18013-5:2021, clauses 9.1.2.4, 9.1.3.4 and 9.1.5.2.
+- **Rows:** VP-5.1-13, VP-8.5-09, VP-8.5-12, VP-8.6-04, and VP-B.2.2-03 to VP-B.2.2-09.
+- **Kind:** question.
+- **Answers:** Appendix B.2.2 says when a credential meets each of the two parameters. Section 8.5 gives `vp_formats_not_supported` when the Holder supports none of the formats that the Verifier requests. By HAIP 1.0, section 7, every Verifier supports ECDSA with P-256 and SHA-256 for the signature of the device, and each party should say in its metadata which other algorithms it supports. The same section assumes that a Verifier determines in advance the algorithms of its ecosystem. By ISO/IEC 18013-5:2021, clause 9.1.2.4, a reader supports every algorithm and curve that the clause lists for the signature of the issuer. By clauses 9.1.3.4 and 9.1.5.2, it supports the MAC, the signature and every curve of the standard for the device.
+- **Question:** When no credential of the Holder meets `issuerauth_alg_values` or `deviceauth_alg_values` of the Verifier, does the Holder return none, and with which error, or may it return one? When one of the parameters is absent, does the Holder take every algorithm as accepted, or only those that a source requires of every Verifier? Does the Verifier discard a presentation whose algorithm its policy accepts and its metadata do not list?
+- **State:** open.
+
+## OP-36: what the absence of `intent_to_retain` means
+
+- **Texts:** section 6.3 and Appendix B.2.4. ISO/IEC 18013-5:2021, clause 8.3.2.1.2.1.
+- **Rows:** VP-B.2.4-01 and VP-B.2.4-02.
+- **Kind:** question.
+- **Answers:** In the device request of ISO/IEC 18013-5:2021, clause 8.3.2.1.2.1, every data element has `IntentToRetain`. The verifier does not retain a data element without the value true, and the rule covers digests, signatures and derived data. To retain is to store for longer than the transaction needs. The clause is on the device request, and Appendix B.2.4 takes the meaning of the variable from it.
+- **Question:** Appendix B.2.4 makes the parameter optional and gives no default value. Does its absence mean that the Verifier does not retain the data element, or that it has not said so? What does the Holder tell the application, which may show it to the user? Is the Verifier bound by the rule of the clause on retention in the two flows of OpenID4VP?
 - **State:** open.
 
 ## OP-37: which rules on the issuer's data and certificates the Verifier checks
