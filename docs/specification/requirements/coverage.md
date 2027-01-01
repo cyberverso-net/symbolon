@@ -61,52 +61,52 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 8.4 | 0 | partial | Not analysed yet |
 | 8.5 | 0 | partial | Not analysed yet |
 | 8.6 | 0 | partial | Not analysed yet |
-| 9 | 0 | partial | Not analysed yet |
-| 10 | 0 | partial | Not analysed yet |
-| 10.1 | 0 | partial | Not analysed yet |
-| 10.2 | 0 | partial | Not analysed yet |
+| 9 | 1 | complete | The ways to invoke the Holder belong to the transport and the platform. Appendix A describes the Digital Credentials API |
+| 10 | 0 | complete | An introduction to section 10.1 |
+| 10.1 | 6 | complete | |
+| 10.2 | 1 | complete | |
 | 11 | 1 | complete | |
 | 11.1 | 3 | complete | |
 | 12 | 20 | complete | |
-| 13 | 0 | partial | Not analysed yet |
-| 13.1 | 0 | partial | Not analysed yet |
-| 13.1.1 | 0 | partial | Not analysed yet |
-| 13.1.2 | 0 | partial | Not analysed yet |
-| 13.2 | 0 | partial | Not analysed yet |
-| 13.3 | 0 | partial | Not analysed yet |
-| 13.4 | 0 | partial | Not analysed yet |
-| 14 | 0 | partial | Not analysed yet |
-| 14.1 | 0 | partial | Not analysed yet |
-| 14.1.1 | 0 | partial | Not analysed yet |
-| 14.1.2 | 0 | partial | Not analysed yet |
-| 14.2 | 0 | partial | Not analysed yet |
-| 14.3 | 0 | partial | Not analysed yet |
-| 14.3.1 | 0 | partial | Not analysed yet |
-| 14.3.2 | 0 | partial | Not analysed yet |
-| 14.3.3 | 0 | partial | Not analysed yet |
-| 14.4 | 0 | partial | Not analysed yet |
-| 14.5 | 0 | partial | Not analysed yet |
-| 14.6 | 0 | partial | Not analysed yet |
-| 14.7 | 0 | partial | Not analysed yet |
-| 14.8 | 0 | partial | Not analysed yet |
-| 14.9 | 0 | partial | Not analysed yet |
-| 15 | 0 | partial | Not analysed yet |
-| 15.1 | 0 | partial | Not analysed yet |
-| 15.2 | 0 | partial | Not analysed yet |
-| 15.3 | 0 | partial | Not analysed yet |
-| 15.4 | 0 | partial | Not analysed yet |
-| 15.4.1 | 0 | partial | Not analysed yet |
-| 15.4.2 | 0 | partial | Not analysed yet |
-| 15.5 | 0 | partial | Not analysed yet |
-| 15.6 | 0 | partial | Not analysed yet |
-| 15.7 | 0 | partial | Not analysed yet |
-| 15.8 | 0 | partial | Not analysed yet |
-| 15.8.1 | 0 | partial | Not analysed yet |
-| 15.8.2 | 0 | partial | Not analysed yet |
-| 15.9 | 0 | partial | Not analysed yet |
-| 15.9.1 | 0 | partial | Not analysed yet |
-| 15.9.2 | 0 | partial | Not analysed yet |
-| 15.10 | 0 | partial | Not analysed yet |
+| 13 | 0 | complete | A heading with no text of its own |
+| 13.1 | 0 | complete | An introduction to sections 13.1.1 and 13.1.2 |
+| 13.1.1 | 0 | complete | A list of profiles. HAIP 1.0, the baseline, is one of them |
+| 13.1.2 | 0 | complete | An example of a static set of metadata. VP-5.8-02 is the row on Static Discovery |
+| 13.2 | 0 | complete | It says what the specification does not support. No engine depends on it |
+| 13.3 | 1 | complete | A design that the specification gives as one possible, and that it leaves to the Verifier. Its steps that come from a requirement have their rows in sections 5.2, 14.2, 14.3.2 and 14.3.3, or come with the analysis of section 8.2. The one row is on the end of the transaction |
+| 13.4 | 1 | complete | |
+| 14 | 0 | complete | A heading with no text of its own. Appendix A.5 says which of its subsections apply on the Digital Credentials API |
+| 14.1 | 0 | complete | It says what the attack is. The controls are in section 14.1.2 |
+| 14.1.1 | 1 | complete | |
+| 14.1.2 | 6 | complete | |
+| 14.2 | 3 | complete | |
+| 14.3 | 0 | complete | A heading with no text of its own |
+| 14.3.1 | 3 | complete | |
+| 14.3.2 | 1 | complete | |
+| 14.3.3 | 1 | complete | |
+| 14.4 | 2 | complete | |
+| 14.5 | 1 | complete | |
+| 14.6 | 2 | complete | |
+| 14.7 | 0 | complete | It says that a complete and correct implementation matters, and names the conformance tests of the OpenID Foundation, without a level |
+| 14.8 | 1 | complete | |
+| 14.9 | 2 | complete | |
+| 15 | 0 | complete | An introduction to its subsections. For the Digital Credentials API, Appendix A.6 names sections 15.4 and 15.10, Appendix A.5 names section 15.4.1, and Appendix A.4 refers to section 15.9.2. The rows of the others keep the flow `all` where their text is not limited to a flow. The analysis of Appendix A, in #14, is to confirm it |
+| 15.1 | 2 | complete | |
+| 15.2 | 1 | complete | |
+| 15.3 | 2 | complete | |
+| 15.4 | 0 | complete | It describes selective disclosure and sets no rule. VP-6.4-01 is the row on what the Holder does not disclose |
+| 15.4.1 | 4 | complete | |
+| 15.4.2 | 1 | complete | |
+| 15.5 | 1 | complete | |
+| 15.6 | 3 | complete | |
+| 15.7 | 1 | complete | |
+| 15.8 | 2 | complete | |
+| 15.8.1 | 2 | complete | |
+| 15.8.2 | 2 | complete | |
+| 15.9 | 1 | complete | |
+| 15.9.1 | 1 | complete | |
+| 15.9.2 | 4 | complete | |
+| 15.10 | 2 | complete | |
 | 16 | 0 | not-concerned | A list of references, with no requirement on the two roles |
 | 17 | 0 | not-concerned | A list of references, with no requirement on the two roles |
 | A | 0 | partial | Not analysed yet |
