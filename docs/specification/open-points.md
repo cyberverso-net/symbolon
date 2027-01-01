@@ -65,11 +65,11 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 
 ## OP-06: whether the Holder answers when it stops a request
 
-- **Texts read:** sections 5, 5.10.1, 5.10.2 and 15.9.2, and Appendix A.4. RFC 9101, sections 6.1 to 6.3 and 7. RFC 6749, section 4.1.2.1.
-- **Rows:** VP-5-05, VP-5.10.1-04, VP-5.10.1-06, VP-5.10.1-10 and VP-5.10.2-01.
+- **Texts read:** sections 5, 5.10.1, 5.10.2, 15.1, 15.4.1 and 15.9.2, and Appendix A.4. RFC 9101, sections 6.1 to 6.3 and 7. RFC 6749, section 4.1.2.1.
+- **Rows:** VP-5-05, VP-5.10.1-04, VP-5.10.1-06, VP-5.10.1-10, VP-5.10.2-01, VP-15.1-01, VP-15.4.1-03, VP-15.9.2-02, VP-15.9.2-03 and VP-15.9.2-04.
 - **Kind:** ambiguity.
-- **Settled:** On the Digital Credentials API, the Holder returns a response or the flow is cancelled, by Appendix A.4. By section 15.9.2, it can cancel the flow instead of returning an error, and it should not return one without an interaction of the user. The analysis of Appendix A, in #14, is to confirm how this fits with the statements that require a particular error, such as VP-5.1-24.
-- **Question:** With redirects, OpenID4VP 1.0 has the Holder stop when `typ` is wrong, when `wallet_nonce` or `client_id` does not match, or when the Request URI answers with an error. Section 5.10.1 also requires the processing of RFC 9101, which requires an error to the client when the decryption, the signature, the Client Identifier or the validation of the request fails. RFC 9101 defines `invalid_request_object` and, for a `request_uri` that returns an error, `invalid_request_uri`. Does the Holder end without an answer, or return an error? To which address, when the request that holds the address has not been authenticated? By RFC 6749, for a redirection address or a `client_id` that is absent or not valid, the server should tell the user, and must not redirect automatically to the address that is not valid. The texts read do not answer the rest.
+- **Settled:** Section 15.1 recommends the consent of the user before the Holder returns any error, in every flow. Section 15.4.1 recommends an interaction of the user before any response to a request with `values`. On the Digital Credentials API, the Holder returns a response or the flow is cancelled, by Appendix A.4. By section 15.9.2, it can cancel the flow instead of returning an error, and it should not return one without an interaction of the user, or before the consent of the user when the request matches values or chooses issuers. The analysis of Appendix A, in #14, is to confirm how this fits with the statements that require a particular error, such as VP-5.1-24.
+- **Question:** With redirects, OpenID4VP 1.0 has the Holder stop when `typ` is wrong, when `wallet_nonce` or `client_id` does not match, or when the Request URI answers with an error. Section 5.10.1 also requires the processing of RFC 9101, which requires an error to the client when the decryption, the signature, the Client Identifier or the validation of the request fails. RFC 9101 defines `invalid_request_object` and, for a `request_uri` that returns an error, `invalid_request_uri`. Does the Holder end without an answer, or return an error? When an error is required and the user does not consent to it, which of the two prevails? To which address, when the request that holds the address has not been authenticated? By RFC 6749, for a redirection address or a `client_id` that is absent or not valid, the server should tell the user, and must not redirect automatically to the address that is not valid. The texts read do not answer the rest.
 - **State:** open.
 
 ## OP-07: an object of `verifier_info` that fails its validation
@@ -158,4 +158,12 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Rows:** VP-6.1-17, VP-6.1-18, VP-6.1-20 and VP-6.4-02.
 - **Kind:** ambiguity.
 - **Question:** Section 6.1 forbids the Verifier to point to the same claim more than once in a single query, and recommends that the Holder ignore the duplicate. Is the query the Credential Query or the whole request? Two Credential Queries of one request can ask for the same credential, and so for the same claim. What does the Holder do when the duplicate has other `values`, or an `id` that `claim_sets` names? The texts read do not answer.
+- **State:** open.
+
+## OP-25: a response that shows that a value did not match
+
+- **Texts read:** sections 6.3, 6.4.1, 6.4.2, 8.1 and 15.4.1.
+- **Rows:** VP-6.4.1-05, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.2-03, VP-6.4.2-04, VP-15.4.1-01 and VP-15.4.1-02.
+- **Kind:** ambiguity.
+- **Question:** Section 15.4.1 requires precautions so that the processing of `values` does not leak the value of a claim. Section 6.4.1 has the Holder treat a claim that does not match as one that the credential does not have. It recommends that the Holder return the first combination of `claim_sets` that it can satisfy, and lets it deviate for a reason. When the first combination asks for a claim with `values` and the second leaves that claim out, a response with the second can let the Verifier infer that the value did not match, or that the claim is missing. The inference holds when the Holder is known to return the first combination that it can satisfy. The same can happen with two options of `credential_sets`. Is the consent of the user to the second response a sufficient precaution, or does the Holder return nothing in this case? The texts read do not answer.
 - **State:** open.
