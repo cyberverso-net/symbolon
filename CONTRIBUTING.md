@@ -50,7 +50,14 @@ The "Verified commit signatures" check fails a pull request that contains any co
 
 Pull requests are merged by squash, as described in the [development process](docs/development/process.md), and GitHub signs the resulting commit on `main`. The ruleset on `main` rejects commits pushed directly to `main` without a verified signature. Repository administrators can bypass the ruleset, including its required checks.
 
-AI tools are used in the development of Symbolon. Every change passes the same gates whatever wrote it, and the maintainer answers for what is merged.
+## Contributions made with AI tools
+
+AI tools are used in the development of Symbolon, and a contributor may use them. Every change passes the same gates whatever wrote it, and the maintainer answers for what is merged.
+
+- You answer for what you submit. Read it, understand it and test it before you open the pull request, and be ready to explain it in review.
+- The sign-off and the provenance rule apply as they do to any contribution. What a tool produced is yours to check against them: no code from a project whose licence is incompatible with Apache-2.0, and no text from an ISO document.
+- A person takes part on your side of the review. A pull request, an issue or a comment that no person read before it was sent is closed.
+- Do not attribute a change to a tool. No trailer and no line of a commit message names a tool, an agent, a model or a vendor.
 
 ## Code standards
 
