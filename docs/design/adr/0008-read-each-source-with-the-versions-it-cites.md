@@ -41,7 +41,7 @@ RFC 8949, Appendix G, says that it keeps full compatibility with the format of R
 
 ## Decision
 
-**One rule.** Each source is read with the texts that it cites, in the version that it cites. The project extends to every reference what OpenID4VP 1.0 says of its five drafts. An RFC is fixed by its number, and is read with the errata that were verified on the date of this record. A text that replaces or updates a cited one is not in use until a decision record adopts it. Its publication alone changes no requirement. Where HAIP 1.0 and OpenID4VP 1.0 cite different versions of one text, the version of HAIP 1.0 is followed, because it is the profile. Where a source cites a text without a version, the one in use is the edition in force on 1 January 2027, or the state of a living text on that day. The rule is for the texts that the four sources below cite. Those texts cite others in turn, and do not replace a text that this record assigns.
+**One rule.** Each source is read with the texts that it cites, in the version that it cites. The project extends to every reference what OpenID4VP 1.0 says of its five drafts. An RFC is fixed by its number, and is read with the errata that were verified on the date of this record. A text that replaces or updates a cited one is not in use until a decision record adopts it. Its publication alone changes no requirement. This record adopts one such text, RFC 9864, and one point of another, RFC 9053, section 7.2, as said below. Where HAIP 1.0 and OpenID4VP 1.0 cite different versions of one text, the version of HAIP 1.0 is followed, because it is the profile. Where a source cites a text without a version, the one in use is the edition in force on 1 January 2027, or the state of a living text on that day. The rule is for the texts that the four sources below cite. Those texts cite others in turn, and do not replace a text that this record assigns.
 
 **The sources.** These are the versions and editions in use:
 
@@ -58,7 +58,18 @@ The address of each OpenID text is the one that keeps the text as approved. Sect
 
 An adapter outside the engines has to work with the browsers of its day, so it follows a version of its own. That version is today the draft of 4 December 2026. It lists the four identifiers in use. It also has the browser refuse an OpenID4VP request that does not ask for an encrypted response, and a response of the wrong form, in sections 6.5 and 6.6. The pull request that writes or updates an adapter names the version that it follows, and needs no new record.
 
-**COSE.** The engines follow RFC 8152 for the structures of ISO/IEC 18013-5:2021, and for those that Annex C of ISO/IEC TS 18013-7:2025 builds on them. In one point its text is not followed: a public key of type OKP is read as RFC 9053, section 7.2, says, because RFC 8152 names the wrong coordinate for Ed25519 and Ed448. The identifiers of algorithms are those that each source names, so RFC 9864 does not remove `ES256`. HAIP 1.0, section 7, also admits the identifier -9 beside -7.
+**COSE.** The engines follow RFC 8152 for the structures of ISO/IEC 18013-5:2021, and for those that Annex C of ISO/IEC TS 18013-7:2025 builds on them. In one point its text is not followed: a public key of type OKP is read as RFC 9053, section 7.2, says, because RFC 8152 names the wrong coordinate for Ed25519 and Ed448. The identifiers of algorithms are those that each source names. RFC 9864 deprecates `ES256`, `ES384`, `ES512` and `EdDSA` in COSE, and that changes no requirement of ISO/IEC 18013-5:2021. HAIP 1.0, section 7, also admits the identifier -9 beside -7.
+
+**Identifiers that name their curve.** OpenID4VP 1.0, section 16, cites the draft on fully-specified algorithms in its [revision 13](https://datatracker.ietf.org/doc/html/draft-ietf-jose-fully-specified-algorithms-13), which has since been published as RFC 9864. The project follows RFC 9864 for the identifiers that it defines, and for the algorithm and the curve that each one names. For the engines, the two texts compare as follows:
+
+| Point | Revision 13 | RFC 9864 |
+| --- | --- | --- |
+| The pairs of an algorithm and a curve that the identifiers name | Sections 2.1 and 2.2 | The same |
+| The values for P-256, P-384, P-521, Ed25519 and Ed448 | Requested: -9, -51, -52, -19 and -53 | Assigned: the same |
+| The values for the four Brainpool curves | Requested twice, and not the same: -265 to -268 in section 2.1, -261 to -264 in section 4.2.1 | Assigned: -265 to -268. The registry gives the others to algorithms that are not signatures |
+| `ES256`, `ES384`, `ES512` and `EdDSA` in COSE | Deprecated | The same |
+
+The rules of matching are in OpenID4VP 1.0, Appendix B.2.2, and not in either text. One of them compares an algorithm and a curve with those that an identifier names, so it uses the pairs and the values above. The others use neither text. Nothing differs for the rules, except that the draft does not settle which values stand for the Brainpool curves. OpenID4VP 1.0, section 13.4, keeps to the draft if the final text brings a breaking change, and this one brings none.
 
 **CBOR.** The engines follow RFC 7049 for the structures of ISO/IEC 18013-5:2021 and of Annex C, and RFC 8949 for what OpenID4VP 1.0 defines. Annex C goes with the first because it carries the structures of ISO/IEC 18013-5:2021. The two describe one format, so the engines have one encoder and one decoder.
 
@@ -73,7 +84,7 @@ An adapter outside the engines has to work with the browsers of its day, so it f
 | OAuth 2.0 and its signed requests | RFC 6749 and RFC 9101 | OpenID4VP 1.0. HAIP 1.0 cites RFC 9101 |
 | Metadata of the Verifier, with its encryption keys | RFC 7591 | OpenID4VP 1.0 |
 | Response types and response modes | OAuth 2.0 Multiple Response Type Encoding Practices, 25 February 2014 | OpenID4VP 1.0 |
-| Identifiers of algorithms that name their curve | Revision 13 of the [draft](https://datatracker.ietf.org/doc/html/draft-ietf-jose-fully-specified-algorithms-13), published since as RFC 9864 | OpenID4VP 1.0 |
+| Identifiers of algorithms that name their curve | RFC 9864, the published form of the draft that the source cites | OpenID4VP 1.0 |
 | URI | RFC 3986 | OpenID4VP 1.0 |
 | Certificates | RFC 5280 | OpenID4VP 1.0 and ISO/IEC 18013-5:2021 |
 | Certificates in COSE | [RFC 9360](https://www.rfc-editor.org/info/rfc9360), the published form of a text that the source cites without a number | ISO/IEC 18013-5:2021 |
@@ -108,9 +119,16 @@ For the rule as a whole, and for COSE and CBOR with it:
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| The version that the source cites | Each requirement keeps one text. One rule answers every case, and it agrees with OpenID4VP 1.0, section 13.4 | Some of the texts are obsolete, and one point of RFC 8152 has to be read with its successor |
+| The version that the source cites | Each requirement keeps one text. One rule answers almost every case, and it agrees with OpenID4VP 1.0, section 13.4 | Some of the texts are obsolete, and one point of RFC 8152 has to be read with its successor |
 | The latest text that replaces it | The texts are clearer and maintained | The source did not review the change. RFC 9053 comes with the deprecation of the algorithm identifiers that ISO/IEC 18013-5:2021 requires. A new publication could change a requirement with no decision |
 | The latest text for COSE and CBOR only, the cited one elsewhere | The engines gain the clearer wording where the bytes are the same | Two rules, and the matrix would map the sections of one text to those of another |
+
+For the identifiers that name their curve:
+
+| Option | Advantages | Disadvantages |
+| --- | --- | --- |
+| Revision 13 of the draft | OpenID4VP 1.0 cites it, and the rule stands with no exception | Its values are requests, and it has two sets of them for the Brainpool curves |
+| RFC 9864 | Its values are assigned, and agree with the registry | It is an exception to the rule |
 
 For the Digital Credentials API:
 
@@ -126,7 +144,7 @@ Every row of the matrix refers to a text in this record. An analysis that finds 
 
 A later edition or version enters by a new record: among them the second edition of ISO/IEC 18013-5, which brings the revocation that the scope defers, errata of the OpenID texts, and a later HAIP.
 
-Support for Ed25519 and Ed448 stays with the list of supported options, as [ADR-0009](0009-accept-algorithms-by-an-explicit-policy.md) says. This record only says how their keys are read.
+Support for Ed25519 and Ed448 stays with the list of supported options, as [ADR-0009](0009-accept-algorithms-by-an-explicit-policy.md) says. This record does not decide it.
 
 ## Verification impact
 
