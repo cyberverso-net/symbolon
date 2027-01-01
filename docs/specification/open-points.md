@@ -259,3 +259,39 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Answers:** If the Holder returns an error, section 5.6 recommends the Response Mode of the request for it. On the Digital Credentials API, section 15.9.2 lets the Holder cancel the flow instead.
 - **Question:** HAIP 1.0 requires `direct_post.jwt` with redirects and `dc_api.jwt` on the Digital Credentials API. A Verifier that does not follow the profile can ask for `direct_post` or `dc_api`. The engines return no presentation without encryption. Does the Holder return an error, and with which code, or does it end without an answer?
 - **State:** open.
+
+## OP-29: what a decoder does with CBOR that breaks the encoding rules
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 8.1 and 8.3.2.1.2.3. RFC 7049, sections 3.3, 3.4, 3.7, 3.9 and 3.10.
+- **Rows:** ISO5-8.1-01, ISO5-8.1-03, ISO5-8.1-04, ISO5-8.1-05, ISO5-8.1-07, ISO5-8.3.2.1.2.3-05 and ISO5-8.3.2.1.2.3-06.
+- **Kind:** question.
+- **Answers:** RFC 7049 lets a decoder choose. By section 3.3, it can fail on data that are not well-formed. By section 3.7, a protocol should decide what a receiver does with a repeated key, and the one rule that it can set is that the decoder stops with an error. By section 3.9, a protocol with a canonical form can have the decoder check it. By section 3.10, a decoder in strict mode reports an error for a repeated key, a tag on the wrong type and invalid UTF-8, and a generic decoder needs that mode where a sender can exploit data that decoders read in different ways. Not every decoder has to have it. By section 3.4, a decoder without it can also warn, stop or pass the value on. For a device request, the Holder can report an error with the values 11 and 12 of `status`.
+- **Question:** Clause 8.1 says how a structure is encoded. Does a decoder of the engines reject an integer or a length that is not the shortest, an item of indefinite length, or a repeated key? If it accepts a repeated key, two decoders can read different values in data that the issuer signed. If it rejects an encoding that is not the shortest, it refuses a credential from an issuer that does not follow the clause. Does the same rule apply to the content of a byte string with the tag 24, which the authentication covers?
+- **State:** open.
+
+## OP-30: what a receiver does with a version or a member that it does not know
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 8.1, 8.3.2.1.2.1 and 8.3.2.1.2.2. RFC 8610.
+- **Rows:** ISO5-8.1-10, ISO5-8.1-15, ISO5-8.1-16, ISO5-8.3.2.1.2.2-01, ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-07 and ISO5-8.3.2.1.2.2-16.
+- **Kind:** question.
+- **Answers:** By clause 8.1, a receiver goes on with a known major version and an unknown minor one, and ignores the values that the standard reserves. By clause 8.3.2.1.2.1, the mdoc ignores the entries of `requestInfo` that it cannot interpret, and the data elements that it does not know. This is for the request only, and not for the other members of its structures.
+- **Question:** What does the Verifier do with a `DeviceResponse` whose major version it does not know, or whose `version` does not have the two numbers? A later minor version can add a member to a structure. Does the Verifier ignore a member that the structures of this edition do not have, in a response of version `1.0` too, or does it reject the response?
+- **State:** open.
+
+## OP-31: a `DeviceResponse` in a VP Token that reports an error or has several documents
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 6.3.2.1, 8.3.2.1.2.2 and 8.3.2.1.2.3. OpenID4VP 1.0, sections 8.1, 8.5, 8.6, 15.1 and 15.9.2, and Appendix B.2.5. HAIP 1.0, section 5.3.1.
+- **Rows:** ISO5-8.3.2.1.2.2-01, ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-21, ISO5-8.3.2.1.2.3-01, ISO5-8.3.2.1.2.3-02, VP-8.1-04, VP-8.5-01, VP-15.1-01 and VP-15.9.2-04.
+- **Kind:** question.
+- **Answers:** By HAIP 1.0, section 5.3.1, each mdoc returned is in a `DeviceResponse` of its own. By ISO/IEC 18013-5:2021, clause 6.3.2.1, one response of device retrieval can have several documents. This does not say what a VP Token can have. By OpenID4VP 1.0, section 15.1, the Holder should have the consent of the user before it returns an error. This bears on codes that say what the user refused.
+- **Question:** A `DeviceResponse` can have no document, a `status` that reports an error, and codes for what it does not return. OpenID4VP 1.0 has its own errors, and its query is not a device request. Does the Holder ever put `documentErrors`, `errors` or a `status` other than 0 in the `DeviceResponse` of a VP Token? They can tell the Verifier what the user has or refused. What does the Verifier do when it receives one of them, or a `DeviceResponse` with no document or with more than one?
+- **State:** open.
+
+## OP-32: a data element that is repeated in a document
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 7.2.1, 8.3.2.1.2.2, 9.1.2.4, 9.1.3.4 and 9.3.1.
+- **Rows:** ISO5-8.3.2.1.2.2-04, ISO5-8.3.2.1.2.2-08, ISO5-8.3.2.1.2.2-11 and ISO5-8.3.2.1.2.2-20.
+- **Kind:** question.
+- **Answers:** By clauses 9.1.2.4 and 9.1.3.4, `deviceSigned` has only the data elements that the issuer authorises in `KeyAuthorizations`. By clause 9.3.1, the Verifier checks the digest of every `IssuerSignedItem` that it receives, the repeated ones too. By clause 7.2.1, the data elements of a driving licence that the standard defines are only in the part that the issuer signs. This is for one document type.
+- **Question:** The Holder returns no two `IssuerSignedItem` with the same identifier in one namespace. What does the Verifier do when it receives them? The same data element can also be in `issuerSigned` and in `deviceSigned`, with two values. May the Holder return both, and which one does the Verifier take?
+- **State:** open.

@@ -198,6 +198,95 @@ This document gives the number of rows that the [requirements matrix](../README.
 | F | 0 | not-concerned | Acknowledgements, with no requirement on the two roles |
 | G | 0 | not-concerned | Notices on copyright and licence, with no requirement on the two roles |
 
+## ISO/IEC 18013-5:2021
+
+| Section | Rows | State | Note |
+| --- | --- | --- | --- |
+| 1 | 0 | complete | The scope of the standard |
+| 2 | 0 | complete | A list of references. ADR-0008 sets the version of each one that the engines follow |
+| 3 | 0 | complete | Definitions, with no requirement. Its numbered entries are terms and not clauses, and the index leaves them out |
+| 4 | 0 | complete | A list of abbreviations |
+| 5 | 0 | complete | It defines conformance, by reference to the other clauses. Symbolon makes no claim of conformance from it alone |
+| 6 | 0 | complete | A heading with no requirement of its own |
+| 6.1 | 0 | complete | An overview of the interfaces, with no requirement |
+| 6.2 | 4 | complete | Goals for the whole system. Clauses 8 and 9 say how the two roles reach them |
+| 6.3 | 0 | complete | A heading with no requirement of its own |
+| 6.3.1 | 0 | complete | An overview. It says that the data model serves every kind of document, and not the driving licence only |
+| 6.3.2 | 0 | complete | A heading with no requirement of its own |
+| 6.3.2.1 | 0 | excluded | The scope excludes device engagement and server retrieval. The clause gives the order of the phases of a transaction, and the choice of the reader between device retrieval and server retrieval |
+| 6.3.2.2 | 0 | complete | It says that it has no requirement |
+| 6.3.2.3 | 0 | excluded | The scope excludes device engagement |
+| 6.3.2.4 | 0 | excluded | The scope excludes server retrieval. The requirements of the clause are on a request for the information of server retrieval. Clause 8.3.2.1.2 has those on the request and on the response of device retrieval |
+| 6.3.2.5 | 10 | complete | The table of the clause and its text set the same support, and have one row for each statement |
+| 6.3.3 | 11 | complete | An overview of clause 9. Its rows say which mechanisms an implementation has, and clause 9 and Annex B have the detail |
+| 7 | 0 | complete | A heading with no requirement of its own |
+| 7.1 | 5 | complete | |
+| 7.2 | 0 | not-concerned | It defines the data elements of one document type, the driving licence. The engines treat a data element as an identifier and a value. An application for the driving licence has to make the checks of this clause, such as those of the reader on the issuing country and jurisdiction, and the choice of an age attestation |
+| 7.3 | 0 | not-concerned | It addresses the issuer, who chooses the country code in the data and in the certificates. Annex B and clause 9.3.3 have what a reader checks in a certificate, and clause 7.2 what it checks in the data of the driving licence |
+| 8 | 0 | complete | A heading with no requirement of its own |
+| 8.1 | 16 | complete | CDDL, in RFC 8610, is the notation of the structures. An example shows the use of the tag 24 |
+| 8.2 | 0 | excluded | The scope excludes device engagement |
+| 8.3 | 0 | complete | A heading with no requirement of its own |
+| 8.3.1 | 4 | complete | |
+| 8.3.2 | 0 | complete | A heading with no requirement of its own |
+| 8.3.2.1 | 0 | complete | A heading with no requirement of its own |
+| 8.3.2.1.1 | 0 | complete | It introduces the two messages, and refers to the encryption of the session and to the transmission, which the scope excludes |
+| 8.3.2.1.2 | 0 | complete | A heading with no requirement of its own |
+| 8.3.2.1.2.1 | 0 | partial | Not analysed yet |
+| 8.3.2.1.2.2 | 22 | complete | The structures of `issuerAuth`, `deviceSignature` and `deviceMac`, and the use of `digestID` and `random`, are in clauses 9.1.2 and 9.1.3. HAIP 1.0, section 5.3.1, has one `DeviceResponse` for each mdoc returned |
+| 8.3.2.1.2.3 | 13 | complete | The three values of `status` that report an error give the Verifier the same two permissions, which have one row each |
+| 8.3.2.2 | 0 | excluded | The scope excludes server retrieval |
+| 8.3.3 | 0 | excluded | The scope excludes the transmission over NFC, Bluetooth Low Energy and Wi-Fi Aware, and server retrieval |
+| 9 | 0 | partial | Not analysed yet |
+| 9.1 | 0 | partial | Not analysed yet |
+| 9.1.1 | 0 | excluded | The scope excludes the proximity presentation, which this encryption protects. The flows of the project encrypt the response in their own way |
+| 9.1.2 | 0 | partial | Not analysed yet |
+| 9.1.2.1 | 0 | partial | Not analysed yet |
+| 9.1.2.2 | 0 | partial | Not analysed yet |
+| 9.1.2.3 | 0 | partial | Not analysed yet |
+| 9.1.2.4 | 0 | partial | Not analysed yet |
+| 9.1.2.5 | 0 | partial | Not analysed yet |
+| 9.1.3 | 0 | partial | Not analysed yet |
+| 9.1.3.1 | 0 | partial | Not analysed yet |
+| 9.1.3.2 | 0 | partial | Not analysed yet |
+| 9.1.3.3 | 0 | partial | Not analysed yet |
+| 9.1.3.4 | 0 | partial | Not analysed yet |
+| 9.1.3.5 | 0 | partial | Not analysed yet |
+| 9.1.3.6 | 0 | partial | Not analysed yet |
+| 9.1.4 | 0 | partial | Not analysed yet |
+| 9.1.4.1 | 0 | partial | Not analysed yet |
+| 9.1.4.2 | 0 | partial | Not analysed yet |
+| 9.1.4.3 | 0 | partial | Not analysed yet |
+| 9.1.4.4 | 0 | partial | Not analysed yet |
+| 9.1.5 | 0 | partial | Not analysed yet |
+| 9.1.5.1 | 0 | partial | Not analysed yet |
+| 9.1.5.2 | 0 | partial | Not analysed yet |
+| 9.2 | 0 | excluded | The scope excludes server retrieval |
+| 9.3 | 0 | partial | Not analysed yet |
+| 9.3.1 | 0 | partial | Not analysed yet |
+| 9.3.2 | 0 | partial | Not analysed yet |
+| 9.3.3 | 0 | partial | Not analysed yet |
+| A | 0 | excluded | Informative, so it gives no rows. The scope excludes its subject, the transmission over Bluetooth Low Energy. No passage concerns the engines |
+| B | 0 | partial | Not analysed yet |
+| B.1 | 0 | partial | Not analysed yet |
+| B.1.1 | 0 | partial | Not analysed yet |
+| B.1.2 | 0 | partial | Not analysed yet |
+| B.1.3 | 0 | partial | Not analysed yet |
+| B.1.4 | 0 | partial | Not analysed yet |
+| B.1.5 | 0 | partial | Not analysed yet |
+| B.1.6 | 0 | partial | Not analysed yet |
+| B.1.7 | 0 | partial | Not analysed yet |
+| B.1.8 | 0 | partial | Not analysed yet |
+| B.1.9 | 0 | partial | Not analysed yet |
+| B.2 | 0 | partial | Not analysed yet |
+| B.3 | 0 | partial | Not analysed yet |
+| B.3.1 | 0 | partial | Not analysed yet |
+| B.3.2 | 0 | partial | Not analysed yet |
+| C | 0 | not-concerned | Informative, so it gives no rows. It addresses the provider of a list of trusted issuers, and those who use the list. The application supplies the trusted issuers. The passages that concern the engines are on the use of a trust anchor: what it is for (C.1.1.4), and the document types and the purpose for which it is valid (C.1.7.1) |
+| D | 0 | not-concerned | Informative, so it gives no rows. It has examples, most of them on the driving licence, and no passage sets anything on the engines. These examples are candidate vectors for phase 2: D.4.1.1 (device request, for the flow `dc-api-iso`), D.4.1.2 (`DeviceResponse`), D.5.2 (authentication of the issuer's data), D.5.3 (authentication of the mdoc) and D.5.4 (authentication of the mdoc reader). The last three take inputs from D.3.2, D.3.3 and D.5.1, which are on device engagement and on the encryption of the session, and the session transcript is that of the proximity presentation |
+| E | 0 | not-concerned | Informative, so it gives no rows. It has recommendations on privacy and security. Those that concern the engines are, by subject: consent before the response (E.2.2, E.2.3, E.2.4.4, E.4, E.10, E.13.1, E.13.4, E.13.5 and E.13.6); the minimum of data (E.2.2, E.2.3, E.2.4.3, E.2.4.4, E.10 and E.11.2); the retention of data, which a device request can announce (E.2.2, E.2.3, E.2.4.4, E.4, E.7.2 and E.11.2); replay (E.2.3); ephemeral keys (E.2.3, E.8.3 and E.9); linkability (E.2.3, E.8.1, E.8.2, E.8.4, E.9 and E.16); and access to sensitive data for an authenticated reader only (E.2.3 and E.16). The consent before the response holds for the flow `dc-api-iso` too, and the rows on it, such as VP-15.1-01, are of OpenID4VP 1.0 only |
+| F | 0 | not-concerned | Informative, so it gives no rows. It lists registrations in the registries of IANA. The passage that concerns the engines is F.1, on the identifiers of the Brainpool curves in COSE. It leaves their values to the registry |
+
 ## Retired identifiers
 
 None.
