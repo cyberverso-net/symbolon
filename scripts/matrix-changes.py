@@ -15,7 +15,9 @@ whether a change is right is for the reader.
 
 An identifier that leaves the matrix enters the table of retired
 identifiers. The script names each identifier that was in use or retired
-in the first commit, and is neither in the second.
+in the first commit, and is neither in the second. A retired identifier
+is never used again, and the script names each one that a row of the
+second commit has.
 
 Exit status: 0 with the list, also when it is empty; 1 with the list
 when it names an identifier; 1 with no list when the files of a commit
@@ -191,6 +193,11 @@ def not_retired(before, after):
             if identifier not in after[0] and identifier not in after[1]]
 
 
+def used_again(before, after):
+    """The identifiers retired before that a row has after."""
+    return [identifier for identifier in before[1] if identifier in after[0]]
+
+
 def cell(value):
     """A value as the text of a cell, with nothing in it that ends the
     cell, that Markdown reads as markup, or that is not printable. Two
@@ -251,7 +258,11 @@ def main():
     for identifier in gone:
         print("matrix-changes: %s is neither in the matrix nor in the table of retired identifiers"
               % identifier, file=sys.stderr)
-    return 1 if gone else 0
+    again = used_again(*matrices)
+    for identifier in again:
+        print("matrix-changes: %s was retired and is in the matrix again" % identifier,
+              file=sys.stderr)
+    return 1 if gone or again else 0
 
 
 if __name__ == "__main__":

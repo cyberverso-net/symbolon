@@ -97,6 +97,22 @@ CASES = [
     ("a retired identifier that is used again", tree(ONE, retired=OLD.replace("9-01", "8.3-02")),
      BOTH, [("VP-8.3-02", "identifier", "retired: Split. Replaced by VP-9-02, VP-9-03",
              "not retired")]),
+    ("a retired identifier that is used again and stays in the table",
+     tree(ONE, retired=OLD.replace("9-01", "8.3-02")),
+     tree(ONE, TWO, retired=OLD.replace("9-01", "8.3-02")), []),
+    ("two retired identifiers that are used again",
+     tree(HAIP, retired=OLD.replace("9-01", "8.3-01") + OLD.replace("9-01", "8.3-02")),
+     tree(ONE, TWO, HAIP),
+     [("VP-8.3-01", "identifier", "retired: Split. Replaced by VP-9-02, VP-9-03",
+       "not retired"),
+      ("VP-8.3-02", "identifier", "retired: Split. Replaced by VP-9-02, VP-9-03",
+       "not retired")]),
+    ("an identifier that stays retired", tree(ONE, retired=OLD), tree(ONE, TWO, retired=OLD), []),
+    ("a retired identifier that is used again, and a row that is removed",
+     tree(ONE, retired=OLD.replace("9-01", "8.3-02")), tree(TWO),
+     [("VP-8.3-01", "row", "applicable", "removed"),
+      ("VP-8.3-02", "identifier", "retired: Split. Replaced by VP-9-02, VP-9-03",
+       "not retired")]),
     ("another reason for a retired identifier", tree(ONE, TWO, retired=OLD),
      tree(ONE, TWO, retired=OLD.replace("Split.", "Moved \\| merged.")),
      [("VP-9-01", "reason retired", "Split.", "Moved \\| merged.")]),
@@ -226,6 +242,15 @@ GONE = {
     "a row and an entry": ["VP-8.3-02"],
     "a retirement that is removed": ["VP-9-01"],
     "one retirement of two": ["VP-8.3-01"],
+    "a retired identifier that is used again, and a row that is removed": ["VP-8.3-01"],
+}
+
+#  The retired identifiers that a row has again: the same.
+AGAIN = {
+    "a retired identifier that is used again": ["VP-8.3-02"],
+    "a retired identifier that is used again and stays in the table": ["VP-8.3-02"],
+    "two retired identifiers that are used again": ["VP-8.3-01", "VP-8.3-02"],
+    "a retired identifier that is used again, and a row that is removed": ["VP-8.3-02"],
 }
 
 #  Files that cannot be compared: the script fails and gives no list.
@@ -335,6 +360,8 @@ def main():
                 rows += TEXT_HEAD + ["| %s |" % " | ".join(line) for line in texts]
             gone = ["matrix-changes: %s is neither in the matrix nor in the table of retired "
                     "identifiers" % identifier for identifier in GONE.get(name, [])]
+            gone += ["matrix-changes: %s was retired and is in the matrix again" % identifier
+                     for identifier in AGAIN.get(name, [])]
             #  An empty line sets each table apart from its heading.
             apart = all(not lines[number - 1] for number, line in enumerate(lines)
                         if line in (HEAD[0], COVERAGE_HEAD[0], TEXT_HEAD[0]))
