@@ -60,7 +60,7 @@ A statement that concerns two of the three flows of a source names both in the o
 
 The level comes from the words of the source.
 
-| Level | [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html), section 1.3, and [HAIP 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0-final.html), section 1.3 | ISO texts, by [ISO/IEC Directives, Part 2:2021](https://www.iso.org/sites/directives/current/part2/index.xhtml), 7.2 to 7.4 |
+| Level | [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html), section 1.3, and [HAIP 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0-final.html), section 1.3 | ISO texts, by [ISO/IEC Directives, Part 2:2021](https://www.iso.org/sites/directives/current/part2/index.xhtml), 7.2 to 7.4 |
 | --- | --- | --- |
 | `must` | MUST, SHALL, REQUIRED | shall |
 | `must-not` | MUST NOT, SHALL NOT | shall not |
