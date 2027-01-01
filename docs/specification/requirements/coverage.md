@@ -237,15 +237,15 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 8.3.2.1.2.3 | 13 | complete | The three values of `status` that report an error give the Verifier the same two permissions, which have one row each |
 | 8.3.2.2 | 0 | excluded | The scope excludes server retrieval |
 | 8.3.3 | 0 | excluded | The scope excludes the transmission over NFC, Bluetooth Low Energy and Wi-Fi Aware, and server retrieval |
-| 9 | 0 | partial | Not analysed yet |
-| 9.1 | 0 | partial | Not analysed yet |
+| 9 | 0 | complete | A heading with no text of its own |
+| 9.1 | 0 | complete | A heading with no text of its own |
 | 9.1.1 | 0 | excluded | The scope excludes the proximity presentation, which this encryption protects. The flows of the project encrypt the response in their own way |
-| 9.1.2 | 0 | partial | Not analysed yet |
-| 9.1.2.1 | 0 | partial | Not analysed yet |
-| 9.1.2.2 | 0 | partial | Not analysed yet |
-| 9.1.2.3 | 0 | partial | Not analysed yet |
-| 9.1.2.4 | 0 | partial | Not analysed yet |
-| 9.1.2.5 | 0 | partial | Not analysed yet |
+| 9.1.2 | 0 | complete | A heading with no text of its own |
+| 9.1.2.1 | 0 | complete | The purpose of the mechanism. ISO5-6.3.3-02 is the row that requires it |
+| 9.1.2.2 | 0 | complete | The mechanism serves every mdoc that the engines process |
+| 9.1.2.3 | 3 | complete | The first two rows are on what the issuer does and the Verifier depends on |
+| 9.1.2.4 | 48 | complete | The rows on the content of the mobile security object and of the headers are on data that the issuer makes and the engines read. ADR-0008 has the texts on COSE: RFC 8152, and RFC 9360 for `x5chain`. The clause sets aside the recommendation of RFC 8152 on deterministic signatures with ECDSA, which the Verifier cannot see. ADR-0009 leaves to the list of supported options which curves the engines support beyond P-256, P-384 and P-521, so a departure from ISO5-9.1.2.4-44 is possible |
+| 9.1.2.5 | 10 | complete | HAIP 1.0, section 8, requires the support of SHA-256 |
 | 9.1.3 | 0 | partial | Not analysed yet |
 | 9.1.3.1 | 0 | partial | Not analysed yet |
 | 9.1.3.2 | 0 | partial | Not analysed yet |
@@ -262,26 +262,26 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 9.1.5.1 | 0 | partial | Not analysed yet |
 | 9.1.5.2 | 0 | partial | Not analysed yet |
 | 9.2 | 0 | excluded | The scope excludes server retrieval |
-| 9.3 | 0 | partial | Not analysed yet |
-| 9.3.1 | 0 | partial | Not analysed yet |
-| 9.3.2 | 0 | partial | Not analysed yet |
-| 9.3.3 | 0 | partial | Not analysed yet |
+| 9.3 | 0 | complete | A heading with no text of its own |
+| 9.3.1 | 8 | complete | The two checks against the current time are on the mobile security object. The path validation of clause 9.3.3 compares the same time with the validity of the certificates. Row I4 of the trusted base register holds the time as an input |
+| 9.3.2 | 0 | excluded | The clause serves only the JWS of server retrieval, which the scope excludes |
+| 9.3.3 | 9 | complete | The rows that hold for whoever validates a certificate have the role `both` and the flow `all`, as ISO5-6.3.3-10 has. Under this standard the Holder validates certificates to authenticate the reader, in the flow `dc-api-iso`. In the flows of OpenID4VP, VP-5.9.3-35 has it validate the chain of the Verifier. [OP-39](../open-points.md#op-39-how-the-verifier-learns-that-a-certificate-of-the-issuer-is-revoked) asks who verifies the information on revocation. The issuers, which the clause addresses too, are outside the engines. The clause sets no method for the management of keys, and refers to Annex C for an example of how to distribute the root certificates |
 | A | 0 | excluded | Informative, so it gives no rows. The scope excludes its subject, the transmission over Bluetooth Low Energy. No passage concerns the engines |
-| B | 0 | partial | Not analysed yet |
-| B.1 | 0 | partial | Not analysed yet |
-| B.1.1 | 0 | partial | Not analysed yet |
-| B.1.2 | 0 | partial | Not analysed yet |
-| B.1.3 | 0 | partial | Not analysed yet |
-| B.1.4 | 0 | partial | Not analysed yet |
-| B.1.5 | 0 | partial | Not analysed yet |
-| B.1.6 | 0 | partial | Not analysed yet |
+| B | 0 | complete | A heading with no text of its own |
+| B.1 | 0 | complete | A heading with no text of its own |
+| B.1.1 | 22 | complete | The clause has other object identifiers for the extended key usage. Those for a JWS, for a reader and for a TLS client belong to the profiles of clauses B.1.5, B.1.7 and B.1.8. The profiles of a root and of a link certificate, clauses B.1.2 and B.1.3, do not use theirs. The rules on the root of an issuer, and on every certificate under it, have the role `both`, because the root can issue the certificate of a reader too, which the Holder validates. Those on the certificate of the signer have the role `verifier` |
+| B.1.2 | 35 | complete | A component that the table marks as mandatory has the level `must`, and one that it marks as optional has `may`, because clause B.1.1 requires the profile. An engine takes the root certificate from the application as a trust anchor. The role is `both`, as the entry of clause B.1.1 says |
+| B.1.3 | 0 | not-concerned | The validation of clause 9.3.3 starts from the root certificates that the application supplies. A link certificate lets its reader trust a new root through the old one, and the choice of the trust anchors is the trust policy of the application. Its profile has a path length of zero, like that of a root. [OP-40](../open-points.md#op-40-what-the-verifier-does-with-the-other-certificates-of-x5chain) asks what the Verifier does with one in `x5chain`. If the Verifier builds a path through it, this clause gets its rows |
+| B.1.4 | 34 | complete | The levels follow the table as in clause B.1.2. One sentence on the parameters of the public key has the word "must", which sets no requirement in an ISO text, and ISO5-B.1.4-21 has no level. The line on the algorithm of the public key uses the same word for the object identifiers, and ISO5-B.1.4-20 has the level `must` because the table marks the component as mandatory. HAIP 1.0, section 5, supports the query by authority key identifier, which VP-6.1.1.1-01 describes |
+| B.1.5 | 0 | excluded | The scope excludes server retrieval, which this certificate serves |
+| B.1.6 | 0 | excluded | The scope excludes server retrieval, which this certificate serves |
 | B.1.7 | 0 | partial | Not analysed yet |
-| B.1.8 | 0 | partial | Not analysed yet |
-| B.1.9 | 0 | partial | Not analysed yet |
-| B.2 | 0 | partial | Not analysed yet |
-| B.3 | 0 | partial | Not analysed yet |
-| B.3.1 | 0 | partial | Not analysed yet |
-| B.3.2 | 0 | partial | Not analysed yet |
+| B.1.8 | 0 | excluded | The scope excludes server retrieval, which this certificate serves |
+| B.1.9 | 0 | not-concerned | It addresses the issuer that answers on revocation with OCSP, which is an option. Clause 9.3.3 asks for access to information on revocation and names no method. [OP-39](../open-points.md#op-39-how-the-verifier-learns-that-a-certificate-of-the-issuer-is-revoked) asks whether the engine verifies an answer of OCSP. If it does, this clause gets its rows. The list of clause B.2 has rows already, because the profiles of the root and of the signer require each to name one (ISO5-B.1.2-32, ISO5-B.1.4-31) |
+| B.2 | 21 | complete | The levels follow the table as in clause B.1.2. The rows on the content of the list have the role `both`, because a list of this authority has the certificates of readers too, when the root issues them. They hold for an engine that verifies the list, which OP-39 asks |
+| B.3 | 0 | complete | A heading with no text of its own |
+| B.3.1 | 4 | complete | The clause calls itself an example, so its steps have no level. The rows are on the steps that clause 9.3.3 does not state. The role is `both`, because the example is on any certificate at the end of a path that the root of an issuer signed |
+| B.3.2 | 5 | complete | The clause calls itself an example, so its steps have no level. The role is `both`, as in clause B.3.1 |
 | C | 0 | not-concerned | Informative, so it gives no rows. It addresses the provider of a list of trusted issuers, and those who use the list. The application supplies the trusted issuers. The passages that concern the engines are on the use of a trust anchor: what it is for (C.1.1.4), and the document types and the purpose for which it is valid (C.1.7.1) |
 | D | 0 | not-concerned | Informative, so it gives no rows. It has examples, most of them on the driving licence, and no passage sets anything on the engines. These examples are candidate vectors for phase 2: D.4.1.1 (device request, for the flow `dc-api-iso`), D.4.1.2 (`DeviceResponse`), D.5.2 (authentication of the issuer's data), D.5.3 (authentication of the mdoc) and D.5.4 (authentication of the mdoc reader). The last three take inputs from D.3.2, D.3.3 and D.5.1, which are on device engagement and on the encryption of the session, and the session transcript is that of the proximity presentation |
 | E | 0 | not-concerned | Informative, so it gives no rows. It has recommendations on privacy and security. Those that concern the engines are, by subject: consent before the response (E.2.2, E.2.3, E.2.4.4, E.4, E.10, E.13.1, E.13.4, E.13.5 and E.13.6); the minimum of data (E.2.2, E.2.3, E.2.4.3, E.2.4.4, E.10 and E.11.2); the retention of data, which a device request can announce (E.2.2, E.2.3, E.2.4.4, E.4, E.7.2 and E.11.2); replay (E.2.3); ephemeral keys (E.2.3, E.8.3 and E.9); linkability (E.2.3, E.8.1, E.8.2, E.8.4, E.9 and E.16); and access to sensitive data for an authenticated reader only (E.2.3 and E.16). The consent before the response holds for the flow `dc-api-iso` too, and the rows on it, such as VP-15.1-01, are of OpenID4VP 1.0 only |
