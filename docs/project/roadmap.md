@@ -72,9 +72,9 @@ Deliverables:
 
 Exit criteria:
 
-- Goal G5 is met.
+- Goal G5 is met, or met in part as the trust model says.
 - Goal G2 is met.
-- No divergence is open without a record, and a divergence of substance that is open suspends the result of the role, the flow and the protocol it concerns. A divergence of substance is one that makes a test fail or a presentation not complete, or that changes what an engine accepts or discloses.
+- No divergence is open without a record, and a divergence of substance that is open suspends the result of the role, the flow and the protocol it concerns. While it is open, the project states no result for that role, flow and protocol. A divergence of substance is one that makes a test fail or a presentation not complete, or that changes what an engine accepts or discloses.
 
 ## Phase 4: Zero-knowledge presentation
 
