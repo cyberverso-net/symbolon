@@ -2,7 +2,14 @@
 #  line is a class and a pattern of paths from the root of the repository.
 #  In a pattern, * stands for any text, slashes included.
 
+#  Git reads .gitattributes and .gitignore in every directory, and
+#  .gitmodules in the root only.
 Workflows and configuration of the repository: .github/*
+Workflows and configuration of the repository: .gitattributes
+Workflows and configuration of the repository: */.gitattributes
+Workflows and configuration of the repository: .gitignore
+Workflows and configuration of the repository: */.gitignore
+Workflows and configuration of the repository: .gitmodules
 
 Checks: scripts/*
 

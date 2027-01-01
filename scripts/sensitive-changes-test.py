@@ -31,6 +31,11 @@ GOVERNANCE = "Decisions and governance"
 FILES = [
     (REPOSITORY, ".github/workflows/lint.yml"),
     (REPOSITORY, ".github/CODEOWNERS"),
+    (REPOSITORY, ".gitattributes"),
+    (REPOSITORY, "src/more/.gitattributes"),
+    (REPOSITORY, ".gitignore"),
+    (REPOSITORY, "src/.gitignore"),
+    (REPOSITORY, ".gitmodules"),
     ("Checks", "scripts/check.sh"),
     ("Checks", "scripts/more/deep.txt"),
     (BUILD, "alire.toml"),
@@ -58,7 +63,8 @@ FILES = [
 #  Files of no class, some with a name close to one that is.
 OTHERS = ["src/symbolon.ads", "README.md", "docs/design/architecture.md", "docs/SECURITY.md",
           "docs/development/style-guide.md", "docs/scripts/x.md", "scripts.md", "src/gpr",
-          "src/alire.toml.md", "github/x.yml", "changelog.d/1.md", "src/tests/x.ads"]
+          "src/alire.toml.md", "github/x.yml", "changelog.d/1.md", "src/tests/x.ads",
+          "src/x.gitattributes", "src/.gitmodules"]
 
 #  Git reads this file from the working tree, not from a commit.
 MODULES = '[submodule "s"]\n\tpath = tests/s\n\turl = https://example.org\n\tignore = all\n'
