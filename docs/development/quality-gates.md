@@ -64,7 +64,7 @@ A change can be small in a diff and large in effect: a step taken out of a workf
 
 | Class | Files |
 | --- | --- |
-| Workflows and configuration of the repository | Everything under `.github/` |
+| Workflows and configuration of the repository | Everything under `.github/`, every `.gitattributes` and `.gitignore`, and `.gitmodules` |
 | Checks | Everything under `scripts/` |
 | Build and proof | The manifest and the lock file of Alire, every project file, every file of configuration pragmas (`.adc`) or of configuration of gprbuild (`.cgpr`), `config/` and `alire/` |
 | Tests and vectors | Everything under `tests/` |
