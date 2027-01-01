@@ -30,12 +30,12 @@ Section numbers without a source are of OpenID4VP 1.0.
 
 ## OP-04: how far the Holder validates the parameters of a request
 
-- **Texts:** sections 5 to 5.3, 5.10.1, 6 to 7.2.1, 8.3 and 8.5, and Appendix A.2. RFC 6749, sections 4.1.1 and 4.1.2.1. RFC 9101, section 6.3.
-- **Rows:** VP-5-01, VP-5.10.1-04, VP-5.10.1-11 and those in the table below.
+- **Texts:** sections 2, 5 to 5.3, 5.10.1, 6 to 7.2.1, 8.3 and 8.5, and Appendix A.2. RFC 6749, sections 4.1.1 and 4.1.2.1. RFC 9101, section 6.3.
+- **Rows:** VP-5-01, VP-5.10.1-04, VP-5.10.1-11, VP-A.2-01 and those in the table below.
 - **Kind:** question.
 - **Answers:** The Holder checks that the required parameters are present and valid.
   - In the flow with redirects, RFC 6749, section 4.1.1, says so, and RFC 9101, section 6.3, says it for a Request Object.
-  - On the Digital Credentials API, it follows from Appendix A.2, which refers to section 5, which follows RFC 6749. This holds for an unsigned request too. RFC 9101, section 6.3, concerns the signed ones. The analysis of Appendix A, in #14, is to confirm this reading.
+  - On the Digital Credentials API, it follows from Appendix A.2, which refers to section 5, which follows RFC 6749. This holds for an unsigned request too. RFC 9101, section 6.3, concerns the signed ones.
   - For a `response_mode` that is absent, see [OP-01](#op-01-whether-a-request-can-leave-response_mode-out).
   - RFC 9101, section 6.3, requires an error when the validation fails. [OP-06](#op-06-whether-the-holder-answers-when-it-stops-a-request) asks whether the Holder sends one.
 - **Question:** Does this check extend to the optional parameters and to the values inside a parameter?
@@ -53,23 +53,24 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 | `request_uri_method` | It is present without `request_uri` | VP-5.1-21 |
 | `transaction_data` | It is an empty array, or an element is not the base64url encoding of a JSON object. For an object that does not conform to its type, section 8.5 gives the error `invalid_transaction_data` | VP-5.1-23, VP-5.1-24, VP-8.5-14 to VP-8.5-20 |
 | `verifier_info` | It is an empty array, one of its objects lacks `format` or `data` or has one of the wrong type, or `credential_ids` is empty or names no Credential Query | VP-5.1-30, VP-5.1-32, VP-5.1-34, VP-5.1-37, VP-5.1-38 |
+| `expected_origins` | In a signed request, it is an empty array, or an element is not a string or does not have the form of an Origin | VP-2-02, VP-A.2-12, VP-A.2-13 |
 | `state` | It is present where it is optional, and has a character outside the set allowed | VP-5.2-12, VP-5.2-13 |
 
 ## OP-05: which value of `aud` the Holder accepts
 
 - **Texts:** sections 5 and 5.8, and Appendix A.3.2.1. RFC 9101, section 4. RFC 7519, section 4.1.3.
-- **Rows:** VP-5-07, VP-5.8-01 and VP-5.8-02.
+- **Rows:** VP-5-07, VP-5.8-01, VP-5.8-02 and VP-A.3.2.1-01.
 - **Kind:** ambiguity.
 - **Question:** By RFC 7519, the Holder rejects a Request Object whose `aud` is present and does not identify it. Which value identifies it? With Dynamic Discovery, `aud` equals "the `iss` (issuer) claim value". Whose claim is it? RFC 9101 recommends the issuer identifier of the authorization server, which here is the Holder. The claim `iss` of the Request Object names the Verifier instead, and section 5 tells the Holder to ignore it. What does the Holder do when `aud` is absent? Which of the two values applies to a signed request on the Digital Credentials API, whose example in Appendix A.3.2.1 has no `aud`?
 - **State:** open.
 
 ## OP-06: whether the Holder answers when it stops a request
 
-- **Texts:** sections 5, 5.10.1, 5.10.2, 8.2, 8.5, 14.3.1, 15.1, 15.4.1, 15.8.2 and 15.9.2, and Appendix A.4. RFC 9101, sections 6.1 to 6.3 and 7. RFC 6749, section 4.1.2.1.
-- **Rows:** VP-5-05, VP-5.10.1-04, VP-5.10.1-06, VP-5.10.1-10, VP-5.10.2-01, VP-8.2-07, VP-8.5-05, VP-8.5-06, VP-8.5-13, VP-14.3.1-01, VP-14.3.1-03, VP-15.1-01, VP-15.4.1-03, VP-15.8.2-02, VP-15.9.2-02, VP-15.9.2-03 and VP-15.9.2-04.
+- **Texts:** sections 5, 5.1, 5.10.1, 5.10.2, 8.2, 8.5, 14.3.1, 15.1, 15.4.1, 15.8.2 and 15.9.2, and Appendices A.2 and A.4. RFC 9101, sections 6.1 to 6.3 and 7. RFC 6749, section 4.1.2.1.
+- **Rows:** VP-5-05, VP-5.1-24, VP-5.10.1-04, VP-5.10.1-06, VP-5.10.1-10, VP-5.10.2-01, VP-8.2-07, VP-8.5-05, VP-8.5-06, VP-8.5-13, VP-14.3.1-01, VP-14.3.1-03, VP-15.1-01, VP-15.4.1-03, VP-15.8.2-02, VP-15.9.2-02, VP-15.9.2-03, VP-15.9.2-04, VP-A.2-14 and VP-A.4-01.
 - **Kind:** ambiguity.
-- **Answers:** Section 15.1 recommends the consent of the user before the Holder returns any error, in every flow. Section 15.4.1 recommends an interaction of the user before any response to a request with `values`. With redirects, section 14.3.1 has the Holder ensure that the data of a response cannot leak through the Response URI. It lets the Holder trust that address on the ground of the prefix, the authentication of the Verifier and the integrity of the request. This speaks against an answer to the address of a request that is not authenticated. On the Digital Credentials API, the Holder returns a response or the flow is cancelled, by Appendix A.4. By section 15.9.2, it can cancel the flow instead of returning an error, and it should not return one without an interaction of the user, or before the consent of the user when the request matches values or chooses issuers. The analysis of Appendix A, in #14, is to confirm how this fits with the statements that require a particular error, such as VP-5.1-24.
-- **Question:** With redirects, OpenID4VP 1.0 has the Holder stop when `typ` is wrong, when `wallet_nonce` or `client_id` does not match, when the Request URI answers with an error, or, by section 15.8.2, when a trust framework ties Request URIs to Client Identifiers and the link cannot be established. Section 5.10.1 also requires the processing of RFC 9101, which requires an error to the client when the decryption, the signature, the Client Identifier or the validation of the request fails. RFC 9101 defines `invalid_request_object` and, for a `request_uri` that returns an error, `invalid_request_uri`. Does the Holder end without an answer, or return an error? When an error is required and the user does not consent to it, which of the two prevails? To which address, when the request that holds the address has not been authenticated? By RFC 6749, for a redirection address or a `client_id` that is absent or not valid, the server should tell the user, and must not redirect automatically to the address that is not valid. Section 8.5 gives an error to a request whose Client Identifier breaks the rules of its prefix, and one to a `request_uri_method` that is not valid. In the second case the Holder has not yet fetched the Request Object, and may have no address for the answer.
+- **Answers:** Section 15.1 recommends the consent of the user before the Holder returns any error, in every flow. Section 15.4.1 recommends an interaction of the user before any response to a request with `values`. With redirects, section 14.3.1 has the Holder ensure that the data of a response cannot leak through the Response URI. It lets the Holder trust that address on the ground of the prefix, the authentication of the Verifier and the integrity of the request. This speaks against an answer to the address of a request that is not authenticated. On the Digital Credentials API, the Holder returns a response or the flow is cancelled, by Appendix A.4. By section 15.9.2, it can cancel the flow instead of returning an error, and it should not return one without an interaction of the user, or before the consent of the user when the request matches values or chooses issuers.
+- **Question:** With redirects, OpenID4VP 1.0 has the Holder stop when `typ` is wrong, when `wallet_nonce` or `client_id` does not match, when the Request URI answers with an error, or, by section 15.8.2, when a trust framework ties Request URIs to Client Identifiers and the link cannot be established. Section 5.10.1 also requires the processing of RFC 9101, which requires an error to the client when the decryption, the signature, the Client Identifier or the validation of the request fails. RFC 9101 defines `invalid_request_object` and, for a `request_uri` that returns an error, `invalid_request_uri`. Does the Holder end without an answer, or return an error? When an error is required and the user does not consent to it, which of the two prevails? To which address, when the request that holds the address has not been authenticated? By RFC 6749, for a redirection address or a `client_id` that is absent or not valid, the server should tell the user, and must not redirect automatically to the address that is not valid. Section 8.5 gives an error to a request whose Client Identifier breaks the rules of its prefix, and one to a `request_uri_method` that is not valid. In the second case the Holder has not yet fetched the Request Object, and may have no address for the answer. On the Digital Credentials API, some statements require an error, such as Appendix A.2 when the Origin is not in `expected_origins` (VP-A.2-14) and section 5.1 for `transaction_data` (VP-5.1-24). Can the Holder cancel the flow in these cases too, by section 15.9.2?
 - **State:** open.
 
 ## OP-07: an object of `verifier_info` that fails its validation
@@ -91,7 +92,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-09: whether the Holder can accept a signed request on the Digital Credentials API without validating it
 
 - **Texts:** sections 5 and 5.9.3, and Appendices A.2 and A.3.2. HAIP 1.0, sections 5 and 5.2. RFC 9101, section 6.2.
-- **Rows:** VP-5.9.3-01, VP-5.9.3-32, VP-5.9.3-34, VP-5.9.3-35 and VP-5.9.3-37.
+- **Rows:** VP-5.9.3-01, VP-5.9.3-32, VP-5.9.3-34, VP-5.9.3-35, VP-5.9.3-37, VP-A.2-07 and VP-A.3.2-02.
 - **Kind:** conflict.
 - **Question:** On the Digital Credentials API, section 5.9.3 lets the Holder decide whether it validates the signature by the rules of the prefix, and says that a profile can bear on the decision. RFC 9101, section 6.2, requires the validation of the signature of every signed Request Object. It reaches this API through Appendix A.2, which refers to section 5, which takes the Request Object from RFC 9101. Appendix A.2 also has the Holder use `client_id` to authenticate the Verifier through the signature, or to retrieve its metadata. HAIP 1.0, section 5, requires the Holder to accept the prefix `x509_hash` for signed requests. Its section 5.2 requires support for signed requests, and notes that the Holder can validate them. Is the validation required, or does the choice remain? If it remains, how does the Holder treat the `client_id` and the metadata of a request that it has not validated?
 - **State:** open.
@@ -163,10 +164,10 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 
 ## OP-18: whether and how the Holder encrypts an error response
 
-- **Texts:** sections 5.6, 8.2, 8.3, 8.3.1 and 8.5, and Appendix A.4. HAIP 1.0, sections 5 to 5.2. RFC 6749, section 4.1.2.1.
-- **Rows:** VP-5.6-05, VP-8.3.1-01, VP-8.3.1-04 and VP-8.5-01.
+- **Texts:** sections 5.6, 8.2, 8.3, 8.3.1 and 8.5, and Appendices A.2 and A.4. HAIP 1.0, sections 5 to 5.2. RFC 6749, section 4.1.2.1.
+- **Rows:** VP-5.6-05, VP-8.3.1-01, VP-8.3.1-04, VP-8.5-01, VP-A.2-11 and VP-A.4-03.
 - **Kind:** question.
-- **Answers:** On the Digital Credentials API, by Appendix A.4, an error is an object whose only property is `error`, so it is not encrypted. HAIP 1.0, section 5, requires the encryption of the response in general. The analysis of Appendix A, in #14, is to confirm this reading.
+- **Answers:** On the Digital Credentials API, by Appendix A.4, an error is an object whose only property is `error`, so it is not encrypted. Appendix A.2 has the encrypted response in the parameter `response`, which that object cannot hold. HAIP 1.0, section 5, requires the encryption of the response in general, and does not name errors.
 - **Question:** With redirects and `direct_post.jwt`, a Holder that cannot encrypt may send an error without encryption. Section 5.6 recommends, and does not require, the Response Mode of the request for an error too. Does the requirement of HAIP 1.0 to encrypt the response cover an error, so that a Holder that can encrypt one has to? Which error code does a Holder send when it cannot encrypt?
 - **State:** open.
 
@@ -230,4 +231,31 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Rows:** VP-6.2-02, VP-6.4.1-05, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.2-03, VP-6.4.2-04, VP-6.4.3-01, VP-15.4.1-01 and VP-15.4.1-02.
 - **Kind:** ambiguity.
 - **Question:** Section 15.4.1 requires precautions so that the processing of `values` does not leak the value of a claim. Section 6.4.1 has the Holder treat a claim that does not match as one that the credential does not have. It recommends that the Holder return the first combination of `claim_sets` that it can satisfy, and lets it deviate for a reason. When the first combination asks for a claim with `values` and the second leaves that claim out, a response with the second can let the Verifier infer that the value did not match, or that the claim is missing. The inference holds when the Holder is known to return the first combination that it can satisfy. Section 6.2 gives no order of preference to the options of `credential_sets`, so there the Verifier can infer it only when it knows how the Holder or the user chooses. Is the consent of the user to the second response a sufficient precaution, or does the Holder return nothing in this case?
+- **State:** open.
+
+## OP-26: how the Holder validates a multi-signed request
+
+- **Texts:** section 5 and Appendix A.3.2.2. HAIP 1.0, section 5.2. RFC 7515, sections 5.2 and 7.2.1. RFC 9101, section 6.2.
+- **Rows:** VP-5-04, VP-5-05, VP-A.3.2.2-01, VP-A.3.2.2-02, VP-A.3.2.2-03 and VP-A.3.2.2-04.
+- **Kind:** question.
+- **Answers:** By RFC 7515, section 5.2, at least one signature has to be valid, and the application of the JWS decides which ones have to be. The validation tells it which ones are and which are not. By section 7.2.1, a name cannot be both in the protected header and in the unprotected header of one signature, so a `client_id` in both makes that signature not valid. RFC 9101, section 6.2, requires the validation of the signature of a signed Request Object, and has one signature in view.
+- **Question:** Each signature of a multi-signed request is for one Client Identifier, and the Holder may support the trust framework of one only. Is one valid signature enough, or does another that is not valid make the Holder reject the request? What does the Holder do when `client_id` or `verifier_info` is in `payload` or in a header that is not protected, or when two signatures have the same `client_id`? Section 5 requires `typ` in the header of every Request Object, and the example of a protected header in Appendix A.3.2.2 has none. Does every protected header need it?
+- **State:** open.
+
+## OP-27: what the Holder does when the exchange protocol and the request do not agree
+
+- **Texts:** Appendices A.1, A.2, A.3.2.1 and A.3.2.2.
+- **Rows:** VP-A.1-01 to VP-A.1-06, VP-A.2-05, VP-A.2-16 and VP-A.3.2.1-01.
+- **Kind:** question.
+- **Answers:** By Appendix A.1, the exchange protocol spares the Holder from deducing the version and the parameters from the request. This supports a Holder that follows the declared kind, and does not say what it does when the request differs.
+- **Question:** The exchange protocol says whether a request is unsigned, signed or multi-signed, and the rules for `client_id` and `expected_origins` depend on it. What does the Holder do when the request has another form, such as the parameter `request` in a request that the protocol calls unsigned, or when the version or the kind is not one that it knows? If it took such a request as unsigned, it would ignore `expected_origins`, and the check against replay would not take place.
+- **State:** open.
+
+## OP-28: what the Holder does with a request for a response without encryption
+
+- **Texts:** sections 5.6, 8.2, 8.5 and 15.9.2, and Appendix A.2. HAIP 1.0, sections 5 to 5.2.
+- **Rows:** VP-5.2-08, VP-5.6-05, VP-8.2-01, VP-15.9.2-03, VP-A.2-08, VP-A.2-09 and VP-A.2-10.
+- **Kind:** question.
+- **Answers:** If the Holder returns an error, section 5.6 recommends the Response Mode of the request for it. On the Digital Credentials API, section 15.9.2 lets the Holder cancel the flow instead.
+- **Question:** HAIP 1.0 requires `direct_post.jwt` with redirects and `dc_api.jwt` on the Digital Credentials API. A Verifier that does not follow the profile can ask for `direct_post` or `dc_api`. The engines return no presentation without encryption. Does the Holder return an error, and with which code, or does it end without an answer?
 - **State:** open.

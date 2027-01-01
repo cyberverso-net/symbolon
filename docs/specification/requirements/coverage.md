@@ -90,7 +90,7 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 14.7 | 0 | complete | It says that a complete and correct implementation matters, and names the conformance tests of the OpenID Foundation, without a level |
 | 14.8 | 1 | complete | |
 | 14.9 | 2 | complete | |
-| 15 | 0 | complete | An introduction to its subsections. For the Digital Credentials API, Appendix A.6 names sections 15.4 and 15.10, Appendix A.5 names section 15.4.1, and Appendix A.4 refers to section 15.9.2. The rows of the others keep the flow `all` where their text is not limited to a flow. The analysis of Appendix A, in #14, is to confirm it |
+| 15 | 0 | complete | An introduction to its subsections. For the Digital Credentials API, Appendix A.6 names sections 15.4 and 15.10, Appendix A.5 names section 15.4.1, and Appendix A.4 refers to section 15.9.2. The rows of the others keep the flow `all` where their text is not limited to a flow. Appendix A.6 does not say that its list is complete, and leaves out section 15.9.2, which concerns that API only |
 | 15.1 | 2 | complete | |
 | 15.2 | 1 | complete | |
 | 15.3 | 2 | complete | |
@@ -109,17 +109,17 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 15.10 | 2 | complete | |
 | 16 | 0 | not-concerned | A list of references, with no requirement on the two roles |
 | 17 | 0 | not-concerned | A list of references, with no requirement on the two roles |
-| A | 0 | partial | Not analysed yet |
-| A.1 | 0 | partial | Not analysed yet |
-| A.2 | 0 | partial | Not analysed yet |
-| A.3 | 0 | partial | Not analysed yet |
-| A.3.1 | 0 | partial | Not analysed yet |
-| A.3.2 | 0 | partial | Not analysed yet |
-| A.3.2.1 | 0 | partial | Not analysed yet |
-| A.3.2.2 | 0 | partial | Not analysed yet |
-| A.4 | 0 | partial | Not analysed yet |
-| A.5 | 0 | partial | Not analysed yet |
-| A.6 | 0 | partial | Not analysed yet |
+| A | 2 | complete | An introduction. The W3C Digital Credentials API, in the versions of ADR-0008, gives the interface of the platform, which is outside the engines |
+| A.1 | 6 | complete | |
+| A.2 | 19 | complete | The transport of the request and of the Origin belongs to the platform. VP-A-02 has the Origin as an input. The parameters of the flow with redirects have no row each: VP-A.2-02 has those supported, and VP-A.2-18 what the Holder does with the others. The example is not complete: it is a candidate vector for phase 2 only once completed |
+| A.3 | 0 | complete | An introduction to its subsections. HAIP 1.0, section 5.2, says which of the three forms each role supports |
+| A.3.1 | 1 | complete | The section calls `request` the member of the API that takes the parameters. The three dated drafts of the W3C text that ADR-0008 names call it `data`. The application fills it |
+| A.3.2 | 6 | complete | |
+| A.3.2.1 | 2 | complete | The examples are not complete: they are candidate vectors for phase 2 only once completed. The Request Object has no `aud`: see [OP-05](../open-points.md#op-05-which-value-of-aud-the-holder-accepts) |
+| A.3.2.2 | 4 | complete | The examples are not complete: they are candidate vectors for phase 2 only once completed. The decoded protected header has no `typ`: see [OP-26](../open-points.md#op-26-how-the-holder-validates-a-multi-signed-request) |
+| A.4 | 6 | complete | The API takes a protocol error as a fulfilled request, and not as a failure of the call. The application tells the platform. Section 15.9.2 has the rows on the disclosure of an error |
+| A.5 | 1 | complete | A list of the considerations of section 14 that apply, and of section 15.4.1. Their rows are in those sections, with the flow `all`. The row is on the one change that the list makes. VP-14.8-01 has the limit to signed requests |
+| A.6 | 0 | complete | A list with sections 15.4 and 15.10, whose rows have the flow `all` |
 | B | 0 | partial | Not analysed yet |
 | B.1 | 0 | partial | Not analysed yet |
 | B.1.1 | 0 | partial | Not analysed yet |
