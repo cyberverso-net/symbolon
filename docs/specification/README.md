@@ -135,6 +135,8 @@ The step `matrix` of the check command compares the two. It fails when a section
 
 An `excluded` or `not-concerned` entry has 0 rows and covers its subsections. Its note gives the reason, as the column `reason` does for a row. Every other numbered subsection has its own entry, and its rows are not counted in the section that contains it.
 
+An annex that its source marks as informative gives no rows. Its coverage entry says so, and names, by clause, the passages that concern the engines. They are sources for the properties that phase 1 fixes. The entry is `excluded` when the scope excludes the subject of the annex. Otherwise it is `not-concerned`, which here says only that the annex sets no requirement on the engines.
+
 At the gate of a phase, `python3 -I scripts/check-matrix.py --gate` also fails on every entry that is `partial`, on every row that is provisional, and on every source of the table of [files](#files) that has no matrix file. The ordinary run does not use the option.
 
 The table of retired identifiers, at the end of the file, has the columns Identifier, Date, Reason and Replaced by.
