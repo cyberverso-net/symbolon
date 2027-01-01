@@ -16,6 +16,7 @@ Symbolon is an independent implementation of published standards, distributed un
 
 - Implement from the specifications: OpenID for Verifiable Presentations 1.0 (OpenID4VP), the OpenID4VC High Assurance Interoperability Profile 1.0 (HAIP), ISO/IEC 18013-5 and Annex C of ISO/IEC TS 18013-7. Cite the clauses you implement.
 - Do not include code or test data from projects whose licence is incompatible with Apache-2.0. Other implementations may be read, and no code is copied from them.
+- Do not include text from an ISO document. Cite its identifier and clause, and say in your own words what the clause requires.
 
 By signing off your commits (below) you confirm that your contribution complies with this rule.
 
@@ -56,8 +57,8 @@ AI tools are used in the development of Symbolon, and a contributor may use them
 
 - You answer for what you submit. Read it, understand it and test it before you open the pull request, and be ready to explain it in review.
 - The sign-off and the provenance rule apply as they do to any contribution. What a tool produced is yours to check against them: no code from a project whose licence is incompatible with Apache-2.0, and no text from an ISO document.
-- A person takes part on your side of the review. A pull request, an issue or a comment that no person read before it was sent is closed.
-- Do not attribute a change to a tool. No trailer and no line of a commit message names a tool, an agent, a model or a vendor.
+- A person takes part on your side of the review. A pull request, an issue or a comment that you send and that no person read first is closed.
+- Do not attribute a change to a tool. No trailer and no line of a commit message or of a pull request description names an AI tool, an agent, a model or its vendor.
 
 ## Code standards
 
