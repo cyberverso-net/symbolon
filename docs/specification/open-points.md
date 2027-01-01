@@ -318,7 +318,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-35: what the algorithms in `vp_formats_supported` mean for the other role
 
 - **Texts:** sections 5.1, 6.4.1, 8.5, 8.6, 10.1 and 11.1, and Appendix B.2.2. HAIP 1.0, section 7. ISO/IEC 18013-5:2021, clauses 9.1.2.4, 9.1.3.4 and 9.1.5.2.
-- **Rows:** VP-5.1-13, VP-8.5-09, VP-8.5-12, VP-8.6-04, and VP-B.2.2-03 to VP-B.2.2-09.
+- **Rows:** VP-5.1-13, VP-8.5-09, VP-8.5-12, VP-8.6-04, VP-B.2.2-03 to VP-B.2.2-09, and ISO5-9.1.2.4-39 to ISO5-9.1.2.4-44.
 - **Kind:** question.
 - **Answers:** Appendix B.2.2 says when a credential meets each of the two parameters. Section 8.5 gives `vp_formats_not_supported` when the Holder supports none of the formats that the Verifier requests. By HAIP 1.0, section 7, every Verifier supports ECDSA with P-256 and SHA-256 for the signature of the device, and each party should say in its metadata which other algorithms it supports. The same section assumes that a Verifier determines in advance the algorithms of its ecosystem. By ISO/IEC 18013-5:2021, clause 9.1.2.4, a reader supports every algorithm and curve that the clause lists for the signature of the issuer. By clauses 9.1.3.4 and 9.1.5.2, it supports the MAC, the signature and every curve of the standard for the device.
 - **Question:** When no credential of the Holder meets `issuerauth_alg_values` or `deviceauth_alg_values` of the Verifier, does the Holder return none, and with which error, or may it return one? When one of the parameters is absent, does the Holder take every algorithm as accepted, or only those that a source requires of every Verifier? Does the Verifier discard a presentation whose algorithm its policy accepts and its metadata do not list?
@@ -331,4 +331,49 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Kind:** question.
 - **Answers:** In the device request of ISO/IEC 18013-5:2021, clause 8.3.2.1.2.1, every data element has `IntentToRetain`. The verifier does not retain a data element without the value true, and the rule covers digests, signatures and derived data. To retain is to store for longer than the transaction needs. The clause is on the device request, and Appendix B.2.4 takes the meaning of the variable from it.
 - **Question:** Appendix B.2.4 makes the parameter optional and gives no default value. Does its absence mean that the Verifier does not retain the data element, or that it has not said so? What does the Holder tell the application, which may show it to the user? Is the Verifier bound by the rule of the clause on retention in the two flows of OpenID4VP?
+- **State:** open.
+
+## OP-37: which rules on the issuer's data and certificates the Verifier checks
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 8.1, 9.1.2.4, 9.1.2.5, 9.3.1, 9.3.3, B.1.1, B.1.2, B.1.4, B.2 and B.3.1. RFC 5280, sections 4.2 and 6.1.
+- **Rows:** ISO5-8.1-07, ISO5-9.3.1-01, ISO5-9.1.2.4-10, ISO5-9.1.2.4-11, ISO5-9.1.2.4-16, ISO5-9.1.2.4-17, ISO5-9.1.2.4-20, ISO5-9.1.2.4-22, ISO5-9.1.2.4-24, ISO5-9.1.2.4-28, ISO5-9.1.2.4-30, ISO5-9.1.2.4-32, ISO5-9.1.2.4-33, ISO5-9.1.2.4-38, ISO5-9.1.2.4-39, ISO5-9.1.2.4-40 to ISO5-9.1.2.4-43, ISO5-9.1.2.4-46, ISO5-9.1.2.5-01, ISO5-9.1.2.5-02, ISO5-9.1.2.5-05, ISO5-9.1.2.5-09, ISO5-9.1.2.5-10, ISO5-9.3.3-08, ISO5-B.1.1-06, ISO5-B.1.1-10, ISO5-B.1.1-20, ISO5-B.1.1-21, ISO5-B.3.1-04 and the rows of clauses B.1.2, B.1.4 and B.2.
+- **Kind:** question.
+- **Answers:** Clause 9.3.1 lists the steps of the inspection. They are the certificate, the signature, the digests, the document type and the times. Clause 9.3.3 adds the path validation of RFC 5280, the country, and the state or province when both certificates have it. By RFC 5280, section 6.1, the path validation does not check that a certificate conforms to the profiles of sections 4 and 5 of that RFC, and the section recommends against such a check as part of it. It does not speak of the profiles of others. An application can limit the valid paths further. By section 4.2, a certificate with a critical extension that is not recognised is rejected. The example of clause B.3.1 checks the extended key usage too, and rejects a certificate with a recognised extension that cannot be processed. By clause 8.1, no map has a repeated key, and [OP-29](#op-29-what-a-decoder-does-with-cbor-that-breaks-the-encoding-rules) asks what a decoder does with one. Two items of the response with the same `DigestID` are another case.
+- **Question:** The issuer has to follow other rules, which the inspection does not name. Examples are the version, a `validFrom` before `signed`, a time with a fraction, a curve that does not go with the algorithm, a random value of fewer than 16 bytes, a repeated `DigestID`, or a certificate that departs from its profile. Does the Verifier reject the data of an issuer that breaks one? For `stateOrProvinceName`, clause B.1.1 requires it in the certificate when the root has it, and the check of clause 9.3.3 passes when only the root has it. Which one does the Verifier follow?
+- **State:** open.
+
+## OP-38: whether the profiles of Annex B hold for every document type
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 6.3.1, 6.3.3, B.1.1, B.1.4 and B.3.1. OpenID4VP 1.0, Appendix B.2. HAIP 1.0, section 5.
+- **Rows:** ISO5-6.3.3-09, ISO5-B.1.1-01, ISO5-B.1.1-09, ISO5-B.1.1-22, ISO5-B.1.4-30 and ISO5-B.3.1-02.
+- **Kind:** question.
+- **Answers:** By clause 6.3.3, the profiles of Annex B apply. By clause B.1.1, they are mandatory for driving licences, their readers and their issuers, and the object identifier of the extended key usage is for signing driving licences. By OpenID4VP 1.0, Appendix B.2, the format serves any document type. By a note of clause 6.3.1, other mobile documents can use the protocols of the standard. The note does not speak of certificates. HAIP 1.0, section 5, names the list of roots of the standard and the trusted lists of ETSI among the means of trust, so a root can come from outside the infrastructure of Annex B.
+- **Question:** An issuer of another document type can use certificates with another profile and another extended key usage. Does the Verifier apply the profile of clause B.1.4 to every document type, or does the application say which profile and which extended key usage go with a document type?
+- **State:** open.
+
+## OP-39: how the Verifier learns that a certificate of the issuer is revoked
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 9.3.1, 9.3.3, B.1.4, B.1.9, B.2 and B.3.2. RFC 5280, sections 6.1.3 and 6.3.3. OpenID4VP 1.0, section 8.6.
+- **Rows:** ISO5-9.3.3-02, ISO5-9.3.3-06, ISO5-9.3.1-02, ISO5-B.1.1-18, ISO5-B.1.1-19, ISO5-B.3.2-01, ISO5-B.3.2-06, ISO5-B.3.2-05 and VP-8.6-07.
+- **Kind:** question.
+- **Answers:** By clause 9.3.3, whoever validates a certificate has access to information on revocation. By RFC 5280, section 6.1.3, the path validation requires that the certificate is not revoked at the current time, and the status may come from a list, from other status information or from outside the protocol. In the example of clause B.3.2, the list may be a stored one, and the status is undetermined when the list is not available or not valid. By RFC 5280, section 6.3.3, a stored list whose date for the next one has passed is replaced with a current one. By clause B.1.9, a certificate of its own signs the answers of OCSP. By OpenID4VP 1.0, section 8.6, the checks on revocation that the policy of the Verifier requires are part of the validation. [OP-11](#op-11-how-the-holder-learns-that-a-certificate-of-the-verifier-is-revoked) asks the same of the Holder.
+- **Question:** The transport is outside the engines, so the application fetches a list or an OCSP answer. Does the engine verify it, or does it take from the application the status of the certificate? Does the Verifier reject the data when the status is undetermined, or when the date for the next list has passed and no newer one is available?
+- **State:** open.
+
+## OP-40: what the Verifier does with the other certificates of `x5chain`
+
+- **Texts:** ISO/IEC 18013-5:2021, clauses 9.1.2.4, 9.3.3, B.1.1, B.1.2, B.1.3 and B.1.4. RFC 5280, section 6.1. RFC 9360, section 2.
+- **Rows:** ISO5-9.1.2.4-48, ISO5-B.1.1-10, ISO5-B.1.1-11, ISO5-B.1.1-12 and ISO5-9.3.3-06.
+- **Kind:** question.
+- **Answers:** By clause B.1.1, the first certificate is that of the signer, and a Verifier that uses the roots of the issuers only does not need the others. By clause B.1.4, the root issues the certificate of the signer, so no certificate stands between the two. By clause B.1.3, a link certificate leads from an old root to a new one. By clause B.1.2, a root has a path length of zero, and the example of clause B.3.1 takes zero as its input. By RFC 9360, section 2, the certificates of `x5chain` are untrusted input, and one that is signed with its own key does not become a trust anchor without a confirmation from elsewhere. The certificates propose a path, and the party that relies on them builds it.
+- **Question:** Does the Verifier ignore every certificate after the first, or does it build a path through them, such as from a root that it trusts, through a link certificate, to the certificate of the signer? Does it reject an `x5chain` that has the root, which clause B.1.1 does not allow?
+- **State:** open.
+
+## OP-41: the certificate of the signer in the unprotected header
+
+- **Texts:** ISO/IEC 18013-5:2021, clause 9.1.2.4. RFC 9360, section 2.
+- **Rows:** ISO5-9.1.2.4-38 and ISO5-9.1.2.4-46.
+- **Kind:** conflict.
+- **Answers:** RFC 9360 is the published form of the text that the standard cites without a number, as ADR-0008 says.
+- **Question:** Clause 9.1.2.4 puts `x5chain` in the unprotected header, recommends that the protected header have only `alg`, and makes `external_aad` empty. RFC 9360, section 2, allows `x5chain` in the unprotected header, and requires that COSE protect the integrity of the certificate of the signer, for example with its hash in the protected header or with the certificate in `external_aad`. A structure that follows the recommendation too protects it in no such way. The signature then says which key signed, and not which certificate of that key. An issuer that departs from the recommendation can put `x5t`, the hash of the certificate, in the protected header, and the signature then covers it. Does the Verifier accept a structure that does not protect the certificate, and does a second certificate for the same key change what it accepts? Does it check an `x5t` in the protected header when there is one?
 - **State:** open.
