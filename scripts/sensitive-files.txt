@@ -1,0 +1,31 @@
+#  The classes of sensitive files that sensitive-changes.py lists. Each
+#  line is a class and a pattern of paths from the root of the repository.
+#  In a pattern, * stands for any text, slashes included.
+
+Workflows and configuration of the repository: .github/*
+
+Checks: scripts/*
+
+#  Configuration pragmas are in .adc files, and a configuration of
+#  gprbuild is in a .cgpr file. Alire writes config/ and alire/, which
+#  are not tracked: a file of them that is tracked can change the build.
+Build and proof: alire.toml
+Build and proof: */alire.toml
+Build and proof: alire.lock
+Build and proof: */alire.lock
+Build and proof: *.gpr
+Build and proof: *.adc
+Build and proof: *.cgpr
+Build and proof: config/*
+Build and proof: alire/*
+
+Tests and vectors: tests/*
+
+Decisions and governance: docs/design/adr/*
+Decisions and governance: docs/project/*
+Decisions and governance: docs/development/process.md
+Decisions and governance: docs/development/quality-gates.md
+Decisions and governance: GOVERNANCE.md
+Decisions and governance: SECURITY.md
+Decisions and governance: CONTRIBUTING.md
+Decisions and governance: LICENSE*
