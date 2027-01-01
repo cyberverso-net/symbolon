@@ -114,6 +114,9 @@ A change to the status, the reason, the level, the role or the flow of a row is 
 
 `scripts/matrix-changes.py` lists these changes between two commits: `python3 -I scripts/matrix-changes.py "$(git merge-base main HEAD)" HEAD`. On a pull request, the job `Requirements matrix` puts the list in its summary and in its log. The list also shows an identifier that is no longer retired, or whose reason or replacement changed. The entries of the coverage table are in a table of their own, with the state and the note before and after. A change between `partial` and `complete` is not in the list, because it is the ordinary progress of an analysis.
 
+- **The text of a confirmed row.** A new summary can reverse the meaning of a row and leave its status and its date as they were. A table of its own shows each row that was confirmed before and whose summary differs, with the text and the date before and after. The reader compares the two texts and decides whether the row needs a new [confirmation](#confirmation). An entry in this table is not a failure.
+- **An identifier with no retirement.** An identifier that leaves the matrix enters the table of retired identifiers, and stays there. The script names each identifier that was in use or retired before, and is neither after, and ends with a failure.
+
 ## Coverage
 
 [coverage.md](requirements/coverage.md) lets a reviewer check that no part of a source was passed over. It has one table for each source that has a matrix file, under a heading that is the source as the matrix writes it.
