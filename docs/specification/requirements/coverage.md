@@ -120,32 +120,17 @@ This document gives the number of rows that the [requirements matrix](../README.
 | A.4 | 6 | complete | The API takes a protocol error as a fulfilled request, and not as a failure of the call. The application tells the platform. Section 15.9.2 has the rows on the disclosure of an error |
 | A.5 | 1 | complete | A list of the considerations of section 14 that apply, and of section 15.4.1. Their rows are in those sections, with the flow `all`. The row is on the one change that the list makes. VP-14.8-01 has the limit to signed requests |
 | A.6 | 0 | complete | A list with sections 15.4 and 15.10, whose rows have the flow `all` |
-| B | 0 | partial | Not analysed yet |
-| B.1 | 0 | partial | Not analysed yet |
-| B.1.1 | 0 | partial | Not analysed yet |
-| B.1.2 | 0 | partial | Not analysed yet |
-| B.1.3 | 0 | partial | Not analysed yet |
-| B.1.3.1 | 0 | partial | Not analysed yet |
-| B.1.3.1.1 | 0 | partial | Not analysed yet |
-| B.1.3.1.2 | 0 | partial | Not analysed yet |
-| B.1.3.1.3 | 0 | partial | Not analysed yet |
-| B.1.3.1.4 | 0 | partial | Not analysed yet |
-| B.1.3.1.5 | 0 | partial | Not analysed yet |
-| B.1.3.2 | 0 | partial | Not analysed yet |
-| B.1.3.2.1 | 0 | partial | Not analysed yet |
-| B.1.3.2.2 | 0 | partial | Not analysed yet |
-| B.1.3.2.3 | 0 | partial | Not analysed yet |
-| B.1.3.2.4 | 0 | partial | Not analysed yet |
-| B.1.3.2.5 | 0 | partial | Not analysed yet |
-| B.2 | 0 | partial | Not analysed yet |
-| B.2.1 | 0 | partial | Not analysed yet |
-| B.2.2 | 0 | partial | Not analysed yet |
-| B.2.3 | 0 | partial | Not analysed yet |
-| B.2.4 | 0 | partial | Not analysed yet |
-| B.2.5 | 0 | partial | Not analysed yet |
-| B.2.6 | 0 | partial | Not analysed yet |
-| B.2.6.1 | 0 | partial | Not analysed yet |
-| B.2.6.2 | 0 | partial | Not analysed yet |
+| B | 0 | complete | An introduction. It lets other specifications and deployments define the parameters of further formats, which are outside the scope |
+| B.1 | 0 | excluded | The scope excludes the W3C Verifiable Credentials |
+| B.2 | 1 | complete | Only the text that comes before section B.2.1. It says that an mdoc serves any document type, and names the texts that share its structures. By ADR-0008 the engines take the structures from ISO/IEC 18013-5:2021 only |
+| B.2.1 | 6 | complete | Whether the engines support transaction data is a choice for the list of supported options. VP-5-12 has what a Holder without that support does |
+| B.2.2 | 11 | complete | By ADR-0008, RFC 9864 has the fully-specified algorithms. The text on `issuerauth_alg_values` has a case of the matching, a candidate vector for phase 2: an `alg` of -7 with a key on P-256 matches both -7 and -9. Three examples have parameters with their values, and are candidate vectors for phase 2, for the reading of the metadata. The last one has -50 beside -9. The COSE registry of IANA gives -50 to another algorithm, ML-DSA-87, and -51 to ECDSA with P-384 and SHA-384, so this example does not serve to test the support of P-384 |
+| B.2.3 | 3 | complete | |
+| B.2.4 | 2 | complete | The requirement on the retention of data is in ISO/IEC 18013-5:2021, clause 8.3.2.1.2.1 |
+| B.2.5 | 2 | complete | HAIP 1.0, section 5.3.1, has one `DeviceResponse` for each mdoc returned. Every `Document` has the authentication of the mdoc (ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-08, ISO5-8.3.2.1.2.2-12). A presentation of an mdoc therefore has a proof of Holder Binding also when `require_cryptographic_holder_binding` is false, and VP-8.6-06 applies to it. The example has a placeholder in the place of the response, and is not a vector |
+| B.2.6 | 0 | complete | A heading with no text of its own |
+| B.2.6.1 | 14 | complete | The examples have the key, its thumbprint, `OpenID4VPHandoverInfo`, the handover and the `SessionTranscript`, and their bytes agree. They are candidate vectors for phase 2, for the encoding only: their `client_id` has the prefix `x509_san_dns`, which the matrix excludes, and HAIP 1.0, section 5, requires `x509_hash`. With `direct_post.jwt`, which HAIP 1.0, section 5.1, requires, the fourth element is always the `response_uri`. The CDDL gives the third element as a byte string only, and the text makes it null without encryption |
+| B.2.6.2 | 13 | complete | The examples have the key, its thumbprint, `OpenID4VPDCAPIHandoverInfo`, the handover and the `SessionTranscript`, and their bytes agree. They are candidate vectors for phase 2. The Origin in them has no prefix, where the audience of Appendix A.4 has one. The CDDL gives the third element as a byte string only, and the text makes it null without encryption |
 | B.3 | 0 | partial | Not analysed yet |
 | B.3.1 | 0 | partial | Not analysed yet |
 | B.3.2 | 0 | partial | Not analysed yet |
@@ -160,41 +145,39 @@ This document gives the number of rows that the [requirements matrix](../README.
 | B.3.7.2.1 | 0 | partial | Not analysed yet |
 | B.3.7.2.2 | 0 | partial | Not analysed yet |
 | B.3.7.3 | 0 | partial | Not analysed yet |
-| C | 0 | partial | Not analysed yet |
-| C.1 | 0 | partial | Not analysed yet |
-| C.2 | 0 | partial | Not analysed yet |
+| C | 0 | excluded | The combination with SIOPv2 needs the Response Type `vp_token id_token`. ADR-0002 takes HAIP 1.0 as the baseline, whose section 5 requires `vp_token` |
 | D | 0 | complete | Examples of queries. They are candidate vectors for phase 2: two ask only for mdoc, one for mdoc and IETF SD-JWT VC, and three only for IETF SD-JWT VC. Those with IETF SD-JWT VC serve to test how a query is read, and that a Holder with only mdoc returns no credential. In the example with `claim_sets`, the order of the combinations is the reverse of the preference that its introduction states |
-| E | 0 | partial | Not analysed yet |
-| E.1 | 0 | partial | Not analysed yet |
-| E.1.1 | 0 | partial | Not analysed yet |
-| E.1.2 | 0 | partial | Not analysed yet |
-| E.2 | 0 | partial | Not analysed yet |
-| E.2.1 | 0 | partial | Not analysed yet |
-| E.2.2 | 0 | partial | Not analysed yet |
-| E.2.3 | 0 | partial | Not analysed yet |
-| E.2.4 | 0 | partial | Not analysed yet |
-| E.2.5 | 0 | partial | Not analysed yet |
-| E.2.6 | 0 | partial | Not analysed yet |
-| E.2.7 | 0 | partial | Not analysed yet |
-| E.2.8 | 0 | partial | Not analysed yet |
-| E.2.9 | 0 | partial | Not analysed yet |
-| E.3 | 0 | partial | Not analysed yet |
-| E.3.1 | 0 | partial | Not analysed yet |
-| E.3.2 | 0 | partial | Not analysed yet |
-| E.3.3 | 0 | partial | Not analysed yet |
-| E.4 | 0 | partial | Not analysed yet |
-| E.4.1 | 0 | partial | Not analysed yet |
-| E.5 | 0 | partial | Not analysed yet |
-| E.5.1 | 0 | partial | Not analysed yet |
-| E.5.2 | 0 | partial | Not analysed yet |
-| E.6 | 0 | partial | Not analysed yet |
-| E.6.1 | 0 | partial | Not analysed yet |
-| E.7 | 0 | partial | Not analysed yet |
-| E.7.1 | 0 | partial | Not analysed yet |
-| E.7.2 | 0 | partial | Not analysed yet |
-| E.8 | 0 | partial | Not analysed yet |
-| E.8.1 | 0 | partial | Not analysed yet |
-| E.9 | 0 | partial | Not analysed yet |
+| E | 0 | complete | A heading with no text of its own |
+| E.1 | 0 | complete | An introduction to its subsections |
+| E.1.1 | 0 | complete | A registration. Section 8 defines the Response Type |
+| E.1.2 | 0 | complete | A registration. VP-8-03, which is excluded, has the Response Type |
+| E.2 | 0 | complete | An introduction to its subsections |
+| E.2.1 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.2 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.3 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.4 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.5 | 0 | complete | A registration. Section 5.10 defines the parameter, which the Holder sends to the Request URI. The registration does not list that use |
+| E.2.6 | 0 | complete | A registration. Section 8.2 defines the parameter |
+| E.2.7 | 0 | complete | A registration. Section 8.1 defines the parameter |
+| E.2.8 | 0 | complete | A registration. Section 5.1 defines the parameter |
+| E.2.9 | 0 | complete | A registration. Appendix A.2 defines the parameter |
+| E.3 | 0 | complete | An introduction to its subsections |
+| E.3.1 | 0 | complete | A registration. VP-8.5-12 has the error |
+| E.3.2 | 0 | complete | A registration. VP-8.5-13 has the error |
+| E.3.3 | 0 | complete | A registration. VP-8.5-21 has the error |
+| E.4 | 0 | complete | An introduction to its subsection |
+| E.4.1 | 0 | complete | A registration. VP-10.1-01 has the parameter |
+| E.5 | 0 | complete | An introduction to its subsections |
+| E.5.1 | 0 | complete | A registration. VP-5.1-09 has the parameter |
+| E.5.2 | 0 | complete | A registration. VP-11.1-01 has the parameter |
+| E.6 | 0 | complete | An introduction to its subsection |
+| E.6.1 | 0 | complete | A registration. VP-12-16, which is excluded, has the media type |
+| E.7 | 0 | complete | An introduction to its subsections |
+| E.7.1 | 1 | complete | |
+| E.7.2 | 0 | complete | A registration. Appendix A.3.2.2 says where a multi-signed request has the parameter |
+| E.8 | 0 | complete | An introduction to its subsection |
+| E.8.1 | 0 | complete | A registration. The scheme invokes the Holder, which belongs to the transport and the platform |
+| E.9 | 0 | complete | The registration of a claim of Appendix B.3.7, on a form of IETF SD-JWT VC, which ADR-0010 defers |
 | F | 0 | not-concerned | Acknowledgements, with no requirement on the two roles |
 | G | 0 | not-concerned | Notices on copyright and licence, with no requirement on the two roles |
 
