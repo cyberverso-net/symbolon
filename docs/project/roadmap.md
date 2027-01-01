@@ -49,6 +49,7 @@ Deliverables:
 - The encoding and decoding of the messages and of the mdoc structures that the supported options need.
 - The test application.
 - Positive and negative tests, and test vectors that do not come from the project's own engines.
+- For each property proved on the model, the statement of how the code corresponds to the model, with its class.
 
 Exit criteria:
 
@@ -63,7 +64,7 @@ Deliverables:
 
 - The adapters outside the engines that the tests need: HTTP for the flow with redirects, and a harness for the Digital Credentials API.
 - The runs of the OpenID Foundation conformance suite, for both roles.
-- A presentation completed by each role with at least one independent implementation.
+- A presentation completed by each role, in each flow, with at least one independent implementation, or the record that none exists for that role and flow.
 - The record of every divergence found, and of how it was resolved.
 - The [trust model](../design/trust-model.md), brought to the state of the code.
 
@@ -71,7 +72,7 @@ Exit criteria:
 
 - Goal G5 is met.
 - Goal G2 is met.
-- No divergence is open without a record.
+- No divergence is open without a record, and a divergence of substance that is open suspends the result of the role and the flow it concerns.
 
 ## Phase 4: Zero-knowledge presentation
 
