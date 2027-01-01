@@ -54,6 +54,8 @@ Deliverables:
 Exit criteria:
 
 - The test application completes a standard mdoc presentation in each flow and with each protocol in scope, under the policy `baseline`, and under the policy `strict` wherever the sources allow it.
+- Where a source fixes an algorithm that the policy `strict` refuses and allows no other, the test application shows the refusal by policy: the engine discloses nothing further, and the result is distinct from that of a signature that is not valid.
+- Goal G3 is met, or met in part as the trust model says. Each release names the properties that are not proved.
 - Goal G4 is met.
 - Every applicable requirement of the matrix links to the code and to its proof or test, as goal G1 requires.
 - Every assumed contract has its row in the [trusted base register](../design/trusted-base.md).
@@ -64,7 +66,7 @@ Deliverables:
 
 - The adapters outside the engines that the tests need: HTTP for the flow with redirects, and a harness for the Digital Credentials API.
 - The runs of the OpenID Foundation conformance suite, for both roles.
-- A presentation completed by each role, in each flow, with at least one independent implementation, or the record that none exists for that role and flow.
+- A presentation completed by each role, in each flow and with each protocol in scope, with at least one independent implementation, or the record that none exists for that role, flow and protocol.
 - The record of every divergence found, and of how it was resolved.
 - The [trust model](../design/trust-model.md), brought to the state of the code.
 
@@ -72,7 +74,7 @@ Exit criteria:
 
 - Goal G5 is met.
 - Goal G2 is met.
-- No divergence is open without a record, and a divergence of substance that is open suspends the result of the role and the flow it concerns.
+- No divergence is open without a record, and a divergence of substance that is open suspends the result of the role, the flow and the protocol it concerns. A divergence of substance is one that makes a test fail or a presentation not complete, or that changes what an engine accepts or discloses.
 
 ## Phase 4: Zero-knowledge presentation
 
