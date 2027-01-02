@@ -181,6 +181,55 @@ This document gives the number of rows that the [requirements matrix](../README.
 | F | 0 | not-concerned | Acknowledgements, with no requirement on the two roles |
 | G | 0 | not-concerned | Notices on copyright and licence, with no requirement on the two roles |
 
+## HAIP 1.0
+
+| Section | Rows | State | Note |
+| --- | --- | --- | --- |
+| 1 | 0 | complete | An introduction. It says that the profile sets what an implementation must support among the options of other specifications, and that the authentication of the person who holds the wallet is outside it |
+| 1.1 | 0 | complete | The readers that the profile addresses, with no requirement |
+| 1.2 | 0 | complete | Where the specification and its revisions are published, with no requirement |
+| 1.3 | 0 | complete | The meaning of the keywords, which the column `level` follows |
+| 2 | 0 | complete | The terms come from OpenID4VP 1.0 and OpenID4VCI. The profile defines one, the ecosystem, and sets nothing that the engines depend on |
+| 3 | 4 | complete | The flows of the engines are the two of presentation. The section also lists what its profile of OpenID4VCI and of IETF SD-JWT VC defines, and says that the two roles can be remote or in person |
+| 3.1 | 2 | complete | The two other assumptions are on the issuer |
+| 3.2 | 0 | complete | Examples of uses, with no requirement. One is the presentation of a credential without cryptographic holder binding, which VP-6.1-13 allows in a query |
+| 3.3 | 1 | complete | ADR-0008 sets the version of each specification that the engines follow |
+| 3.4 | 0 | complete | It leaves out of the profile the management of trust, and how a root certificate is obtained. The scope of the project makes both an input from the application. It also leaves out the presentation without a connection |
+| 4 | 0 | excluded | The scope excludes issuance with OpenID4VCI. HAIP-3-01 lets an implementation leave a flow out |
+| 5 | 19 | complete | The profiles of the certificates used with `x509_hash` are outside HAIP 1.0. It names the one of ISO/IEC 18013-5:2021, clause B.1.7, as an example of one that an ecosystem can choose. HAIP-5-10 requires a curve of fewer than 384 bits, so the list of supported options has to have it, by ADR-0009. Sections 7 and 8 have more requirements on the two roles |
+| 5.1 | 11 | complete | The section also refers to the considerations of OpenID4VP 1.0, sections 13.3 and 14.2. VP-13.3-01 and VP-14.2-01 to VP-14.2-03 are their rows |
+| 5.2 | 9 | complete | A note of the section is in the last two rows |
+| 5.3 | 0 | complete | A heading with no text of its own |
+| 5.3.1 | 6 | complete | The section cites the second edition of ISO/IEC 18013-5, without a year, for the revocation of the mobile security object only |
+| 5.3.2 | 0 | partial | Not analysed yet |
+| 6 | 0 | partial | Not analysed yet |
+| 6.1 | 0 | partial | Not analysed yet |
+| 6.1.1 | 0 | partial | Not analysed yet |
+| 6.1.1.1 | 0 | partial | Not analysed yet |
+| 7 | 0 | partial | Not analysed yet |
+| 8 | 0 | partial | Not analysed yet |
+| 9 | 0 | partial | Not analysed yet |
+| 9.1 | 0 | partial | Not analysed yet |
+| 9.2 | 0 | partial | Not analysed yet |
+| 9.3 | 0 | partial | Not analysed yet |
+| 9.3.1 | 0 | partial | Not analysed yet |
+| 9.3.1.1 | 0 | partial | Not analysed yet |
+| 9.3.1.2 | 0 | partial | Not analysed yet |
+| 9.4 | 0 | partial | Not analysed yet |
+| 10 | 0 | partial | Not analysed yet |
+| 10.1 | 0 | partial | Not analysed yet |
+| 10.2 | 0 | partial | Not analysed yet |
+| 11 | 0 | partial | Not analysed yet |
+| 11.1 | 0 | partial | Not analysed yet |
+| 12 | 0 | partial | Not analysed yet |
+| 13 | 0 | partial | Not analysed yet |
+| A | 0 | partial | Not analysed yet |
+| A.1 | 0 | partial | Not analysed yet |
+| A.1.1 | 0 | partial | Not analysed yet |
+| A.1.2 | 0 | partial | Not analysed yet |
+| B | 0 | partial | Not analysed yet |
+| C | 0 | partial | Not analysed yet |
+
 ## ISO/IEC 18013-5:2021
 
 | Section | Rows | State | Note |
