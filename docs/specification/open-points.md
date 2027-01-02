@@ -403,6 +403,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Kind:** question.
 - **Answers:** By section 14.2, once it has returned a redirect URI, the Response URI gives the response only to a frontend that passes the Response Code. Without the redirection, the response is not released. By the same section, the protection of the redirection does not work between two devices, nor on one device when the Holder opens another browser than the one of the session. By section 13.3, when the Response URI gives no `redirect_uri`, the Verifier asks it for the response until the response is there.
 - **Question:** The rules of HAIP 1.0 on the redirection hold in the flow on one device. The same request can be opened on the device that shows it or on another. Does the application tell the engine which flow it is, before the request or when the response arrives? The Verifier rejects the presentations when the Holder does not follow the redirection. When does it conclude this: after a time that the application sets, or when the transaction ends?
+- **State:** open.
 
 ## OP-45: how the Holder knows whether a key of the device signs or gives a MAC
 
