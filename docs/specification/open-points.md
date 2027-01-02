@@ -7,7 +7,7 @@ Section numbers without a source are of OpenID4VP 1.0.
 ## OP-01: whether a request can leave `response_mode` out
 
 - **Texts:** sections 5.2, 5.4 and 5.6, and HAIP 1.0, sections 5.1 and 5.2.
-- **Rows:** VP-5.2-08, VP-5.6-04 and VP-5.6-05.
+- **Rows:** VP-5.2-08, VP-5.6-04, VP-5.6-05, HAIP-5.1-04, HAIP-5.2-03 and HAIP-5.2-04.
 - **Kind:** ambiguity.
 - **Question:** Section 5.2 requires `response_mode` in every request. Section 5.6 gives a default for a request that does not supply it, and two examples of section 5.4 leave it out. Does the Holder reject a request without `response_mode`, or does it apply the default `fragment`? HAIP 1.0, sections 5.1 and 5.2, requires `direct_post.jwt` with redirects and `dc_api.jwt` on the Digital Credentials API, so a request that relies on the default does not meet the baseline. VP-5.6-04 is excluded, so the engines do not return a response with `fragment`, and the part of VP-5.6-05 on the default does not arise for them. What the specification means still decides whether such a request is valid.
 - **State:** open.
@@ -15,7 +15,7 @@ Section numbers without a source are of OpenID4VP 1.0.
 ## OP-02: whether HAIP 1.0 leaves `scope` available
 
 - **Texts:** sections 5.1, 5.2 and 5.5, and HAIP 1.0, sections 3 and 5.
-- **Rows:** VP-5.1-01, VP-5.2-06, VP-5.2-07 and VP-5.5-01.
+- **Rows:** VP-5.1-01, VP-5.2-06, VP-5.2-07, VP-5.5-01, HAIP-3-04 and HAIP-5-08.
 - **Kind:** ambiguity.
 - **Question:** A Verifier can request presentations with `dcql_query` or with a `scope` that stands for a DCQL query. HAIP 1.0, section 5, requires the query and the response as section 6 defines them, and its section 3 keeps an option of the profiled specification optional unless it says otherwise. Does the requirement of section 5 rule `scope` out, or does a `scope` that stands for a DCQL query meet it?
 - **State:** open.
@@ -23,7 +23,7 @@ Section numbers without a source are of OpenID4VP 1.0.
 ## OP-03: `client_metadata` from a Verifier whose metadata the Holder knows
 
 - **Texts:** sections 5.1, 5.9.2, 5.9.3 and 8.5, and HAIP 1.0, section 5.
-- **Rows:** VP-5.1-14, VP-5.9.2-02, VP-5.9.3-37, VP-8.5-07 and VP-8.5-08.
+- **Rows:** VP-5.1-14, VP-5.9.2-02, VP-5.9.3-37, VP-8.5-07, VP-8.5-08, HAIP-5-04 and HAIP-5-05.
 - **Kind:** conflict.
 - **Question:** Section 5.1 lets authoritative data from another source prevail over `client_metadata`, so the request goes on. Section 8.5 gives the error `invalid_client` to a request that holds `client_metadata` when the Holder knows the metadata of that Client Identifier, those of a Verifier registered in advance included. With the prefix `x509_hash`, which HAIP 1.0 requires for signed requests, section 5.9.3 has the Holder take all the metadata except the public key from `client_metadata`, and names no other source. Which of the three statements prevails?
 - **State:** open.
@@ -84,7 +84,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-08: the method `post` with a Client Identifier Prefix that rules signing out
 
 - **Texts:** sections 5.9.3, 5.10 and 5.10.1, and HAIP 1.0, sections 5 and 5.1.
-- **Rows:** VP-5.9.3-05, VP-5.10-12 and VP-5.10.1-02.
+- **Rows:** VP-5.9.3-05, VP-5.10-12, VP-5.10.1-02, HAIP-5-04 and HAIP-5.1-03.
 - **Kind:** conflict.
 - **Question:** Section 5.10 says what the Holder leaves out of its request to the Request URI when the prefix rules signed Request Objects out. Section 5.10.1 requires every answer to that request to be a signed Request Object. Section 5.9.3 says that a request with the prefix `redirect_uri` cannot be signed. Can a Verifier with such a prefix use `post` at all? The case does not arise for the engines. HAIP 1.0 requires signed requests with redirects, and the rows of the prefix `redirect_uri` are excluded, as VP-5.10-12 is.
 - **State:** open.
@@ -92,7 +92,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-09: whether the Holder can accept a signed request on the Digital Credentials API without validating it
 
 - **Texts:** sections 5 and 5.9.3, and Appendices A.2 and A.3.2. HAIP 1.0, sections 5 and 5.2. RFC 9101, section 6.2.
-- **Rows:** VP-5.9.3-01, VP-5.9.3-32, VP-5.9.3-34, VP-5.9.3-35, VP-5.9.3-37, VP-A.2-07 and VP-A.3.2-02.
+- **Rows:** VP-5.9.3-01, VP-5.9.3-32, VP-5.9.3-34, VP-5.9.3-35, VP-5.9.3-37, VP-A.2-07, VP-A.3.2-02, HAIP-5-05, HAIP-5.2-06 and HAIP-5.2-09.
 - **Kind:** conflict.
 - **Question:** On the Digital Credentials API, section 5.9.3 lets the Holder decide whether it validates the signature by the rules of the prefix, and says that a profile can bear on the decision. RFC 9101, section 6.2, requires the validation of the signature of every signed Request Object. It reaches this API through Appendix A.2, which refers to section 5, which takes the Request Object from RFC 9101. Appendix A.2 also has the Holder use `client_id` to authenticate the Verifier through the signature, or to retrieve its metadata. HAIP 1.0, section 5, requires the Holder to accept the prefix `x509_hash` for signed requests. Its section 5.2 requires support for signed requests, and notes that the Holder can validate them. Is the validation required, or does the choice remain? If it remains, how does the Holder treat the `client_id` and the metadata of a request that it has not validated?
 - **State:** open.
@@ -108,7 +108,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-11: how the Holder learns that a certificate of the Verifier is revoked
 
 - **Texts:** section 5.9.3, and HAIP 1.0, section 5. RFC 7515, section 4.1.6. RFC 5280, sections 6.1.3 and 6.3.3.
-- **Rows:** VP-5.9.3-35.
+- **Rows:** VP-5.9.3-35 and HAIP-5-05.
 - **Kind:** question.
 - **Question:** The validation of RFC 5280 requires that no certificate of the chain is revoked at the time of the check. The status may come from a list of revoked certificates, from other status information or from outside the protocol, and the search in the lists can end with a status that is not determined. Which of these does the Holder use, and what does it do when the status is not determined? By RFC 7515, section 4.1.6, any failure of the validation makes the chain invalid. Is a status that is not determined a failure? HAIP 1.0 leaves the profiles of the certificates outside its scope.
 - **State:** open.
@@ -125,7 +125,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-13: whether the Holder can return a credential that does not match `trusted_authorities` or `values`
 
 - **Texts:** sections 6.1, 6.1.1 to 6.1.1.3, 6.3, 6.4.1, 6.4.2, 8.6 and 14.9, and HAIP 1.0, section 5.
-- **Rows:** VP-6.1-11, VP-6.1.1-01, VP-6.1.1-03, VP-6.3-09, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.1-10, VP-6.4.1-11, VP-6.4.1-13, VP-6.4.2-04, VP-8.6-04, VP-14.9-01 and VP-14.9-02.
+- **Rows:** VP-6.1-11, VP-6.1.1-01, VP-6.1.1-03, VP-6.3-09, VP-6.4.1-08, VP-6.4.1-09, VP-6.4.1-10, VP-6.4.1-11, VP-6.4.1-13, VP-6.4.2-04, VP-8.6-04, VP-14.9-01, VP-14.9-02 and HAIP-5-16.
 - **Kind:** conflict.
 - **Answers:** By section 14.9, the Verifier must not rely on the Holder to enforce the constraints of the query, and must make its own checks.
 - **Question:** Section 6.1 recommends that a returned credential match `trusted_authorities`. Section 6.3 recommends that a claim be returned only when it matches `values`, and section 6.4.1 leaves it to the Holder or the user whether to follow that. Section 6.4.2 forbids the return of a credential that does not match the constraints in `credentials`, and both parameters are inside that array. Is a match recommended or required, for each of the two? HAIP 1.0 requires support for the type `aki` only. What does the Holder do with an element whose type it does not support: does it count as one that does not match, or is it ignored? Section 8.6 has the Verifier check that each credential meets all the criteria of the query, and section 6.4.1 has it take `values` as a best effort, on which no security check relies. Does it discard a credential that does not match one of the two parameters, when the Holder was allowed to return it?
@@ -166,7 +166,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-18: whether and how the Holder encrypts an error response
 
 - **Texts:** sections 5.6, 8.2, 8.3, 8.3.1 and 8.5, and Appendices A.2 and A.4. HAIP 1.0, sections 5 to 5.2. RFC 6749, section 4.1.2.1.
-- **Rows:** VP-5.6-05, VP-8.3.1-01, VP-8.3.1-04, VP-8.5-01, VP-A.2-11 and VP-A.4-03.
+- **Rows:** VP-5.6-05, VP-8.3.1-01, VP-8.3.1-04, VP-8.5-01, VP-A.2-11, VP-A.4-03, HAIP-5-09, HAIP-5.1-04, HAIP-5.2-03 and HAIP-5.2-04.
 - **Kind:** question.
 - **Answers:** On the Digital Credentials API, by Appendix A.4, an error is an object whose only property is `error`, so it is not encrypted. Appendix A.2 has the encrypted response in the parameter `response`, which that object cannot hold. HAIP 1.0, section 5, requires the encryption of the response in general, and does not name errors.
 - **Question:** With redirects and `direct_post.jwt`, a Holder that cannot encrypt may send an error without encryption. Section 5.6 recommends, and does not require, the Response Mode of the request for an error too. Does the requirement of HAIP 1.0 to encrypt the response cover an error, so that a Holder that can encrypt one has to? Which error code does a Holder send when it cannot encrypt?
@@ -211,7 +211,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-23: what the Response URI answers when it does not accept a response
 
 - **Texts:** sections 8.2, 8.3.1, 8.6, 13.3 and 14.3.2. HAIP 1.0, section 5.1.
-- **Rows:** VP-8.2-13 to VP-8.2-17, VP-8.2-21, VP-8.2-24, VP-8.6-10, VP-13.3-01 and VP-14.3.2-01.
+- **Rows:** VP-8.2-13 to VP-8.2-17, VP-8.2-21, VP-8.2-24, VP-8.6-10, VP-13.3-01, VP-14.3.2-01, HAIP-5.1-08, HAIP-5.1-09, HAIP-5.1-10 and HAIP-5.1-11.
 - **Kind:** question.
 - **Answers:** An answer of success does not mean that the Verifier accepts the presentation. In the design of section 13.3, given as one possible, the answer comes before the check of the nonce. By HAIP 1.0, section 5.1, in the flow on one device, the Verifier must reject it after the answer when the Holder does not follow the redirection back, or when the redirection comes back in another session. By section 8.2, when the answer has no `redirect_uri`, the Holder has nothing more to do. This can be read to cover an answer whose body is not a JSON object.
 - **Question:** Section 8.2 sets the answer of the Response URI when it has processed a response with success. What does it answer otherwise, such as when `state` does not belong to a recent request (section 14.3.2), and what when it already knows that it rejects the VP Token? What does the Holder do with an answer that has `redirect_uri` but another status code or another content type, or whose `redirect_uri` is not an absolute URI? Does the engine report to the application that the answer was not one of success?
@@ -220,7 +220,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-24: what the Verifier does with a VP Token that is not encrypted after it asked for encryption
 
 - **Texts:** sections 8.3, 8.3.1, 8.6 and 14.5, and Appendices B.2.6.1 and B.2.6.2. HAIP 1.0, sections 5 to 5.2. RFC 7516, section 5.2.
-- **Rows:** VP-8.3-01, VP-8.3-08, VP-8.3-09, VP-8.3.1-01, VP-8.3.1-02, VP-8.6-10, VP-14.5-01, VP-B.2.6.1-10, VP-B.2.6.1-11, VP-B.2.6.2-11, VP-B.2.6.2-12 and VP-B.2.6.2-13.
+- **Rows:** VP-8.3-01, VP-8.3-08, VP-8.3-09, VP-8.3.1-01, VP-8.3.1-02, VP-8.6-10, VP-14.5-01, VP-B.2.6.1-10, VP-B.2.6.1-11, VP-B.2.6.2-11, VP-B.2.6.2-12, VP-B.2.6.2-13, HAIP-5-09, HAIP-5-11, HAIP-5-14, HAIP-5-15, HAIP-5.1-04, HAIP-5.2-03 and HAIP-5.2-04.
 - **Kind:** question.
 - **Answers:** By RFC 7516, section 5.2, a JWE whose key the Verifier does not know fails the validation, and the Verifier should take as not valid one whose algorithms it does not accept. By HAIP 1.0, section 5, the keys in the request are ephemeral and specific to it, so a response encrypted with the key of another request does not belong to this one. For an mdoc, Appendices B.2.6.1 and B.2.6.2 put in the handover the thumbprint of the key that encrypts the response, or null without encryption. A Verifier that computes the handover with the key of its own request then finds that the authentication of the device fails, when the Holder made the presentation for no encryption or for another key.
 - **Question:** HAIP 1.0 requires the encryption of the response, and section 8.6 does not list a check for it. Does the Verifier reject a VP Token that arrives without encryption after a request for an encrypted response? Does it reject one encrypted with an `enc` algorithm that it supports but did not list, or with a key that it offered for another request?
@@ -237,7 +237,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-26: how the Holder validates a multi-signed request
 
 - **Texts:** section 5 and Appendix A.3.2.2. HAIP 1.0, section 5.2. RFC 7515, sections 5.2 and 7.2.1. RFC 9101, section 6.2.
-- **Rows:** VP-5-04, VP-5-05, VP-A.3.2.2-01, VP-A.3.2.2-02, VP-A.3.2.2-03 and VP-A.3.2.2-04.
+- **Rows:** VP-5-04, VP-5-05, VP-A.3.2.2-01, VP-A.3.2.2-02, VP-A.3.2.2-03, VP-A.3.2.2-04 and HAIP-5.2-06.
 - **Kind:** question.
 - **Answers:** By RFC 7515, section 5.2, at least one signature has to be valid, and the application of the JWS decides which ones have to be. The validation tells it which ones are and which are not. By section 7.2.1, a name cannot be both in the protected header and in the unprotected header of one signature, so a `client_id` in both makes that signature not valid. RFC 9101, section 6.2, requires the validation of the signature of a signed Request Object, and has one signature in view.
 - **Question:** Each signature of a multi-signed request is for one Client Identifier, and the Holder may support the trust framework of one only. Is one valid signature enough, or does another that is not valid make the Holder reject the request? What does the Holder do when `client_id` or `verifier_info` is in `payload` or in a header that is not protected, or when two signatures have the same `client_id`? Section 5 requires `typ` in the header of every Request Object, and the example of a protected header in Appendix A.3.2.2 has none. Does every protected header need it?
@@ -255,7 +255,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-28: what the Holder does with a request for a response without encryption
 
 - **Texts:** sections 5.6, 8.2, 8.5 and 15.9.2, and Appendix A.2. HAIP 1.0, sections 5 to 5.2.
-- **Rows:** VP-5.2-08, VP-5.6-05, VP-8.2-01, VP-15.9.2-03, VP-A.2-08, VP-A.2-09 and VP-A.2-10.
+- **Rows:** VP-5.2-08, VP-5.6-05, VP-8.2-01, VP-15.9.2-03, VP-A.2-08, VP-A.2-09, VP-A.2-10, HAIP-5-09, HAIP-5.1-04, HAIP-5.2-03 and HAIP-5.2-04.
 - **Kind:** question.
 - **Answers:** If the Holder returns an error, section 5.6 recommends the Response Mode of the request for it. On the Digital Credentials API, section 15.9.2 lets the Holder cancel the flow instead.
 - **Question:** HAIP 1.0 requires `direct_post.jwt` with redirects and `dc_api.jwt` on the Digital Credentials API. A Verifier that does not follow the profile can ask for `direct_post` or `dc_api`. The engines return no presentation without encryption. Does the Holder return an error, and with which code, or does it end without an answer?
@@ -282,7 +282,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-31: a `DeviceResponse` in a VP Token that reports an error or has several documents
 
 - **Texts:** ISO/IEC 18013-5:2021, clauses 6.3.2.1, 8.3.2.1.2.2 and 8.3.2.1.2.3. OpenID4VP 1.0, sections 8.1, 8.5, 8.6, 15.1 and 15.9.2, and Appendices A.4 and B.2.5. HAIP 1.0, section 5.3.1.
-- **Rows:** ISO5-8.3.2.1.2.2-01, ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-21, ISO5-8.3.2.1.2.3-01, ISO5-8.3.2.1.2.3-02, VP-8.1-04, VP-8.5-01, VP-15.1-01, VP-15.9.2-04, VP-A.4-01, VP-A.4-03 and VP-B.2.5-01.
+- **Rows:** ISO5-8.3.2.1.2.2-01, ISO5-8.3.2.1.2.2-02, ISO5-8.3.2.1.2.2-21, ISO5-8.3.2.1.2.3-01, ISO5-8.3.2.1.2.3-02, VP-8.1-04, VP-8.5-01, VP-15.1-01, VP-15.9.2-04, VP-A.4-01, VP-A.4-03, VP-B.2.5-01, HAIP-5.3.1-02 and HAIP-5.3.1-03.
 - **Kind:** question.
 - **Answers:** By HAIP 1.0, section 5.3.1, each mdoc returned is in a `DeviceResponse` of its own. By ISO/IEC 18013-5:2021, clause 6.3.2.1, one response of device retrieval can have several documents. This does not say what a VP Token can have. By OpenID4VP 1.0, section 15.1, the Holder should have the consent of the user before it returns an error. This bears on codes that say what the user refused. By Appendix A.4, on the Digital Credentials API a protocol error is an object of its own with an error code of section 8.5, outside any `DeviceResponse`.
 - **Question:** A `DeviceResponse` can have no document, a `status` that reports an error, and codes for what it does not return. OpenID4VP 1.0 has its own errors, and its query is not a device request. Does the Holder ever put `documentErrors`, `errors` or a `status` other than 0 in the `DeviceResponse` of a VP Token? They can tell the Verifier what the user has or refused. What does the Verifier do when it receives one of them, or a `DeviceResponse` with no document or with more than one?
@@ -309,7 +309,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-34: which key of the Verifier gives the key of the device MAC
 
 - **Texts:** sections 5.1 and 8.3, and Appendices B.2.2, B.2.5, B.2.6.1 and B.2.6.2. HAIP 1.0, sections 5 and 7. ISO/IEC 18013-5:2021, clauses 9.1.1.4, 9.1.3.3, 9.1.3.4, 9.1.3.5, 9.1.5.1 and 9.1.5.2. RFC 7517, sections 4.2 and 4.4.
-- **Rows:** VP-5.1-06, VP-B.2.2-07, VP-B.2.2-09, VP-B.2.2-10, VP-B.2.5-02, VP-B.2.6.1-03, VP-B.2.6.2-03, VP-8.3-02, VP-B.2.6.1-10, VP-B.2.6.2-11, ISO5-9.1.3.4-03, ISO5-9.1.3.4-04, ISO5-9.1.3.4-05, ISO5-9.1.3.5-01, ISO5-9.1.3.5-03, ISO5-9.1.3.5-04, ISO5-9.1.3.5-09, ISO5-9.1.5.1-04, ISO5-9.1.5.2-04, ISO5-9.1.5.2-06, ISO5-9.1.5.2-07 and ISO5-9.1.5.2-10.
+- **Rows:** VP-5.1-06, VP-B.2.2-07, VP-B.2.2-09, VP-B.2.2-10, VP-B.2.5-02, VP-B.2.6.1-03, VP-B.2.6.2-03, VP-8.3-02, VP-B.2.6.1-10, VP-B.2.6.2-11, ISO5-9.1.3.4-03, ISO5-9.1.3.4-04, ISO5-9.1.3.4-05, ISO5-9.1.3.5-01, ISO5-9.1.3.5-03, ISO5-9.1.3.5-04, ISO5-9.1.3.5-09, ISO5-9.1.5.1-04, ISO5-9.1.5.2-04, ISO5-9.1.5.2-06, ISO5-9.1.5.2-07, ISO5-9.1.5.2-10, HAIP-5-10 and HAIP-5-15.
 - **Kind:** question.
 - **Answers:** By ISO/IEC 18013-5:2021, clause 9.1.3.5, the key of the MAC comes from a key agreement between the key of the device and the ephemeral key of the reader, `EReaderKey`. By clause 9.1.3.4, a reader supports the MAC and the signature, and a key of the device serves for one of the two only. By clause 9.1.5.2, a reader supports every curve of the standard. Ed25519 and Ed448 serve for signatures only, so a key of the device on one of them cannot give a MAC. `EReaderKey` has the uncompressed form on a curve with two coordinates. By clause 9.1.3.5, the salt of the derivation is the hash of `SessionTranscriptBytes`, so the key of the MAC depends on the handover even when `EReaderKeyBytes` is null. In the structure of clause 9.1.5.1, `EReaderKeyBytes` also ties the key of the reader to what the device authenticates, and null does not. By Appendices B.2.6.1 and B.2.6.2, the handover has the thumbprint of the key that encrypts the response, so it ties that key, and no other key of `jwks`. By clause 9.1.1.4, the reader generates `EReaderKey` on the curve that the mdoc has named in the engagement. With OpenID4VP the Verifier sends its keys before it knows the curve of the key of the device. By a note of clause 9.1.3.3, the MAC is better for the privacy of the holder, who can deny it, because the reader could have made it. The same note says that not every environment that holds the key of a device can calculate one. By OpenID4VP 1.0, section 5.1, `jwks` in `client_metadata` can have keys that the Holder needs to build a presentation, beside those that encrypt the response. This points to `jwks`, and does not say which key of the set serves for the MAC. By Appendix B.2.2, the Verifier can offer `DeviceMac`, with a value for each curve. By Appendices B.2.6.1 and B.2.6.2, `EReaderKeyBytes` is null. By HAIP 1.0, section 5, the Verifier supplies ephemeral keys for the encryption of the response, specific to each request. By its section 7, every Verifier supports ECDSA with P-256 and SHA-256 for `deviceSignature`, and the section does not name `deviceMac`. An example of Appendix B.2.2, which is not normative, has a Verifier that supports `DeviceMac` with a key from ECDH on P-256, and does not say which key of the Verifier serves. By OpenID4VP 1.0, section 8.3, every key for the encryption of the response has `alg`. By RFC 7517, section 4.4, that parameter names the algorithm intended for the key. By its section 4.2, the value `enc` of `use` is also for a key that serves for a key agreement.
 - **Question:** With OpenID4VP, which public key of the Verifier does the Holder use for the key agreement of `DeviceMac`? If it is the key that encrypts the response, its curve has to be that of the key of the device. HAIP 1.0 requires the support of P-256 only for that encryption. If the key is not determined, can the engines offer and use `DeviceMac` in the two flows of OpenID4VP?
@@ -345,7 +345,7 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 ## OP-38: whether the profiles of Annex B hold for every document type
 
 - **Texts:** ISO/IEC 18013-5:2021, clauses 6.3.1, 6.3.3, B.1.1, B.1.4 and B.3.1. OpenID4VP 1.0, Appendix B.2. HAIP 1.0, section 5.
-- **Rows:** ISO5-6.3.3-09, ISO5-B.1.1-01, ISO5-B.1.1-09, ISO5-B.1.1-22, ISO5-B.1.4-30 and ISO5-B.3.1-02.
+- **Rows:** ISO5-6.3.3-09, ISO5-B.1.1-01, ISO5-B.1.1-09, ISO5-B.1.1-22, ISO5-B.1.4-30, ISO5-B.3.1-02 and HAIP-5-17.
 - **Kind:** question.
 - **Answers:** By clause 6.3.3, the profiles of Annex B apply. By clause B.1.1, they are mandatory for driving licences, their readers and their issuers, and the object identifier of the extended key usage is for signing driving licences. By OpenID4VP 1.0, Appendix B.2, the format serves any document type. By a note of clause 6.3.1, other mobile documents can use the protocols of the standard. The note does not speak of certificates. HAIP 1.0, section 5, names the list of roots of the standard and the trusted lists of ETSI among the means of trust, so a root can come from outside the infrastructure of Annex B.
 - **Question:** An issuer of another document type can use certificates with another profile and another extended key usage. Does the Verifier apply the profile of clause B.1.4 to every document type, or does the application say which profile and which extended key usage go with a document type?
@@ -377,6 +377,32 @@ The table lists cases to decide. The list is not complete, and a later analysis 
 - **Answers:** RFC 9360 is the published form of the text that the standard cites without a number, as ADR-0008 says.
 - **Question:** Clause 9.1.2.4 puts `x5chain` in the unprotected header, recommends that the protected header have only `alg`, and makes `external_aad` empty. RFC 9360, section 2, allows `x5chain` in the unprotected header, and requires that COSE protect the integrity of the certificate of the signer, for example with its hash in the protected header or with the certificate in `external_aad`. A structure that follows the recommendation too protects it in no such way. The signature then says which key signed, and not which certificate of that key. An issuer that departs from the recommendation can put `x5t`, the hash of the certificate, in the protected header, and the signature then covers it. Does the Verifier accept a structure that does not protect the certificate, and does a second certificate for the same key change what it accepts? Does it check an `x5t` in the protected header when there is one?
 - **State:** open.
+
+## OP-42: whether HAIP 1.0 requires what OpenID4VP 1.0, section 14.3, recommends
+
+- **Texts:** sections 5.2, 13.3, 14.3.1, 14.3.2 and 14.3.3. HAIP 1.0, section 5.1.
+- **Rows:** HAIP-5.1-05, VP-5.2-11, VP-5.2-12, VP-14.3.1-01, VP-14.3.1-02, VP-14.3.1-03, VP-14.3.2-01 and VP-14.3.3-01.
+- **Kind:** ambiguity.
+- **Answers:** In the design of section 13.3, given as one possible, every request has `state`, and the Response URI checks it.
+- **Question:** HAIP 1.0, section 5.1, requires that the security considerations of section 14.3 be applied. That section has requirements, and also a recommendation: the Verifier should check that the `state` it receives belongs to a recent request. Does the profile turn the recommendation into a requirement? If it does, every request of the flow with redirects needs `state`, which section 5.2 requires only in some cases.
+- **State:** open.
+
+## OP-43: a signed request whose certificates break the rules of HAIP 1.0
+
+- **Texts:** sections 5.9.3 and 8.5. HAIP 1.0, section 5. RFC 7515, section 4.1.6. RFC 5280, section 6.1.
+- **Rows:** HAIP-5-05, HAIP-5-06, HAIP-5-07, VP-5.9.3-34, VP-5.9.3-35 and VP-8.5-06.
+- **Kind:** question.
+- **Answers:** HAIP 1.0, section 5, states the two rules for the request, and does not say what the Holder does. By RFC 5280, section 6.1, the trust anchor is an input of the validation, and a trust anchor in the form of a self-signed certificate is not part of the path that is validated. By RFC 7515, section 4.1.6, each certificate after the first certifies the one before it, the recipient validates the chain by RFC 5280, and any failure makes it invalid. By OpenID4VP 1.0, section 8.5, a request that breaks the rules of its Client Identifier Prefix gets the error `invalid_request`.
+- **Question:** Does the Holder reject a request whose `x5c` has the certificate of the trust anchor, or does it ignore that certificate and validate the rest? Does it reject a request whose signer has a self-signed certificate, even when the application gives that certificate as a trust anchor? On the other side, does the engine of the Verifier check the two rules on the chain that the application supplies, and refuse to build the request?
+- **State:** open.
+
+## OP-44: how the Verifier knows that the flow is on one device, and that the redirection does not come
+
+- **Texts:** sections 5.7, 8.2, 13.3 and 14.2. HAIP 1.0, section 5.1.
+- **Rows:** HAIP-5.1-06, HAIP-5.1-07, HAIP-5.1-08, HAIP-5.1-10, HAIP-5.1-11, VP-5.7-01, VP-8.2-16, VP-8.2-24 and VP-14.2-02.
+- **Kind:** question.
+- **Answers:** By section 14.2, once it has returned a redirect URI, the Response URI gives the response only to a frontend that passes the Response Code. Without the redirection, the response is not released. By the same section, the protection of the redirection does not work between two devices, nor on one device when the Holder opens another browser than the one of the session. By section 13.3, when the Response URI gives no `redirect_uri`, the Verifier asks it for the response until the response is there.
+- **Question:** The rules of HAIP 1.0 on the redirection hold in the flow on one device. The same request can be opened on the device that shows it or on another. Does the application tell the engine which flow it is, before the request or when the response arrives? The Verifier rejects the presentations when the Holder does not follow the redirection. When does it conclude this: after a time that the application sets, or when the transaction ends?
 
 ## OP-45: how the Holder knows whether a key of the device signs or gives a MAC
 
