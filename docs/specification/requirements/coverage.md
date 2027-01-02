@@ -229,21 +229,21 @@ This document gives the number of rows that the [requirements matrix](../README.
 | 9.1.2.3 | 3 | complete | The first two rows are on what the issuer does and the Verifier depends on |
 | 9.1.2.4 | 49 | complete | The rows on the content of the mobile security object and of the headers are on data that the issuer makes and the engines read. ADR-0008 has the texts on COSE: RFC 8152, and RFC 9360 for `x5chain`. The clause sets aside the recommendation of RFC 8152 on deterministic signatures with ECDSA, which the Verifier cannot see. ADR-0009 leaves to the list of supported options which curves the engines support beyond P-256, P-384 and P-521, so a departure from ISO5-9.1.2.4-44 is possible |
 | 9.1.2.5 | 10 | complete | HAIP 1.0, section 8, requires the support of SHA-256 |
-| 9.1.3 | 0 | partial | Not analysed yet |
-| 9.1.3.1 | 0 | partial | Not analysed yet |
-| 9.1.3.2 | 0 | partial | Not analysed yet |
-| 9.1.3.3 | 0 | partial | Not analysed yet |
-| 9.1.3.4 | 0 | partial | Not analysed yet |
-| 9.1.3.5 | 0 | partial | Not analysed yet |
-| 9.1.3.6 | 0 | partial | Not analysed yet |
+| 9.1.3 | 0 | complete | A heading with no text of its own |
+| 9.1.3.1 | 0 | complete | The purpose of the mechanism, against a copy of the mdoc and against an attacker between the two roles. ISO5-6.3.3-03 is the row that requires it |
+| 9.1.3.2 | 0 | complete | The mechanism applies to device retrieval. VP-B.2.5-02 brings it to the two flows of OpenID4VP |
+| 9.1.3.3 | 3 | complete | The custody of the private key is outside the standard, and outside the engines by the scope. A note compares the privacy of the MAC and of the signature, and [OP-34](../open-points.md#op-34-which-key-of-the-verifier-gives-the-key-of-the-device-mac) has it |
+| 9.1.3.4 | 17 | complete | The clause states twice that the Verifier checks the authorisation of the key, and ISO5-9.1.3.4-17 is the one row for it. [OP-34](../open-points.md#op-34-which-key-of-the-verifier-gives-the-key-of-the-device-mac) asks with which key of the Verifier the MAC works in the two flows of OpenID4VP |
+| 9.1.3.5 | 19 | complete | The rows hold where the Verifier has the key `EReaderKey`. For the two flows of OpenID4VP, [OP-34](../open-points.md#op-34-which-key-of-the-verifier-gives-the-key-of-the-device-mac) asks which key it is. ADR-0008 has the texts on COSE and on the derivation of the key |
+| 9.1.3.6 | 14 | complete | HAIP 1.0, section 7, requires the Verifier to support ECDSA with P-256 and SHA-256 for the signature of the device. ISO5-9.1.3.6-14 sets aside a recommendation of RFC 8152, section 8.1, which would otherwise reach the interface for signing |
 | 9.1.4 | 0 | partial | Not analysed yet |
 | 9.1.4.1 | 0 | partial | Not analysed yet |
 | 9.1.4.2 | 0 | partial | Not analysed yet |
 | 9.1.4.3 | 0 | partial | Not analysed yet |
 | 9.1.4.4 | 0 | partial | Not analysed yet |
-| 9.1.5 | 0 | partial | Not analysed yet |
-| 9.1.5.1 | 0 | partial | Not analysed yet |
-| 9.1.5.2 | 0 | partial | Not analysed yet |
+| 9.1.5 | 0 | complete | A heading with no text of its own |
+| 9.1.5.1 | 12 | complete | The three elements are in the form of the proximity presentation, which the scope excludes. The rows name those of OpenID4VP 1.0 that replace each element. The ones that follow VP-B.2.6.1-04 and VP-B.2.6.2-04 fill the handover. For the flow `dc-api-iso`, Annex C of ISO/IEC TS 18013-7:2025 sets the content, and #24 analyses it |
+| 9.1.5.2 | 15 | complete | Of these curves, HAIP 1.0 requires P-256 only: section 7 for ECDSA with SHA-256, in the signature of the device, and section 5 for the encryption of the response. Section 8 requires SHA-256 for the digests. ADR-0009 has the engines support P-256, P-384 and P-521, and leaves the other curves to the list of supported options, so a departure from ISO5-9.1.5.2-07 is possible. ISO5-9.1.5.2-10 is applicable while [OP-34](../open-points.md#op-34-which-key-of-the-verifier-gives-the-key-of-the-device-mac) is open, because the key may come in a structure other than that of ISO5-9.1.5.1-04, which is excluded. In the flows of the project no device engagement names the cipher suite, and the standard describes one only |
 | 9.2 | 0 | excluded | The scope excludes server retrieval |
 | 9.3 | 0 | complete | A heading with no text of its own |
 | 9.3.1 | 8 | complete | The two checks against the current time are on the mobile security object. The path validation of clause 9.3.3 compares the same time with the validity of the certificates. Row I4 of the trusted base register holds the time as an input |
